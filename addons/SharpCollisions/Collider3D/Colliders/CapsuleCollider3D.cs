@@ -65,7 +65,6 @@ namespace SharpCollisions.Sharp3D
         {
             base.Initialize();
             Shape = CollisionType3D.Capsule;
-            CreateCapsulePoints();
         }
 
         public override void DebugDrawShapes(SharpBody3D reference, bool selected)
@@ -120,18 +119,11 @@ namespace SharpCollisions.Sharp3D
             BoundingBox = CollisionMath3D.UpdateCapsuleBoundingBox(UpperPoint, LowerPoint, Radius);
         }
 
-        private void CreateCapsulePoints()
-        {
-            FixVector3 CapsuleDirection = new FixVector3(Fix64.Zero, Height - Radius, Fix64.Zero);
-
-            UpperPoint = FixVector3.Rotate(CapsuleDirection, RotationOffset * Fix64.DegToRad);
-            LowerPoint = FixVector3.Rotate(-CapsuleDirection, RotationOffset * Fix64.DegToRad);
-        }
-
         private void UpdateCapsulePoints(FixVector3 position, FixVector3 rotation)
         {
-            CreateCapsulePoints();
-            
+            FixVector3 CapsuleDirection = new FixVector3(Fix64.Zero, Height - Radius, Fix64.Zero);
+            UpperPoint = FixVector3.Rotate(CapsuleDirection, RotationOffset * Fix64.DegToRad);
+            LowerPoint = -UpperPoint;
             UpperPoint = FixVector3.Transform(UpperPoint + PositionOffset, position, rotation);
             LowerPoint = FixVector3.Transform(LowerPoint + PositionOffset, position, rotation);
         }

@@ -44,9 +44,7 @@ namespace SharpCollisions.Sharp2D.GJK
         {
             FixVector2 NormalizedDirection = FixVector2.Normalize(direction);
             Fix64 Dy = FixVector2.Dot(NormalizedDirection, collider.UpperPoint - collider.LowerPoint);
-
-            if (Dy == Fix64.Zero) return collider.Center + collider.Radius * NormalizedDirection;
-            else return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) + collider.Radius * NormalizedDirection;
+            return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) + collider.Radius * NormalizedDirection;
         }
 		public FixVector2 ConvexShapeSupport(ConvexShapeCollider2D collider, FixVector2 direction)
         {

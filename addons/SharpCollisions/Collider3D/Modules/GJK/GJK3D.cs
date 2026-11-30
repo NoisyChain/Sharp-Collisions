@@ -50,24 +50,23 @@ namespace SharpCollisions.Sharp3D.GJK
         {
             FixVector3 NormalizedDirection = FixVector3.Normalize(direction);
             Fix64 Dy = FixVector3.Dot(NormalizedDirection, collider.UpperPoint - collider.LowerPoint);
-
-            if (Dy == Fix64.Zero) return collider.Center + collider.Radius * NormalizedDirection;
-            else return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) + collider.Radius * NormalizedDirection;
+            return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) + collider.Radius * NormalizedDirection;
         }
 		public FixVector3 CylinderSupport(CylinderCollider3D collider, FixVector3 direction)
         {
-			/*dir = matRS_inverse*dir; //find support in model space
+			FixVector3 NormalizedDirection = FixVector3.Normalize(direction);
+			FixVector3 CylinderDirection = collider.UpperPoint - collider.LowerPoint;
 
-			vec3 dir_xz = vec3(dir.x, 0, dir.z);
-			vec3 result = normalise(dir_xz)*r;
-			result.y = (dir.y>0) ? y_cap : y_base;
+			// Haven't seen anyone do it like this
+			// Instead of converting the support direction from global to local space 
+			// to convert the support point to global space again, I use a triple product
+			// to "flatten" the support direction on the cylinder's surface
+			// Maybe there's a reason for nobody do it but it seems to be working consistently
+			// and it does exactly what I wanted so it's perfect for now
+			FixVector3 FlatDirection = FixVector3.TripleProduct(NormalizedDirection, CylinderDirection, CylinderDirection);
 
-			return matRS*result + pos; //convert support to world space*/
-            FixVector3 NormalizedDirection = FixVector3.Normalize(direction);
-            Fix64 Dy = FixVector3.Dot(NormalizedDirection, collider.UpperPoint - collider.LowerPoint);
-
-            if (Dy == Fix64.Zero) return collider.Center + collider.Radius * NormalizedDirection;
-            else return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) + collider.Radius * NormalizedDirection;
+			Fix64 Dy = FixVector3.Dot(NormalizedDirection, CylinderDirection);
+            return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) + collider.Radius * -FixVector3.Normalize(FlatDirection);
 		}
 		public FixVector3 ConvexShapeSupport(ConvexShapeCollider3D collider, FixVector3 direction)
         {

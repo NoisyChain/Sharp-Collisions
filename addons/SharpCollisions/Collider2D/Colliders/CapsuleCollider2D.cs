@@ -67,7 +67,7 @@ namespace SharpCollisions.Sharp2D
         {
             base.Initialize();
             Shape = CollisionType2D.Capsule;
-            CreateCapsulePoints();
+            //CreateCapsulePoints();
         }
 
         public override void DebugDrawShapes(SharpBody2D reference, bool selected)
@@ -120,19 +120,12 @@ namespace SharpCollisions.Sharp2D
 		{
             BoundingBox = CollisionMath2D.UpdateCapsuleBoundingBox(UpperPoint, LowerPoint, Radius);
 		}
-        
-        private void CreateCapsulePoints()
-        {
-            FixVector2 CapsuleDirection = new FixVector2(Fix64.Zero, Height - Radius);
-
-            UpperPoint = FixVector2.Rotate(CapsuleDirection, RotationOffset * Fix64.DegToRad);
-            LowerPoint = FixVector2.Rotate(-CapsuleDirection, RotationOffset * Fix64.DegToRad);
-        }
 
         private void UpdateCapsulePoints(FixVector2 position, Fix64 rotation)
         {
-            CreateCapsulePoints();
-            
+            FixVector2 CapsuleDirection = new FixVector2(Fix64.Zero, Height - Radius);
+            UpperPoint = FixVector2.Rotate(CapsuleDirection, RotationOffset * Fix64.DegToRad);
+            LowerPoint = -UpperPoint;
             UpperPoint = FixVector2.Transform(UpperPoint + PositionOffset, position, rotation);
             LowerPoint = FixVector2.Transform(LowerPoint + PositionOffset, position, rotation);
         }

@@ -35,16 +35,16 @@ namespace SharpCollisions.Sharp3D
 					return SphereToCapsuleCollision(colliderB as SphereCollider3D, colliderA as CapsuleCollider3D, out Normal, out Depth, out ContactPoint, true);
 				else if (colliderA.Shape == CollisionType3D.Capsule && colliderB.Shape == CollisionType3D.Capsule)
 					return CapsuleToCapsuleCollision(colliderA as CapsuleCollider3D, colliderB as CapsuleCollider3D, out Normal, out Depth, out ContactPoint);
-				else if (colliderA.Shape == CollisionType3D.Sphere && colliderB.Shape == CollisionType3D.Cylinder)
-					return SphereToCylinderCollision(colliderA as SphereCollider3D, colliderB as CylinderCollider3D, out Normal, out Depth, out ContactPoint);
-				else if (colliderA.Shape == CollisionType3D.Cylinder && colliderB.Shape == CollisionType3D.Sphere)
-					return SphereToCylinderCollision(colliderB as SphereCollider3D, colliderA as CylinderCollider3D, out Normal, out Depth, out ContactPoint, true);
-				else if (colliderA.Shape == CollisionType3D.Capsule && colliderB.Shape == CollisionType3D.Cylinder)
-					return CapsuleToCylinderCollision(colliderA as CapsuleCollider3D, colliderB as CylinderCollider3D, out Normal, out Depth, out ContactPoint);
-				else if (colliderA.Shape == CollisionType3D.Cylinder && colliderB.Shape == CollisionType3D.Capsule)
-					return CapsuleToCylinderCollision(colliderB as CapsuleCollider3D, colliderA as CylinderCollider3D, out Normal, out Depth, out ContactPoint, true);
-				else if (colliderA.Shape == CollisionType3D.Cylinder && colliderB.Shape == CollisionType3D.Cylinder)
-					return CylinderToCylinderCollision(colliderA as CylinderCollider3D, colliderB as CylinderCollider3D, out Normal, out Depth, out ContactPoint);
+				//else if (colliderA.Shape == CollisionType3D.Sphere && colliderB.Shape == CollisionType3D.Cylinder)
+					//return SphereToCylinderCollision(colliderA as SphereCollider3D, colliderB as CylinderCollider3D, out Normal, out Depth, out ContactPoint);
+				//else if (colliderA.Shape == CollisionType3D.Cylinder && colliderB.Shape == CollisionType3D.Sphere)
+					//return SphereToCylinderCollision(colliderB as SphereCollider3D, colliderA as CylinderCollider3D, out Normal, out Depth, out ContactPoint, true);
+				//else if (colliderA.Shape == CollisionType3D.Capsule && colliderB.Shape == CollisionType3D.Cylinder)
+					//return CapsuleToCylinderCollision(colliderA as CapsuleCollider3D, colliderB as CylinderCollider3D, out Normal, out Depth, out ContactPoint);
+				//else if (colliderA.Shape == CollisionType3D.Cylinder && colliderB.Shape == CollisionType3D.Capsule)
+					//return CapsuleToCylinderCollision(colliderB as CapsuleCollider3D, colliderA as CylinderCollider3D, out Normal, out Depth, out ContactPoint, true);
+				//else if (colliderA.Shape == CollisionType3D.Cylinder && colliderB.Shape == CollisionType3D.Cylinder)
+					//return CylinderToCylinderCollision(colliderA as CylinderCollider3D, colliderB as CylinderCollider3D, out Normal, out Depth, out ContactPoint);
 				else
 					return GJKCollision(colliderA, colliderB, out Normal, out Depth, out ContactPoint);
 			}

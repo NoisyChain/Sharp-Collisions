@@ -55,8 +55,6 @@ namespace SharpCollisions.Sharp3D
 
         public Fix64 Radius = new Fix64();
         public Fix64 Height = new Fix64();
-        public FixVector3 RawUpperPoint { get; private set; }
-        public FixVector3 RawLowerPoint { get; private set; }
         public FixVector3 UpperPoint { get; private set; }
         public FixVector3 LowerPoint { get; private set; }
 
@@ -64,7 +62,6 @@ namespace SharpCollisions.Sharp3D
         {
             base.Initialize();
             Shape = CollisionType3D.Cylinder;
-            CreateCylinderPoints();
         }
 
         public override void DebugDrawShapes(SharpBody3D reference, bool selected)
@@ -110,19 +107,11 @@ namespace SharpCollisions.Sharp3D
             BoundingBox = CollisionMath3D.UpdateCylinderBoundingBox(UpperPoint, LowerPoint, Radius);
         }
 
-        private void CreateCylinderPoints()
-        {
-            FixVector3 CylinderDirection = new FixVector3(Fix64.Zero, Height, Fix64.Zero);
-
-			RawUpperPoint = CylinderDirection;
-			RawLowerPoint = -CylinderDirection;
-        }
-
         private void UpdateCylinderPoints(FixVector3 position, FixVector3 rotation)
         {
-            CreateCylinderPoints();
-            UpperPoint = FixVector3.Rotate(RawUpperPoint, RotationOffset * Fix64.DegToRad);
-            LowerPoint = FixVector3.Rotate(RawLowerPoint, RotationOffset * Fix64.DegToRad);
+            FixVector3 CylinderDirection = new FixVector3(Fix64.Zero, Height, Fix64.Zero);
+            UpperPoint = FixVector3.Rotate(CylinderDirection, RotationOffset * Fix64.DegToRad);
+            LowerPoint = -UpperPoint;
             UpperPoint = FixVector3.Transform(UpperPoint + PositionOffset, position, rotation);
             LowerPoint = FixVector3.Transform(LowerPoint + PositionOffset, position, rotation);
         }

@@ -37,6 +37,14 @@ offset_right = 98.0
 offset_bottom = 84.0
 text = "3D Scene"
 
+[node name="Button_3D2" type="Button" parent="." unique_id=811836498]
+layout_mode = 1
+offset_left = 108.0
+offset_top = 53.0
+offset_right = 299.0
+offset_bottom = 84.0
+text = "3D Scene (Cylinder test)"
+
 [node name="Button_BM1" type="Button" parent="." unique_id=49193422]
 layout_mode = 1
 offset_left = 19.0
@@ -72,6 +80,7 @@ text = "Benchmark 4"
 [connection signal="pressed" from="Button_2D" to="." method="_on_button_2d_pressed"]
 [connection signal="pressed" from="Button_2D2" to="." method="_on_button_2d_2_pressed"]
 [connection signal="pressed" from="Button_3D" to="." method="_on_button_3d_pressed"]
+[connection signal="pressed" from="Button_3D2" to="." method="_on_button_3d_cylinder_pressed"]
 [connection signal="pressed" from="Button_BM1" to="." method="_on_button_bm_1_pressed"]
 [connection signal="pressed" from="Button_BM2" to="." method="_on_button_bm_2_pressed"]
 [connection signal="pressed" from="Button_BM3" to="." method="_on_button_bm_3_pressed"]

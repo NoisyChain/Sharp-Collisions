@@ -12,13 +12,17 @@ func _on_button_3d_pressed() -> void:
 	# Go to 3D scene
 	load_scene("res://Scenes/TestScene3D.tscn")
 
+func _on_button_3d_cylinder_pressed() -> void:
+	# Go to cylinder test scene
+	load_scene("res://Scenes/TestScene3DCylinder.tscn")
+
 func _on_button_bm_1_pressed() -> void:
-	load_scene("res://Scenes/Benchmark1.tscn")
 	# Go to Benchmark scene 1
+	load_scene("res://Scenes/Benchmark1.tscn")
 
 func _on_button_bm_2_pressed() -> void:
-	load_scene("res://Scenes/Benchmark2.tscn")
 	# Go to Benchmark scene 2
+	load_scene("res://Scenes/Benchmark2.tscn")
 
 func _on_button_bm_3_pressed() -> void:
 	# Go to Benchmark scene 3

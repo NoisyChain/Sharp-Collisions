@@ -64,8 +64,10 @@ tonemap_mode = 2
 script = ExtResource("2_lkl5a")
 nodes = [NodePath("../Character"), NodePath("../Box"), NodePath("../Box2"), NodePath("../Sphere"), NodePath("../Capsule"), NodePath("../Polygon"), NodePath("../Cylinder"), NodePath("../Slope"), NodePath("../Floor"), NodePath("../Floor2"), NodePath("../Floor3"), NodePath("../Floor4"), NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3"), NodePath("../Wall4")]
 debugLineThickness = 0.012
+ShowDebugShapes = true
 
 [node name="Character" parent="." unique_id=31245260 instance=ExtResource("3_7w50b")]
+SlopeLimit = 85
 
 [node name="Box" type="Node" parent="." unique_id=1081059431 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
 script = ExtResource("4_8l285")
@@ -132,7 +134,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Box2" unique_id=1636148238]
-transform = Transform3D(0.852965, -0.14522435, 0.4999999, 0.49965534, 0.49582687, -0.7071067, -0.14634567, 0.84642935, 0.4999999, -2.3, 2, 0)
+transform = Transform3D(0.852965, -0.13541053, 0.4999999, 0.49965534, 0.46232042, -0.7071067, -0.14634567, 0.7892303, 0.4999999, -2.3, 2, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Box2/Graphics" unique_id=1571333008]
 mesh = SubResource("12")
@@ -144,9 +146,9 @@ RotationSpeed = Vector3(1100, 1100, 1100)
 Colliders = [NodePath("Collider"), NodePath("Collider2")]
 Attachments = []
 Renderer = NodePath("Viewer")
-_fixedPosition = Vector3(2.5, 1.2, 0)
+_fixedPosition = Vector3(2.5, 2.345, 0)
 raw_fixedPosition_x = 10737418240
-raw_fixedPosition_y = 5153960755
+raw_fixedPosition_y = 10071698432
 
 [node name="Collider" type="Node" parent="Sphere" unique_id=558115889]
 script = ExtResource("8_pxwpb")
@@ -172,7 +174,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Sphere" unique_id=1926988097]
-transform = Transform3D(0.9998683, 0, 0, 0, 0.99999386, 0, 0, 0, 0.9998674, 2.5, 1.2, 0)
+transform = Transform3D(0.9998683, 0, 0, 0, 0.99999386, 0, 0, 0, 0.9998674, 2.5, 2.345, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Sphere/Graphics" unique_id=76623510]
 mesh = SubResource("15")

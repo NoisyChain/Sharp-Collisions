@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using FixMath.NET;
 using Godot;
 
@@ -42,6 +43,8 @@ namespace SharpCollisions.Sharp2D
         [Export] private Label debug;
         private string debugText;
 
+        private List<FixVector2> contactPoints = new List<FixVector2>();
+
         public bool IsOnGround() 
         {
             if (!HasColliders()) return false;
@@ -70,6 +73,8 @@ namespace SharpCollisions.Sharp2D
 
         public override void _FixedProcess(Fix64 delta)
         {
+            contactPoints.Clear();
+
             if (IsOnGround() && GroundData.ID > -1)
             {
                 UpVector = GroundNormal;
@@ -187,6 +192,16 @@ namespace SharpCollisions.Sharp2D
             if (debug != null) debug.Text = debugText;
         }
 
+        public override void RenderNode(bool debug)
+        {
+            base.RenderNode(debug);
+            if (debug)
+            {
+                foreach (FixVector3 point in contactPoints)
+                    CustomDebugDraw.DrawSimpleSphere((Vector3)point, Vector3.Right, Vector3.Up, Vector3.Forward, 0.2f, Colors.Orange);
+            }
+        }
+
         public void GetSurfaceData(CollisionResult2D surface)
         {
             if (!IsValidFloor(surface.CollidedWith.CollisionLayers)) return;
@@ -244,6 +259,7 @@ namespace SharpCollisions.Sharp2D
         {
             base.OnOverlap(collision);
             GetSurfaceData(collision);
+            contactPoints.Add(collision.ContactPoint);
         }
 
         public override void OnEndOverlap(CollisionResult2D collision)

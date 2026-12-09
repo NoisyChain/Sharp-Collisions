@@ -5,10 +5,12 @@
 [ext_resource type="Script" uid="uid://cjdj043ji4yll" path="res://addons/SharpCollisions/Collider3D/Commons/SharpRenderer3D.cs" id="3_hybbb"]
 [ext_resource type="Texture2D" uid="uid://bx6bfwnydn8wd" path="res://icon_circle.png" id="4_4jv0h"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_oe6u2"]
-radius = 0.3
+[sub_resource type="CylinderMesh" id="CylinderMesh_ooua1"]
+top_radius = 0.3
+bottom_radius = 0.3
 height = 0.9
-radial_segments = 12
+radial_segments = 16
+rings = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qdvso"]
 albedo_texture = ExtResource("4_4jv0h")
@@ -48,7 +50,7 @@ metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Graphics" unique_id=344211885]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-mesh = SubResource("CapsuleMesh_oe6u2")
+mesh = SubResource("CylinderMesh_ooua1")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Graphics" unique_id=397911805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

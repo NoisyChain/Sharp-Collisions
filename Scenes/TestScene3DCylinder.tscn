@@ -134,7 +134,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Box2" unique_id=1636148238]
-transform = Transform3D(0.852965, -0.13541053, 0.4999999, 0.49965534, 0.46232042, -0.7071067, -0.14634567, 0.7892303, 0.4999999, -2.3, 2, 0)
+transform = Transform3D(0.852965, -0.14609751, 0.4999999, 0.49965534, 0.49880806, -0.7071067, -0.14634567, 0.8515186, 0.4999999, -2.3, 2, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Box2/Graphics" unique_id=1571333008]
 mesh = SubResource("12")
@@ -146,9 +146,9 @@ RotationSpeed = Vector3(1100, 1100, 1100)
 Colliders = [NodePath("Collider"), NodePath("Collider2")]
 Attachments = []
 Renderer = NodePath("Viewer")
-_fixedPosition = Vector3(2.5, 2.345, 0)
+_fixedPosition = Vector3(2.5, 1.23, 0)
 raw_fixedPosition_x = 10737418240
-raw_fixedPosition_y = 10071698432
+raw_fixedPosition_y = 5282809856
 
 [node name="Collider" type="Node" parent="Sphere" unique_id=558115889]
 script = ExtResource("8_pxwpb")
@@ -174,7 +174,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Sphere" unique_id=1926988097]
-transform = Transform3D(0.9998683, 0, 0, 0, 0.99999386, 0, 0, 0, 0.9998674, 2.5, 2.345, 0)
+transform = Transform3D(0.9998683, 0, 0, 0, 0.99999386, 0, 0, 0, 0.9998674, 2.5, 1.23, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Sphere/Graphics" unique_id=76623510]
 mesh = SubResource("15")
@@ -187,11 +187,11 @@ Attachments = []
 BodyMode = 2
 Renderer = NodePath("Viewer")
 _fixedPosition = Vector3(2.5, 0.5, 2.5)
-_fixedRotation = Vector3(0, 45, 0)
+_fixedRotation = Vector3(0, 0, 35)
 raw_fixedPosition_x = 10737418240
 raw_fixedPosition_y = 2147483648
 raw_fixedPosition_z = 10737418240
-raw_fixedRotation_y = 193273528320
+raw_fixedRotation_z = 150323855360
 
 [node name="Collider" type="Node" parent="Capsule" unique_id=1750865308]
 script = ExtResource("9_j5skx")
@@ -211,7 +211,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Capsule" unique_id=720804035]
-transform = Transform3D(0.7070694, 0, 0.7070054, 0, 0.99997693, 0, -0.7070694, 0, 0.7070054, 2.5, 0.5, 2.5)
+transform = Transform3D(0.8191087, -0.5735632, 0, 0.5735461, 0.81913316, 0, 0, 0, 0.9998566, 2.5, 0.5, 2.5)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Capsule/Graphics" unique_id=735253551]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -251,12 +251,10 @@ script = ExtResource("4_8l285")
 Colliders = [NodePath("Collider")]
 Attachments = []
 Renderer = NodePath("Viewer")
-_fixedPosition = Vector3(-2, 1.05, 1.915)
-_fixedRotation = Vector3(0, 0, 90)
+_fixedPosition = Vector3(-2, 0.5, 1.915)
 raw_fixedPosition_x = -8589934592
-raw_fixedPosition_y = 4509715456
+raw_fixedPosition_y = 2147483648
 raw_fixedPosition_z = 8224862208
-raw_fixedRotation_z = 386547056640
 metadata/_custom_type_script = "uid://vanf8ydlw1ew"
 
 [node name="Collider" type="Node" parent="Cylinder" unique_id=784900548]
@@ -276,7 +274,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Cylinder" unique_id=1761015019]
-transform = Transform3D(-4.3711385e-08, -0.99999154, 0, 0.9999999, -4.371102e-08, 0, 0, 0, 0.99999213, -2, 1.05, 1.915)
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999154, 0, 0, 0, 0.99999213, -2, 0.5, 1.915)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder/Graphics" unique_id=507983933]
 mesh = SubResource("CylinderMesh_nho35")

@@ -64,7 +64,7 @@ tonemap_mode = 2
 script = ExtResource("2_od8d3")
 nodes = [NodePath("../Character"), NodePath("../Box"), NodePath("../Box2"), NodePath("../Sphere"), NodePath("../Capsule"), NodePath("../Polygon"), NodePath("../Cylinder"), NodePath("../Slope"), NodePath("../Floor"), NodePath("../Floor2"), NodePath("../Floor3"), NodePath("../Floor4"), NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3"), NodePath("../Wall4")]
 debugLineThickness = 0.012
-RunOnDedicatedThread = true
+ShowDebugShapes = true
 
 [node name="Character" parent="." unique_id=1519820629 instance=ExtResource("2")]
 KeepVelocityOnSlopes = false
@@ -136,7 +136,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Box2" unique_id=1636148238]
-transform = Transform3D(0.852965, -0.14621006, 0.4999999, 0.49965534, 0.49919233, -0.7071067, -0.14634567, 0.8521746, 0.4999999, -2.3, 2, 0)
+transform = Transform3D(0.852965, -0.14598164, 0.4999999, 0.49965534, 0.49841246, -0.7071067, -0.14634567, 0.85084325, 0.4999999, -2.3, 2, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Box2/Graphics" unique_id=1571333008]
 mesh = SubResource("12")

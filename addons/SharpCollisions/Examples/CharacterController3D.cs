@@ -230,7 +230,7 @@ namespace SharpCollisions.Sharp3D
         public override void OnBeginOverlap(CollisionResult3D collision)
         {
             base.OnBeginOverlap(collision);
-            GD.Print(collision.CollidedWith.GetBodyID());
+            GD.Print($"Collision in! :: {collision.CollidedWith.GetBodyID()}");
         }
 
         public override void OnOverlap(CollisionResult3D collision)
@@ -243,7 +243,7 @@ namespace SharpCollisions.Sharp3D
         public override void OnEndOverlap(CollisionResult3D collision)
         {
             base.OnEndOverlap(collision);
-            GD.Print(collision.CollidedWith.GetBodyID());
+            GD.Print($"Collision out! :: {collision.CollidedWith.GetBodyID()}");
         }
     }
 }

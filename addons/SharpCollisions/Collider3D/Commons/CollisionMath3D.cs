@@ -134,27 +134,37 @@ namespace SharpCollisions.Sharp3D
             return new FixVolume(minX, minY, minZ, maxX, maxY, maxZ);
         }
 
-		public static FixVolume UpdateCylinderBoundingBox(FixVector3 upperPoint, FixVector3 lowerPoint, Fix64 radius)
+		public static FixVolume UpdateCylinderBoundingBox(FixVector3 upperPoint, FixVector3 lowerPoint, Fix64 radius, bool preciseBoundingBox = true)
         {
-            Fix64 minX = upperPoint.x - radius;
-            Fix64 minY = upperPoint.y - radius;
-			Fix64 minZ = upperPoint.z - radius;
-            Fix64 maxX = upperPoint.x + radius;
-            Fix64 maxY = upperPoint.y + radius;
-			Fix64 maxZ = upperPoint.z + radius;
+			if (!preciseBoundingBox) return UpdateCapsuleBoundingBox(upperPoint, lowerPoint, radius);
+			
+			// THREE SQUARE ROOTS??? Nah lol
+			Fix64 ab_x = Fix64.Pow(Fix64.Abs(upperPoint.x - lowerPoint.x), Fix64.Two);
+			Fix64 ab_y = Fix64.Pow(Fix64.Abs(upperPoint.y - lowerPoint.y), Fix64.Two);
+			Fix64 ab_z = Fix64.Pow(Fix64.Abs(upperPoint.z - lowerPoint.z), Fix64.Two);
+			Fix64 kx = Fix64.Sqrt((ab_y + ab_z) / (ab_x + ab_y + ab_z));
+			Fix64 ky = Fix64.Sqrt((ab_x + ab_z) / (ab_x + ab_y + ab_z));
+			Fix64 kz = Fix64.Sqrt((ab_x + ab_y) / (ab_x + ab_y + ab_z));
 
-            if (lowerPoint.x < upperPoint.x)
-                minX = lowerPoint.x - radius;
+            Fix64 minX = upperPoint.x - (kx * radius);
+            Fix64 minY = upperPoint.y - (ky * radius);
+			Fix64 minZ = upperPoint.z - (kz * radius);
+            Fix64 maxX = upperPoint.x + (kx * radius);
+            Fix64 maxY = upperPoint.y + (ky * radius);
+			Fix64 maxZ = upperPoint.z + (kz * radius);
+
+			if (lowerPoint.x < upperPoint.x)
+                minX = lowerPoint.x - (kx * radius);
             if (lowerPoint.x > upperPoint.x)
-                maxX = lowerPoint.x + radius;
+                maxX = lowerPoint.x + (kx * radius);
             if (lowerPoint.y < upperPoint.y)
-                minY = lowerPoint.y - radius;
+                minY = lowerPoint.y - (ky * radius);
             if (lowerPoint.y > upperPoint.y)
-                maxY = lowerPoint.y + radius;
+                maxY = lowerPoint.y + (ky * radius);
 			if (lowerPoint.z < upperPoint.z)
-                minZ = lowerPoint.z - radius;
+                minZ = lowerPoint.z - (kz * radius);
             if (lowerPoint.z > upperPoint.z)
-                maxZ = lowerPoint.z + radius;
+                maxZ = lowerPoint.z + (kz * radius);
 
             return new FixVolume(minX, minY, minZ, maxX, maxY, maxZ);
         }
@@ -659,8 +669,7 @@ namespace SharpCollisions.Sharp3D
 			r1 = rayOrigin + rayDirection * x; //Make sure your ray vector is normalized
 		}
 
-		public static void LineToPlaneIntersection(FixVector3 rayOrigin, FixVector3 rayEnd, FixVector3 normal, 
-												FixVector3 coord, out FixVector3 r1, out FixVector3 r2)
+		public static void LineToPlaneIntersection(FixVector3 rayOrigin, FixVector3 rayEnd, FixVector3 normal, FixVector3 coord, out FixVector3 r1, out FixVector3 r2)
 		{
 			// get d value
 			Fix64 d = FixVector3.Dot(normal, coord);
@@ -700,12 +709,7 @@ namespace SharpCollisions.Sharp3D
 			Fix64 denom = d00 * d11 - d01 * d01;
 
 			// Check for a zero denominator before division
-			// I want a higher precision for this to avoid too many errors
-			if (Fix64.Abs(denom) <= Fix64.Epsilon)
-			{
-				GD.Print("Degenerate triangle found. Cancelling operation");
-				return FixVector3.Zero;
-			}
+			if (Fix64.Abs(denom) < Fix64.Epsilon) return FixVector3.Zero;
 
 			// Compute barycentric coordinates
 			Fix64 v = (d11 * d20 - d01 * d21) / denom;

@@ -37,6 +37,7 @@ raw_radius = 1288490240
 raw_height = 2576980480
 _positionOffset = Vector3(0, 0.6, 0)
 DrawDebugShape = true
+DrawBoundingBox = true
 raw_positionOffset_y = 2576980480
 metadata/_custom_type_script = "uid://dl5rlkjokjjpc"
 

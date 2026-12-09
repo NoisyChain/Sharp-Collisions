@@ -30,6 +30,12 @@ namespace SharpCollisions.Sharp3D
             }
         }
 
+        /// <summary>
+        /// Toggle wheter if you want the precise bounding box or a capsule bounding box.
+        /// The precise bounding box is more performance intensive, but the capsule bounding box will generate more false positives.
+        /// </summary>
+        [Export] private bool UsePreciseBoundingBox = false;
+
         [ExportSubgroup("Raw Values")]
         [Export] private long raw_radius
         {
@@ -104,7 +110,7 @@ namespace SharpCollisions.Sharp3D
 
         public override void UpdateBoundingBox() 
         {
-            BoundingBox = CollisionMath3D.UpdateCylinderBoundingBox(UpperPoint, LowerPoint, Radius);
+            BoundingBox = CollisionMath3D.UpdateCylinderBoundingBox(UpperPoint, LowerPoint, Radius, UsePreciseBoundingBox);
         }
 
         private void UpdateCylinderPoints(FixVector3 position, FixVector3 rotation)

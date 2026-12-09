@@ -134,7 +134,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Box2" unique_id=1636148238]
-transform = Transform3D(0.852965, -0.14609751, 0.4999999, 0.49965534, 0.49880806, -0.7071067, -0.14634567, 0.8515186, 0.4999999, -2.3, 2, 0)
+transform = Transform3D(0.852965, -0.14500755, 0.4999999, 0.49965534, 0.4950867, -0.7071067, -0.14634567, 0.8451658, 0.4999999, -2.3, 2, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Box2/Graphics" unique_id=1571333008]
 mesh = SubResource("12")
@@ -187,11 +187,9 @@ Attachments = []
 BodyMode = 2
 Renderer = NodePath("Viewer")
 _fixedPosition = Vector3(2.5, 0.5, 2.5)
-_fixedRotation = Vector3(0, 0, 35)
 raw_fixedPosition_x = 10737418240
 raw_fixedPosition_y = 2147483648
 raw_fixedPosition_z = 10737418240
-raw_fixedRotation_z = 150323855360
 
 [node name="Collider" type="Node" parent="Capsule" unique_id=1750865308]
 script = ExtResource("9_j5skx")
@@ -211,7 +209,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Capsule" unique_id=720804035]
-transform = Transform3D(0.8191087, -0.5735632, 0, 0.5735461, 0.81913316, 0, 0, 0, 0.9998566, 2.5, 0.5, 2.5)
+transform = Transform3D(0.99994713, 0, 0, 0, 0.99997693, 0, 0, 0, 0.9998566, 2.5, 0.5, 2.5)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Capsule/Graphics" unique_id=735253551]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -261,6 +259,7 @@ metadata/_custom_type_script = "uid://vanf8ydlw1ew"
 script = ExtResource("11_076tb")
 _radius = 1.0
 _height = 0.5
+UsePreciseBoundingBox = true
 raw_radius = 4294967296
 raw_height = 2147483648
 DrawDebugShape = true
@@ -274,7 +273,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Cylinder" unique_id=1761015019]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.99999154, 0, 0, 0, 0.99999213, -2, 0.5, 1.915)
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999916, 0, 0, 0, 0.9999902, -2, 0.5, 1.915)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder/Graphics" unique_id=507983933]
 mesh = SubResource("CylinderMesh_nho35")

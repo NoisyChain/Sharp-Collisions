@@ -1,3 +1,4 @@
+using System.Drawing;
 using FixMath.NET;
 using Godot;
 using SharpCollisions.Sharp3D.GJK;
@@ -43,8 +44,8 @@ namespace SharpCollisions.Sharp3D
 					return CapsuleToCylinderCollision(colliderA as CapsuleCollider3D, colliderB as CylinderCollider3D, out Normal, out Depth, out ContactPoint);
 				else if (colliderA.Shape == CollisionType3D.Cylinder && colliderB.Shape == CollisionType3D.Capsule)
 					return CapsuleToCylinderCollision(colliderB as CapsuleCollider3D, colliderA as CylinderCollider3D, out Normal, out Depth, out ContactPoint, true);
-				else if (colliderA.Shape == CollisionType3D.Cylinder && colliderB.Shape == CollisionType3D.Cylinder)
-					return CylinderToCylinderCollision(colliderA as CylinderCollider3D, colliderB as CylinderCollider3D, out Normal, out Depth, out ContactPoint);
+				//else if (colliderA.Shape == CollisionType3D.Cylinder && colliderB.Shape == CollisionType3D.Cylinder)
+					//return CylinderToCylinderCollision(colliderA as CylinderCollider3D, colliderB as CylinderCollider3D, out Normal, out Depth, out ContactPoint);
 				else
 					return GJKCollision(colliderA, colliderB, out Normal, out Depth, out ContactPoint);
 			}
@@ -133,27 +134,37 @@ namespace SharpCollisions.Sharp3D
             return new FixVolume(minX, minY, minZ, maxX, maxY, maxZ);
         }
 
-		public static FixVolume UpdateCylinderBoundingBox(FixVector3 upperPoint, FixVector3 lowerPoint, Fix64 radius)
+		public static FixVolume UpdateCylinderBoundingBox(FixVector3 upperPoint, FixVector3 lowerPoint, Fix64 radius, bool preciseBoundingBox = true)
         {
-            Fix64 minX = upperPoint.x - radius;
-            Fix64 minY = upperPoint.y - radius;
-			Fix64 minZ = upperPoint.z - radius;
-            Fix64 maxX = upperPoint.x + radius;
-            Fix64 maxY = upperPoint.y + radius;
-			Fix64 maxZ = upperPoint.z + radius;
+			if (!preciseBoundingBox) return UpdateCapsuleBoundingBox(upperPoint, lowerPoint, radius);
+			
+			// THREE SQUARE ROOTS??? Nah lol
+			Fix64 ab_x = Fix64.Pow(Fix64.Abs(upperPoint.x - lowerPoint.x), Fix64.Two);
+			Fix64 ab_y = Fix64.Pow(Fix64.Abs(upperPoint.y - lowerPoint.y), Fix64.Two);
+			Fix64 ab_z = Fix64.Pow(Fix64.Abs(upperPoint.z - lowerPoint.z), Fix64.Two);
+			Fix64 kx = Fix64.Sqrt((ab_y + ab_z) / (ab_x + ab_y + ab_z));
+			Fix64 ky = Fix64.Sqrt((ab_x + ab_z) / (ab_x + ab_y + ab_z));
+			Fix64 kz = Fix64.Sqrt((ab_x + ab_y) / (ab_x + ab_y + ab_z));
 
-            if (lowerPoint.x < upperPoint.x)
-                minX = lowerPoint.x - radius;
+            Fix64 minX = upperPoint.x - (kx * radius);
+            Fix64 minY = upperPoint.y - (ky * radius);
+			Fix64 minZ = upperPoint.z - (kz * radius);
+            Fix64 maxX = upperPoint.x + (kx * radius);
+            Fix64 maxY = upperPoint.y + (ky * radius);
+			Fix64 maxZ = upperPoint.z + (kz * radius);
+
+			if (lowerPoint.x < upperPoint.x)
+                minX = lowerPoint.x - (kx * radius);
             if (lowerPoint.x > upperPoint.x)
-                maxX = lowerPoint.x + radius;
+                maxX = lowerPoint.x + (kx * radius);
             if (lowerPoint.y < upperPoint.y)
-                minY = lowerPoint.y - radius;
+                minY = lowerPoint.y - (ky * radius);
             if (lowerPoint.y > upperPoint.y)
-                maxY = lowerPoint.y + radius;
+                maxY = lowerPoint.y + (ky * radius);
 			if (lowerPoint.z < upperPoint.z)
-                minZ = lowerPoint.z - radius;
+                minZ = lowerPoint.z - (kz * radius);
             if (lowerPoint.z > upperPoint.z)
-                maxZ = lowerPoint.z + radius;
+                maxZ = lowerPoint.z + (kz * radius);
 
             return new FixVolume(minX, minY, minZ, maxX, maxY, maxZ);
         }
@@ -387,8 +398,39 @@ namespace SharpCollisions.Sharp3D
 			Normal = FixVector3.Zero;
             Depth = FixVector3.Zero;
             ContactPoint = FixVector3.Zero;
+			
+			FixVector3 r1 = colliderA.Center;
+            FixVector3 r2;
 
-			return false;
+			LineToPointDistance(colliderB.UpperPoint, colliderB.LowerPoint, r1, out r2);
+
+			FixVector3 direction = FixVector3.Normalize(r2 - r1);
+			FixVector3 cDir = colliderB.UpperPoint - colliderB.LowerPoint;
+
+			FixVector3 flatDirection = FixVector3.Normalize(FixVector3.TripleProduct(direction, cDir, cDir));
+
+			FixVector3 colDir = FixVector3.TripleProduct(cDir, r1 - r2, cDir);
+			FixVector3 r3 = r2 + colDir;
+			if (FixVector3.Length(r3 - r2) > colliderB.Radius)
+				r3 = r2 + (flatDirection * colliderB.Radius);
+
+			FixVector3 spherePoint = r1 + (FixVector3.Normalize(r3 - r1) * colliderA.Radius);
+
+			Fix64 radii = colliderA.Radius;
+            Fix64 distance = FixVector3.DistanceSq(r1, r3);
+			Fix64 radiiSq = radii * radii;
+
+			bool collision = distance <= radiiSq;
+
+			if (collision)
+			{
+				Normal = FixVector3.Normalize(r3 - r1);
+				if (invert) Normal = -Normal;
+				Depth = Normal * Fix64.Abs(radii - Fix64.Sqrt(distance));
+				ContactPoint = (spherePoint + r3) / Fix64.Two;
+			}
+
+			return collision;
 		}
 
 		public static bool CapsuleToCylinderCollision(CapsuleCollider3D colliderA, CylinderCollider3D colliderB, out FixVector3 Normal, out FixVector3 Depth, out FixVector3 ContactPoint, bool invert = false)
@@ -396,10 +438,49 @@ namespace SharpCollisions.Sharp3D
 			Normal = FixVector3.Zero;
             Depth = FixVector3.Zero;
             ContactPoint = FixVector3.Zero;
+			
+			FixVector3 r1 = colliderA.Center;
+            FixVector3 r2;
 
-			return false;
+			bool colB_Sphere = colliderB.Radius >= colliderB.Height;
+
+			if (colB_Sphere)
+                LineToPointDistance(colliderB.UpperPoint, colliderB.LowerPoint, r1, out r2);
+			else
+				LineToLineDistance(colliderA.UpperPoint, colliderA.LowerPoint,  colliderB.UpperPoint, colliderB.LowerPoint, out r1, out r2);
+
+			FixVector3 direction = FixVector3.Normalize(r2 - r1);
+			FixVector3 cDir = colliderB.UpperPoint - colliderB.LowerPoint;
+
+			FixVector3 flatDirection = FixVector3.Normalize(FixVector3.TripleProduct(direction, cDir, cDir));
+
+			FixVector3 colDir = FixVector3.TripleProduct(cDir, r1 - r2, cDir);
+			FixVector3 r3 = r2 + colDir;
+			if (FixVector3.LengthSq(r3 - r2) > colliderB.Radius * colliderB.Radius)
+				r3 = r2 + (flatDirection * colliderB.Radius);
+			
+			LineToPointDistance(colliderA.UpperPoint, colliderA.LowerPoint, r3, out FixVector3 r4);
+
+			FixVector3 capsulePoint = r4 + (FixVector3.Normalize(r3 - r4) * colliderA.Radius);
+
+			Fix64 radii = colliderA.Radius;
+            Fix64 distance = FixVector3.DistanceSq(r4, r3);
+			Fix64 radiiSq = radii * radii;
+
+			bool collision = distance <= radiiSq;			
+
+			if (collision)
+			{
+				Normal = FixVector3.Normalize(r3 - r4);
+				if (invert) Normal = -Normal;
+				Depth = Normal * Fix64.Abs(radii - Fix64.Sqrt(distance));
+				ContactPoint = (capsulePoint + r3) / Fix64.Two;
+			}
+
+			return collision;
 		}
 
+		// TODO: cylinder/cylinder collision without GJK
 		public static bool CylinderToCylinderCollision(CylinderCollider3D colliderA, CylinderCollider3D colliderB, out FixVector3 Normal, out FixVector3 Depth, out FixVector3 ContactPoint)
 		{
 			Normal = FixVector3.Zero;
@@ -407,6 +488,53 @@ namespace SharpCollisions.Sharp3D
             ContactPoint = FixVector3.Zero;
 
 			return false;
+
+			/*FixVector3 r1;
+            FixVector3 r2;
+
+			LineToLineDistance(colliderA.UpperPoint, colliderA.LowerPoint, colliderB.UpperPoint, colliderB.LowerPoint, out r1, out r2);
+
+			FixVector3 direction = FixVector3.Normalize(r2 - r1);
+			FixVector3 cDirA = colliderA.UpperPoint - colliderA.LowerPoint;
+			FixVector3 cDirB = colliderB.UpperPoint - colliderB.LowerPoint;
+
+			FixVector3 flatDirectionA = -FixVector3.Normalize(FixVector3.TripleProduct(direction, cDirA, cDirA));
+			FixVector3 flatDirectionB = FixVector3.Normalize(FixVector3.TripleProduct(direction, cDirB, cDirB));
+
+			FixVector3 colDirA = FixVector3.TripleProduct(cDirA, -(r1 - r2), cDirA);
+			FixVector3 r3 = r1 + colDirA;
+			Fix64 radii = colliderA.Radius + colliderB.Radius;
+			if (FixVector3.LengthSq(r1 - r3) > colliderA.Radius * colliderA.Radius)
+			{
+				r3 = r1;// + (flatDirectionA * colliderA.Radius);
+				radii = colliderB.Radius;
+			}
+
+			FixVector3 colDirB = FixVector3.TripleProduct(cDirB, r1 - r2, cDirB);
+			FixVector3 r4 = r2 + colDirB;
+			if (FixVector3.LengthSq(r2 - r4) > colliderB.Radius * colliderB.Radius)
+			{
+				r4 = r2;// + (flatDirectionB * colliderB.Radius);
+				radii = colliderA.Radius;
+			}
+
+			CustomDebugDraw.DrawSimpleSphere((Vector3)r3, Vector3.Right, Vector3.Up, Vector3.Forward, 0.2f, Colors.Orange);
+			CustomDebugDraw.DrawSimpleSphere((Vector3)r4, Vector3.Right, Vector3.Up, Vector3.Forward, 0.2f, Colors.Bisque);
+
+			
+
+			Fix64 radiiSq = radii * radii;
+            Fix64 distance = FixVector3.DistanceSq(r3, r4);
+			bool collision = distance <= radiiSq;
+
+			if (collision)
+			{
+				Normal = FixVector3.Normalize(r4 - r3);
+				Depth = Normal * Fix64.Abs(radii - Fix64.Sqrt(distance));
+				ContactPoint = (r3 + r4) / Fix64.Two;
+			}
+
+			return collision;*/
 		}
 
 		public static bool GJKCollision(SharpCollider3D colliderA, SharpCollider3D colliderB, out FixVector3 Normal, out FixVector3 Depth, out FixVector3 ContactPoint)
@@ -530,8 +658,26 @@ namespace SharpCollisions.Sharp3D
 			}
 		}
 
-		public static void LineToPlaneIntersection(FixVector3 rayOrigin, FixVector3 rayEnd, FixVector3 normal, 
-												FixVector3 coord, out FixVector3 r1, out FixVector3 r2)
+		public static void LineToPlaneIntersection(FixVector3 rayOrigin, FixVector3 rayDirection, FixVector3 normal, FixVector3 coord, out FixVector3 r1)
+		{
+			// get d value
+			Fix64 d = FixVector3.Dot(normal, coord);
+			//FixVector3 rayNormal = FixVector3.Normalize(rayEnd - rayOrigin);
+
+			//Avoid divisions by zero
+			if (FixVector3.Dot(normal, rayDirection) == Fix64.Zero)
+			{
+				r1 = FixVector3.Zero; // No intersection, the line is parallel to the plane
+				return;
+			}
+
+			// Compute the X value for the directed line ray intersecting the plane
+			Fix64 x = (d - FixVector3.Dot(normal, rayOrigin)) / FixVector3.Dot(normal, rayDirection);
+
+			r1 = rayOrigin + rayDirection * x; //Make sure your ray vector is normalized
+		}
+
+		public static void LineToPlaneIntersection(FixVector3 rayOrigin, FixVector3 rayEnd, FixVector3 normal, FixVector3 coord, out FixVector3 r1, out FixVector3 r2)
 		{
 			// get d value
 			Fix64 d = FixVector3.Dot(normal, coord);
@@ -571,12 +717,7 @@ namespace SharpCollisions.Sharp3D
 			Fix64 denom = d00 * d11 - d01 * d01;
 
 			// Check for a zero denominator before division
-			// I want a higher precision for this to avoid too many errors
-			if (Fix64.Abs(denom) <= Fix64.Epsilon)
-			{
-				GD.Print("Degenerate triangle found. Cancelling operation");
-				return FixVector3.Zero;
-			}
+			if (Fix64.Abs(denom) < Fix64.Epsilon) return FixVector3.Zero;
 
 			// Compute barycentric coordinates
 			Fix64 v = (d11 * d20 - d01 * d21) / denom;

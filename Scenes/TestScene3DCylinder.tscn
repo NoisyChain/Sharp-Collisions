@@ -1,0 +1,601 @@
+[gd_scene format=3 uid="uid://j4kc3f3so57l"]
+
+[ext_resource type="PackedScene" uid="uid://b8anaih0004go" path="res://Scenes/FPSDisplay.tscn" id="1_7w50b"]
+[ext_resource type="Script" uid="uid://dswu8dcd4cdwi" path="res://addons/SharpCollisions/General/SharpManager.cs" id="2_lkl5a"]
+[ext_resource type="PackedScene" uid="uid://cxctb6sljsari" path="res://Scenes/Examples/PreviewBody_Controller3DAlt.tscn" id="3_7w50b"]
+[ext_resource type="Script" uid="uid://vanf8ydlw1ew" path="res://addons/SharpCollisions/Collider3D/Commons/SharpBody3D.cs" id="4_8l285"]
+[ext_resource type="Script" uid="uid://s1sf13a5bmwf" path="res://addons/SharpCollisions/Collider3D/Colliders/BoxCollider3D.cs" id="5_6axde"]
+[ext_resource type="Script" uid="uid://cjdj043ji4yll" path="res://addons/SharpCollisions/Collider3D/Commons/SharpRenderer3D.cs" id="6_kqhe5"]
+[ext_resource type="Script" uid="uid://bibw4tjrys580" path="res://addons/SharpCollisions/Examples/Rotator.cs" id="7_re7p8"]
+[ext_resource type="Script" uid="uid://44pibwortjvd" path="res://addons/SharpCollisions/Collider3D/Colliders/SphereCollider3D.cs" id="8_pxwpb"]
+[ext_resource type="Script" uid="uid://cg5dxxak4nmpf" path="res://addons/SharpCollisions/Collider3D/Colliders/CapsuleCollider3D.cs" id="9_j5skx"]
+[ext_resource type="Script" uid="uid://c5oybgm7k4u0b" path="res://addons/SharpCollisions/Collider3D/Colliders/ConvexShapeCollider3D.cs" id="10_5mxg0"]
+[ext_resource type="Script" uid="uid://dl5rlkjokjjpc" path="res://addons/SharpCollisions/Collider3D/Colliders/CylinderCollider3D.cs" id="11_076tb"]
+[ext_resource type="Script" uid="uid://ci8a6nfvfh35" path="res://addons/SharpCollisions/Collider3D/Colliders/SlopeCollider3D.cs" id="12_h8cif"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_earb3"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="12"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="SphereMesh" id="15"]
+radius = 1.0
+height = 2.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_omnyj"]
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nho35"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="PrismMesh" id="PrismMesh_nho35"]
+left_to_right = 0.0
+size = Vector3(3, 1.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6erxl"]
+size = Vector3(4, 0.2, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3dihv"]
+size = Vector3(8, 2, 0.2)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ebdch"]
+
+[sub_resource type="Sky" id="Sky_qbv02"]
+sky_material = SubResource("ProceduralSkyMaterial_ebdch")
+
+[sub_resource type="Environment" id="Environment_bff8o"]
+background_mode = 2
+sky = SubResource("Sky_qbv02")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 2
+
+[node name="Main2" type="Node3D" unique_id=976484264]
+
+[node name="FPS_HUD" parent="." unique_id=258498013 instance=ExtResource("1_7w50b")]
+
+[node name="PhysicsManager" type="Node" parent="." unique_id=10007918 node_paths=PackedStringArray("nodes")]
+script = ExtResource("2_lkl5a")
+nodes = [NodePath("../Character"), NodePath("../Box"), NodePath("../Box2"), NodePath("../Sphere"), NodePath("../Capsule"), NodePath("../Polygon"), NodePath("../Cylinder"), NodePath("../Slope"), NodePath("../Floor"), NodePath("../Floor2"), NodePath("../Floor3"), NodePath("../Floor4"), NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3"), NodePath("../Wall4")]
+debugLineThickness = 0.012
+ShowDebugShapes = true
+
+[node name="Character" parent="." unique_id=31245260 instance=ExtResource("3_7w50b")]
+SlopeLimit = 85
+
+[node name="Box" type="Node" parent="." unique_id=1081059431 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(0, 1, -2.9)
+raw_fixedPosition_y = 4294967296
+raw_fixedPosition_z = -12455405158
+
+[node name="Collider" type="Node" parent="Box" unique_id=2129545849]
+script = ExtResource("5_6axde")
+_extents = Vector3(1, 1, 1)
+raw_extents_x = 4294967296
+raw_extents_y = 4294967296
+raw_extents_z = 4294967296
+_points = []
+Faces = []
+DrawDebugShape = true
+
+[node name="Viewer" type="Node" parent="Box" unique_id=835084989 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Box" unique_id=415964012]
+transform = Transform3D(0.9999492, 0, 0, 0, 0.9999987, 0, 0, 0, 0.9999501, 0, 1, -2.9)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Box/Graphics" unique_id=1644634995]
+mesh = SubResource("BoxMesh_earb3")
+skeleton = NodePath("../..")
+
+[node name="Box2" type="Node" parent="." unique_id=1947746478 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("7_re7p8")
+RotationSpeed = Vector3(2000, 2000, 2000)
+Colliders = [NodePath("Collider")]
+Attachments = []
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(-2.3, 2, 0)
+_fixedRotation = Vector3(45, 45, 45)
+raw_fixedPosition_x = -9878424780
+raw_fixedPosition_y = 8589934592
+raw_fixedRotation_x = 193273528320
+raw_fixedRotation_y = 193273528320
+raw_fixedRotation_z = 193273528320
+
+[node name="Collider" type="Node" parent="Box2" unique_id=446416587]
+script = ExtResource("5_6axde")
+_extents = Vector3(1, 1, 1)
+raw_extents_x = 4294967296
+raw_extents_y = 4294967296
+raw_extents_z = 4294967296
+_points = []
+Faces = []
+DrawDebugShape = true
+DrawBoundingBox = true
+
+[node name="Viewer" type="Node" parent="Box2" unique_id=1792602747 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Box2" unique_id=1636148238]
+transform = Transform3D(0.852965, -0.1410762, 0.4999999, 0.49965534, 0.48166427, -0.7071067, -0.14634567, 0.8222523, 0.4999999, -2.3, 2, 0)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Box2/Graphics" unique_id=1571333008]
+mesh = SubResource("12")
+skeleton = NodePath("../..")
+
+[node name="Sphere" type="Node" parent="." unique_id=808666458 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("7_re7p8")
+RotationSpeed = Vector3(1100, 1100, 1100)
+Colliders = [NodePath("Collider"), NodePath("Collider2")]
+Attachments = []
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(2.5, 1.23, 0)
+raw_fixedPosition_x = 10737418240
+raw_fixedPosition_y = 5282809856
+
+[node name="Collider" type="Node" parent="Sphere" unique_id=558115889]
+script = ExtResource("8_pxwpb")
+_radius = 1.0
+raw_radius = 4294967296
+DrawDebugShape = true
+DrawBoundingBox = true
+
+[node name="Collider2" type="Node" parent="Sphere" unique_id=213469181]
+script = ExtResource("8_pxwpb")
+_radius = 1.0
+raw_radius = 4294967296
+_positionOffset = Vector3(-0.9, 0.4, 0)
+DrawDebugShape = true
+DrawBoundingBox = true
+raw_positionOffset_x = -3865470566
+raw_positionOffset_y = 1717986918
+
+[node name="Viewer" type="Node" parent="Sphere" unique_id=954135472 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Sphere" unique_id=1926988097]
+transform = Transform3D(0.9998683, 0, 0, 0, 0.99999386, 0, 0, 0, 0.9998674, 2.5, 1.23, 0)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Sphere/Graphics" unique_id=76623510]
+mesh = SubResource("15")
+skeleton = NodePath("../..")
+
+[node name="Capsule" type="Node" parent="." unique_id=1601446681 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(2.5, 0.5, 2.5)
+raw_fixedPosition_x = 10737418240
+raw_fixedPosition_y = 2147483648
+raw_fixedPosition_z = 10737418240
+
+[node name="Collider" type="Node" parent="Capsule" unique_id=1750865308]
+script = ExtResource("9_j5skx")
+_radius = 0.5
+_height = 1.0
+raw_radius = 2147483648
+raw_height = 4294967296
+_rotationOffset = Vector3(0, 0, 90)
+DrawDebugShape = true
+DrawBoundingBox = true
+raw_rotationOffset_z = 386547056640
+
+[node name="Viewer" type="Node" parent="Capsule" unique_id=1929167194 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Capsule" unique_id=720804035]
+transform = Transform3D(0.99994713, 0, 0, 0, 0.99997693, 0, 0, 0, 0.9998566, 2.5, 0.5, 2.5)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Capsule/Graphics" unique_id=735253551]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_omnyj")
+skeleton = NodePath("../..")
+
+[node name="Polygon" type="Node" parent="." unique_id=915376384 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(0, 1, 2)
+raw_fixedPosition_y = 4294967296
+raw_fixedPosition_z = 8589934592
+Active = false
+AutoStart = false
+
+[node name="Collider" type="Node" parent="Polygon" unique_id=1404406652]
+script = ExtResource("10_5mxg0")
+_points = []
+Faces = []
+DrawDebugShape = true
+
+[node name="Viewer" type="Node" parent="Polygon" unique_id=1203226574 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Polygon" unique_id=134371332]
+transform = Transform3D(0.999997, 0, 0, 0, 0.999998, 0, 0, 0, 0.999999, 0, 1, 2)
+visible = false
+
+[node name="Cylinder" type="Node" parent="." unique_id=377539652 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(-2, 0.5, 1.915)
+raw_fixedPosition_x = -8589934592
+raw_fixedPosition_y = 2147483648
+raw_fixedPosition_z = 8224862208
+metadata/_custom_type_script = "uid://vanf8ydlw1ew"
+
+[node name="Collider" type="Node" parent="Cylinder" unique_id=784900548]
+script = ExtResource("11_076tb")
+_radius = 1.0
+_height = 0.5
+UsePreciseBoundingBox = true
+raw_radius = 4294967296
+raw_height = 2147483648
+DrawDebugShape = true
+DrawBoundingBox = true
+metadata/_custom_type_script = "uid://dl5rlkjokjjpc"
+
+[node name="Viewer" type="Node" parent="Cylinder" unique_id=191114123 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Cylinder" unique_id=1761015019]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999916, 0, 0, 0, 0.9999902, -2, 0.5, 1.915)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder/Graphics" unique_id=507983933]
+mesh = SubResource("CylinderMesh_nho35")
+
+[node name="Slope" type="Node" parent="." unique_id=790117379 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(0, 0.75, 3.4)
+raw_fixedPosition_y = 3221225472
+raw_fixedPosition_z = 14602889216
+metadata/_custom_type_script = "uid://vanf8ydlw1ew"
+
+[node name="Collider" type="Node" parent="Slope" unique_id=1675963429]
+script = ExtResource("12_h8cif")
+_extents = Vector3(0.5, 0.75, 1.5)
+raw_extents_x = 2147483648
+raw_extents_y = 3221225472
+raw_extents_z = 6442450944
+_points = []
+Faces = []
+_rotationOffset = Vector3(0, 90, 0)
+DrawDebugShape = true
+DrawBoundingBox = true
+raw_rotationOffset_y = 386547056640
+metadata/_custom_type_script = "uid://ci8a6nfvfh35"
+
+[node name="Viewer" type="Node" parent="Slope" unique_id=1201527485 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Slope" unique_id=1373596109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 3.4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Slope/Graphics" unique_id=1338947922]
+mesh = SubResource("PrismMesh_nho35")
+
+[node name="Floor" type="Node" parent="." unique_id=1367089990 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(2, -0.1, 2)
+raw_fixedPosition_x = 8589934592
+raw_fixedPosition_y = -429496729
+raw_fixedPosition_z = 8589934592
+
+[node name="Collider" type="Node" parent="Floor" unique_id=1884077420]
+script = ExtResource("5_6axde")
+_extents = Vector3(2, 0.1, 2)
+raw_extents_x = 8589934592
+raw_extents_y = 429496729
+raw_extents_z = 8589934592
+_points = []
+Faces = []
+DrawDebugShape = true
+
+[node name="Viewer" type="Node" parent="Floor" unique_id=468504915 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Floor" unique_id=498634527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.1, 2)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Floor/Graphics" unique_id=713853459]
+mesh = SubResource("BoxMesh_6erxl")
+skeleton = NodePath("../..")
+
+[node name="Floor2" type="Node" parent="." unique_id=1182786683 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(-2, -0.1, 2)
+raw_fixedPosition_x = -8589934592
+raw_fixedPosition_y = -429496729
+raw_fixedPosition_z = 8589934592
+
+[node name="Collider" type="Node" parent="Floor2" unique_id=1591855649]
+script = ExtResource("5_6axde")
+_extents = Vector3(2, 0.1, 2)
+raw_extents_x = 8589934592
+raw_extents_y = 429496729
+raw_extents_z = 8589934592
+_points = []
+Faces = []
+DrawDebugShape = true
+
+[node name="Viewer" type="Node" parent="Floor2" unique_id=398877838 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Floor2" unique_id=209033362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.1, 2)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Floor2/Graphics" unique_id=60196511]
+mesh = SubResource("BoxMesh_6erxl")
+skeleton = NodePath("../..")
+
+[node name="Floor3" type="Node" parent="." unique_id=1482120462 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(-2, -0.1, -2)
+raw_fixedPosition_x = -8589934592
+raw_fixedPosition_y = -429496729
+raw_fixedPosition_z = -8589934592
+
+[node name="Collider" type="Node" parent="Floor3" unique_id=1652327953]
+script = ExtResource("5_6axde")
+_extents = Vector3(2, 0.1, 2)
+raw_extents_x = 8589934592
+raw_extents_y = 429496729
+raw_extents_z = 8589934592
+_points = []
+Faces = []
+DrawDebugShape = true
+
+[node name="Viewer" type="Node" parent="Floor3" unique_id=1120595067 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Floor3" unique_id=696311031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.1, -2)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Floor3/Graphics" unique_id=1618124962]
+mesh = SubResource("BoxMesh_6erxl")
+skeleton = NodePath("../..")
+
+[node name="Floor4" type="Node" parent="." unique_id=1067453103 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(2, -0.1, -2)
+raw_fixedPosition_x = 8589934592
+raw_fixedPosition_y = -429496729
+raw_fixedPosition_z = -8589934592
+
+[node name="Collider" type="Node" parent="Floor4" unique_id=992986632]
+script = ExtResource("5_6axde")
+_extents = Vector3(2, 0.1, 2)
+raw_extents_x = 8589934592
+raw_extents_y = 429496729
+raw_extents_z = 8589934592
+_points = []
+Faces = []
+DrawDebugShape = true
+
+[node name="Viewer" type="Node" parent="Floor4" unique_id=1016643744 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Floor4" unique_id=1420323814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.1, -2)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Floor4/Graphics" unique_id=191446920]
+mesh = SubResource("BoxMesh_6erxl")
+skeleton = NodePath("../..")
+
+[node name="Wall" type="Node" parent="." unique_id=406248043 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(0, 1, -4)
+raw_fixedPosition_y = 4294967296
+raw_fixedPosition_z = -17179869184
+
+[node name="Collider" type="Node" parent="Wall" unique_id=1476518972]
+script = ExtResource("5_6axde")
+_extents = Vector3(4, 1, 0.1)
+raw_extents_x = 17179869184
+raw_extents_y = 4294967296
+raw_extents_z = 429496729
+_points = []
+Faces = []
+DrawDebugShape = true
+
+[node name="Viewer" type="Node" parent="Wall" unique_id=1549657816 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Wall" unique_id=1029909300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -4)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Wall/Graphics" unique_id=1383200897]
+mesh = SubResource("BoxMesh_3dihv")
+skeleton = NodePath("../..")
+
+[node name="Wall2" type="Node" parent="." unique_id=77662407 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(0, 1, 4)
+raw_fixedPosition_y = 4294967296
+raw_fixedPosition_z = 17179869184
+
+[node name="Collider" type="Node" parent="Wall2" unique_id=1679628770]
+script = ExtResource("5_6axde")
+_extents = Vector3(4, 1, 0.1)
+raw_extents_x = 17179869184
+raw_extents_y = 4294967296
+raw_extents_z = 429496729
+_points = []
+Faces = []
+DrawDebugShape = true
+
+[node name="Viewer" type="Node" parent="Wall2" unique_id=1740550137 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Wall2" unique_id=1442403018]
+transform = Transform3D(0.999997, 0, 0, 0, 0.999997, 0, 0, 0, 0.999995, 0, 1, 4)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Wall2/Graphics" unique_id=14545833]
+visible = false
+mesh = SubResource("BoxMesh_3dihv")
+skeleton = NodePath("../..")
+
+[node name="Wall3" type="Node" parent="." unique_id=625899104 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(4, 1, 0)
+raw_fixedPosition_x = 17179869184
+raw_fixedPosition_y = 4294967296
+
+[node name="Collider" type="Node" parent="Wall3" unique_id=223356332]
+script = ExtResource("5_6axde")
+_extents = Vector3(0.1, 1, 4)
+raw_extents_x = 429496729
+raw_extents_y = 4294967296
+raw_extents_z = 17179869184
+_points = []
+Faces = []
+DrawDebugShape = true
+
+[node name="Viewer" type="Node" parent="Wall3" unique_id=2129789896 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Wall3" unique_id=1507931151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 0)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Wall3/Graphics" unique_id=1269334001]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("BoxMesh_3dihv")
+skeleton = NodePath("../..")
+
+[node name="Wall4" type="Node" parent="." unique_id=1293482761 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+script = ExtResource("4_8l285")
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+Renderer = NodePath("Viewer")
+_fixedPosition = Vector3(-4, 1, 0)
+raw_fixedPosition_x = -17179869184
+raw_fixedPosition_y = 4294967296
+
+[node name="Collider" type="Node" parent="Wall4" unique_id=366076501]
+script = ExtResource("5_6axde")
+_extents = Vector3(0.1, 1, 4)
+raw_extents_x = 429496729
+raw_extents_y = 4294967296
+raw_extents_z = 17179869184
+_points = []
+Faces = []
+DrawDebugShape = true
+
+[node name="Viewer" type="Node" parent="Wall4" unique_id=314160355 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("6_kqhe5")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="Wall4" unique_id=658102628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 0)
+
+[node name="MeshInstance" type="MeshInstance3D" parent="Wall4/Graphics" unique_id=1117059902]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("BoxMesh_3dihv")
+skeleton = NodePath("../..")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1296049318]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 2.70268, 5.21228)
+current = true
+size = 9.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1431972228]
+environment = SubResource("Environment_bff8o")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1928249852]
+transform = Transform3D(0.76591, 0.470268, -0.43844, 0, 0.681922, 0.731425, 0.642948, -0.560206, 0.522291, -1.96341, 1.98419, 3.05469)
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 25.0

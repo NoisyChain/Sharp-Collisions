@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cxctb6sljsari"]
+
+[ext_resource type="Script" uid="uid://brxmtpxfbr6ug" path="res://addons/SharpCollisions/Examples/CharacterController3D.cs" id="1_ggb2r"]
+[ext_resource type="Script" uid="uid://dl5rlkjokjjpc" path="res://addons/SharpCollisions/Collider3D/Colliders/CylinderCollider3D.cs" id="2_ggb2r"]
+[ext_resource type="Script" uid="uid://cjdj043ji4yll" path="res://addons/SharpCollisions/Collider3D/Commons/SharpRenderer3D.cs" id="3_hybbb"]
+[ext_resource type="Texture2D" uid="uid://bx6bfwnydn8wd" path="res://icon_circle.png" id="4_4jv0h"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ooua1"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.9
+radial_segments = 16
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qdvso"]
+albedo_texture = ExtResource("4_4jv0h")
+
+[sub_resource type="SphereMesh" id="SphereMesh_03unl"]
+material = SubResource("StandardMaterial3D_qdvso")
+radius = 0.3
+height = 0.6
+radial_segments = 12
+rings = 8
+
+[node name="Body" type="Node" unique_id=31245260 node_paths=PackedStringArray("debug", "Colliders", "Attachments", "Renderer")]
+script = ExtResource("1_ggb2r")
+debug = NodePath("Debug/DebugText")
+Colliders = [NodePath("Collider")]
+Attachments = []
+Renderer = NodePath("Viewer")
+
+[node name="Collider" type="Node" parent="." unique_id=183026360]
+script = ExtResource("2_ggb2r")
+_radius = 0.3
+_height = 0.6
+raw_radius = 1288490240
+raw_height = 2576980480
+_positionOffset = Vector3(0, 0.6, 0)
+DrawDebugShape = true
+DrawBoundingBox = true
+raw_positionOffset_y = 2576980480
+metadata/_custom_type_script = "uid://dl5rlkjokjjpc"
+
+[node name="Viewer" type="Node" parent="." unique_id=1736118793 node_paths=PackedStringArray("transform", "viewerNode")]
+script = ExtResource("3_hybbb")
+transform = NodePath("..")
+viewerNode = NodePath("../Graphics")
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
+
+[node name="Graphics" type="Node3D" parent="." unique_id=2147298004]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Graphics" unique_id=344211885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("CylinderMesh_ooua1")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Graphics" unique_id=397911805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("SphereMesh_03unl")
+
+[node name="Debug" type="Control" parent="." unique_id=773524153]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DebugText" type="Label" parent="Debug" unique_id=653390593]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

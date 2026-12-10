@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using FixMath.NET;
 using Godot;
 
@@ -42,6 +43,8 @@ namespace SharpCollisions.Sharp3D
         [Export] private Label debug;
         private string debugText;
 
+        private List<FixVector3> contactPoints = new List<FixVector3>();
+
         public bool IsOnGround() 
         {
             if (!HasColliders()) return false;
@@ -65,6 +68,7 @@ namespace SharpCollisions.Sharp3D
 
         public override void _FixedProcess(Fix64 delta)
         {
+            contactPoints.Clear();
             /*FixVector3 AddDegrees = new FixVector3(Fix64.Zero, Fix64.Zero, (Fix64)90);
 
             
@@ -164,12 +168,21 @@ namespace SharpCollisions.Sharp3D
         public override void _Process(double delta)
         {
             base._Process(delta);
-            debug.Text = debugText;
+            if (debug != null) debug.Text = debugText;
+        }
+
+        public override void RenderNode(bool debug)
+        {
+            base.RenderNode(debug);
+            if (debug)
+            {
+                foreach (FixVector3 point in contactPoints)
+                    CustomDebugDraw.DrawSimpleSphere((Vector3)point, Vector3.Right, Vector3.Up, Vector3.Forward, 0.2f, Colors.Orange);
+            }
         }
 
         public void GetSurfaceData(CollisionResult3D surface)
         {
-            //
             if (!IsValidFloor(surface.CollidedWith.CollisionLayers)) return;
             Fix64 err = (Fix64)0.1;
             Fix64 surfaceDot = FixVector3.Dot(surface.Normal, Up);
@@ -217,19 +230,20 @@ namespace SharpCollisions.Sharp3D
         public override void OnBeginOverlap(CollisionResult3D collision)
         {
             base.OnBeginOverlap(collision);
-            GD.Print(collision.CollidedWith.GetBodyID());
+            GD.Print($"Collision in! :: {collision.CollidedWith.GetBodyID()}");
         }
 
         public override void OnOverlap(CollisionResult3D collision)
         {
             base.OnOverlap(collision);
             GetSurfaceData(collision);
+            contactPoints.Add(collision.ContactPoint);
         }
 
         public override void OnEndOverlap(CollisionResult3D collision)
         {
             base.OnEndOverlap(collision);
-            GD.Print(collision.CollidedWith.GetBodyID());
+            GD.Print($"Collision out! :: {collision.CollidedWith.GetBodyID()}");
         }
     }
 }

@@ -9,6 +9,7 @@ Deterministic collision system written in C#
 - Space partitioning for broad phase (quadtree for 2D/ octree for 3D)
 - AABB collisions
 - Sphere/Capsule collisions using distance checks
+- Cylinder collisions (not 100% reliable (cylinders are surprisingly hard), but functional and stable enough)
 - Convex polygon collisions using GJK-EPA algorithms
 - Collision layers / Ignore collisions
 - Triggers

@@ -224,7 +224,7 @@ namespace FixMath.NET
 
 		public static bool IsSameDirection(FixVector3 a, FixVector3 b)
 		{
-			return Dot(a, b) > Fix64.Zero;
+			return Dot(a, b) > Fix64.Epsilon;
 		}
 		
 		public static bool Approximate(FixVector3 a, FixVector3 b)

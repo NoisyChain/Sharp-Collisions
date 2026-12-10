@@ -44,30 +44,29 @@ namespace SharpCollisions.Sharp3D.GJK
 		public FixVector3 SphereSupport(SphereCollider3D collider, FixVector3 direction)
 		{
 			FixVector3 NormalizedDirection = FixVector3.Normalize(direction);
-			return collider.Center + collider.Radius * NormalizedDirection;
+			return collider.Center + (NormalizedDirection * collider.Radius);
 		}
 		public FixVector3 CapsuleSupport(CapsuleCollider3D collider, FixVector3 direction)
         {
             FixVector3 NormalizedDirection = FixVector3.Normalize(direction);
             Fix64 Dy = FixVector3.Dot(NormalizedDirection, collider.UpperPoint - collider.LowerPoint);
-
-            if (Dy == Fix64.Zero) return collider.Center + collider.Radius * NormalizedDirection;
-            else return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) + collider.Radius * NormalizedDirection;
+            return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) +  (NormalizedDirection * collider.Radius);
         }
 		public FixVector3 CylinderSupport(CylinderCollider3D collider, FixVector3 direction)
         {
-			/*dir = matRS_inverse*dir; //find support in model space
+			FixVector3 NormalizedDirection = FixVector3.Normalize(direction);
+			FixVector3 CylinderDirection = collider.UpperPoint - collider.LowerPoint;
 
-			vec3 dir_xz = vec3(dir.x, 0, dir.z);
-			vec3 result = normalise(dir_xz)*r;
-			result.y = (dir.y>0) ? y_cap : y_base;
+			// Haven't seen anyone do it like this
+			// Instead of converting the support direction from global to local space 
+			// to convert the support point to global space again, I use a triple product
+			// to "flatten" the support direction on the cylinder's surface
+			// Maybe there's a reason for nobody do it but it seems to be working consistently
+			// and it does exactly what I wanted so it's perfect for now
+			FixVector3 FlatDirection = FixVector3.TripleProduct(NormalizedDirection, CylinderDirection, CylinderDirection);
 
-			return matRS*result + pos; //convert support to world space*/
-            FixVector3 NormalizedDirection = FixVector3.Normalize(direction);
-            Fix64 Dy = FixVector3.Dot(NormalizedDirection, collider.UpperPoint - collider.LowerPoint);
-
-            if (Dy == Fix64.Zero) return collider.Center + collider.Radius * NormalizedDirection;
-            else return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) + collider.Radius * NormalizedDirection;
+			Fix64 Dy = FixVector3.Dot(NormalizedDirection, CylinderDirection);
+            return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) + (-FixVector3.Normalize(FlatDirection) * collider.Radius);
 		}
 		public FixVector3 ConvexShapeSupport(ConvexShapeCollider3D collider, FixVector3 direction)
         {
@@ -251,16 +250,19 @@ namespace SharpCollisions.Sharp3D.GJK
 			for(int i = 0; i < polytope.Faces.Count; i++)
 			{
 				IntPack3 face = polytope.Faces[i];
+				FixVector3 pointA = polytope.Vertices[face.a].Point();
+				FixVector3 pointB = polytope.Vertices[face.b].Point();
+				FixVector3 pointC = polytope.Vertices[face.c].Point();
 
-				FixVector3 ab = polytope.Vertices[face.b].Point() - polytope.Vertices[face.a].Point();
-				FixVector3 ac = polytope.Vertices[face.c].Point() - polytope.Vertices[face.a].Point();
+				FixVector3 ab = pointB - pointA;
+				FixVector3 ac = pointC - pointA;
 				FixVector3 norm = FixVector3.Normalize(FixVector3.Cross(ab, ac));
 
-				FixVector3 a0 = polytope.Vertices[face.a].Point() * Fix64.NegativeOne;
+				FixVector3 a0 = pointA * Fix64.NegativeOne;
 				if(FixVector3.IsSameDirection(a0, norm))
 					norm *= Fix64.NegativeOne;
 
-				if(FixVector3.IsSameDirection(norm, extendPoint.Point() - polytope.Vertices[face.a].Point()))
+				if(FixVector3.IsSameDirection(norm, extendPoint.Point() - pointA))
 					removalFaces.Add(i);
 			}
 
@@ -319,19 +321,18 @@ namespace SharpCollisions.Sharp3D.GJK
 			for (int i = 0; i < polytope.Faces.Count; i++)
 			{
 				IntPack3 face = polytope.Faces[i];
+				FixVector3 pointA = polytope.Vertices[face.a].Point();
+				FixVector3 pointB = polytope.Vertices[face.b].Point();
+				FixVector3 pointC = polytope.Vertices[face.c].Point();
 
-				FixVector3 norm = FixVector3.GetPlaneNormal(
-					polytope.Vertices[face.a].Point(), 
-					polytope.Vertices[face.b].Point(), 
-					polytope.Vertices[face.c].Point()
-				);
+				FixVector3 norm = FixVector3.GetPlaneNormal(pointA, pointB, pointC);
 
-				FixVector3 a0 = polytope.Vertices[face.a].Point() * Fix64.NegativeOne;
+				FixVector3 a0 = pointA * Fix64.NegativeOne;
 				
 				if(FixVector3.IsSameDirection(a0, norm))
 					norm *= Fix64.NegativeOne;
 
-				Fix64 dist = FixVector3.Dot(polytope.Vertices[face.a].Point(), norm);
+				Fix64 dist = FixVector3.Dot(pointA, norm);
 
 				if(dist < distance)
 				{
@@ -391,33 +392,34 @@ namespace SharpCollisions.Sharp3D.GJK
 		//https://github.com/exatb/GJKEPA
 		public FixVector3 GetContactPoint(Polytope3D polytope, FixVector3 normal)
 		{
-			Fix64 distance = FixVector3.Dot(polytope.Vertices[polytope.GetClosestFace().a].Point(), normal);
+			IntPack3 face = polytope.GetClosestFace();
+			SupportPoint3D pointA = polytope.Vertices[face.a];
+			SupportPoint3D pointB = polytope.Vertices[face.b];
+			SupportPoint3D pointC = polytope.Vertices[face.c];
+
+			Fix64 distance = FixVector3.Dot(pointA.Point(), normal);
         	FixVector3 projectedPoint = -distance * normal;
 
 			FixVector3 barCoord = CollisionMath3D.GetBarycentricCoordinates(
 				projectedPoint, 
-				polytope.Vertices[polytope.GetClosestFace().a].Point(), 
-				polytope.Vertices[polytope.GetClosestFace().b].Point(), 
-				polytope.Vertices[polytope.GetClosestFace().c].Point()
+				pointA.Point(), 
+				pointB.Point(), 
+				pointC.Point()
 			);
 
 			// In case a degenerate triangle is found, create a dummy point so it doesn't return 0
 			if (barCoord == FixVector3.Zero)
 			{
-				barCoord = FixVector3.FindTriangleCentroid(
-					polytope.Vertices[polytope.GetClosestFace().a].Point(), 
-					polytope.Vertices[polytope.GetClosestFace().b].Point(), 
-					polytope.Vertices[polytope.GetClosestFace().c].Point()
-				);
+				barCoord = FixVector3.FindTriangleCentroid(pointA.Point(), pointB.Point(), pointC.Point());
 			}
 
-			FixVector3 contactPointA = (barCoord.x * polytope.Vertices[polytope.GetClosestFace().a].pointA) + 
-										(barCoord.y * polytope.Vertices[polytope.GetClosestFace().b].pointA) + 
-										(barCoord.z * polytope.Vertices[polytope.GetClosestFace().c].pointA);
+			FixVector3 contactPointA = (barCoord.x * pointA.pointA) + 
+										(barCoord.y * pointB.pointA) + 
+										(barCoord.z * pointC.pointA);
 			
-			FixVector3 contactPointB = (barCoord.x * polytope.Vertices[polytope.GetClosestFace().a].pointB) + 
-										(barCoord.y * polytope.Vertices[polytope.GetClosestFace().b].pointB) + 
-										(barCoord.z * polytope.Vertices[polytope.GetClosestFace().c].pointB);
+			FixVector3 contactPointB = (barCoord.x * pointA.pointB) + 
+										(barCoord.y * pointB.pointB) + 
+										(barCoord.z * pointC.pointB);
 
 			return (contactPointA + contactPointB) / Fix64.Two;
 		}

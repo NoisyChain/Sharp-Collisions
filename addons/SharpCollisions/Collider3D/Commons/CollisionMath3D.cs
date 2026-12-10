@@ -480,13 +480,16 @@ namespace SharpCollisions.Sharp3D
 			return collision;
 		}
 
+		// TODO: cylinder/cylinder collision without GJK
 		public static bool CylinderToCylinderCollision(CylinderCollider3D colliderA, CylinderCollider3D colliderB, out FixVector3 Normal, out FixVector3 Depth, out FixVector3 ContactPoint)
 		{
 			Normal = FixVector3.Zero;
             Depth = FixVector3.Zero;
             ContactPoint = FixVector3.Zero;
 
-			FixVector3 r1;
+			return false;
+
+			/*FixVector3 r1;
             FixVector3 r2;
 
 			LineToLineDistance(colliderA.UpperPoint, colliderA.LowerPoint, colliderB.UpperPoint, colliderB.LowerPoint, out r1, out r2);
@@ -498,35 +501,40 @@ namespace SharpCollisions.Sharp3D
 			FixVector3 flatDirectionA = -FixVector3.Normalize(FixVector3.TripleProduct(direction, cDirA, cDirA));
 			FixVector3 flatDirectionB = FixVector3.Normalize(FixVector3.TripleProduct(direction, cDirB, cDirB));
 
-			FixVector3 pointA = r1 + (flatDirectionA * colliderA.Radius);
-			FixVector3 pointB = r2 + (flatDirectionB * colliderB.Radius);
+			FixVector3 colDirA = FixVector3.TripleProduct(cDirA, -(r1 - r2), cDirA);
+			FixVector3 r3 = r1 + colDirA;
+			Fix64 radii = colliderA.Radius + colliderB.Radius;
+			if (FixVector3.LengthSq(r1 - r3) > colliderA.Radius * colliderA.Radius)
+			{
+				r3 = r1;// + (flatDirectionA * colliderA.Radius);
+				radii = colliderB.Radius;
+			}
 
-			FixVector3 invPointA = r1 - (flatDirectionA * colliderA.Radius);
-			FixVector3 invPointB = r2 - (flatDirectionB * colliderB.Radius);
+			FixVector3 colDirB = FixVector3.TripleProduct(cDirB, r1 - r2, cDirB);
+			FixVector3 r4 = r2 + colDirB;
+			if (FixVector3.LengthSq(r2 - r4) > colliderB.Radius * colliderB.Radius)
+			{
+				r4 = r2;// + (flatDirectionB * colliderB.Radius);
+				radii = colliderA.Radius;
+			}
+
+			CustomDebugDraw.DrawSimpleSphere((Vector3)r3, Vector3.Right, Vector3.Up, Vector3.Forward, 0.2f, Colors.Orange);
+			CustomDebugDraw.DrawSimpleSphere((Vector3)r4, Vector3.Right, Vector3.Up, Vector3.Forward, 0.2f, Colors.Bisque);
 
 			
-			FixVector3 colDirA = FixVector3.TripleProduct(cDirA, r1 - r2, cDirA);
-			Fix64 DxzA = FixVector3.Dot(FixVector3.Normalize(colDirA), -direction);
-
-			FixVector3 colDirB = FixVector3.TripleProduct(cDirB, r2 - r1, cDirB);
-			Fix64 DxzB = FixVector3.Dot(FixVector3.Normalize(colDirB), direction);
-
-			Fix64 radii = (colliderA.Radius * Fix64.Abs(DxzA)) + (colliderB.Radius * Fix64.Abs(DxzB));
 
 			Fix64 radiiSq = radii * radii;
-            Fix64 distance = FixVector3.DistanceSq(r1, r2);
+            Fix64 distance = FixVector3.DistanceSq(r3, r4);
 			bool collision = distance <= radiiSq;
 
 			if (collision)
 			{
-				Normal = direction;
+				Normal = FixVector3.Normalize(r4 - r3);
 				Depth = Normal * Fix64.Abs(radii - Fix64.Sqrt(distance));
-				ContactPoint = (pointA + pointB) / Fix64.Two;
-				//CustomDebugDraw.DrawSimpleSphere((Vector3)pointA, Vector3.Right, Vector3.Up, Vector3.Forward, 0.2f, Colors.Bisque);
-				//CustomDebugDraw.DrawSimpleSphere((Vector3)pointB, Vector3.Right, Vector3.Up, Vector3.Forward, 0.2f, Colors.Bisque);
+				ContactPoint = (r3 + r4) / Fix64.Two;
 			}
 
-			return collision;
+			return collision;*/
 		}
 
 		public static bool GJKCollision(SharpCollider3D colliderA, SharpCollider3D colliderB, out FixVector3 Normal, out FixVector3 Depth, out FixVector3 ContactPoint)

@@ -957,9 +957,14 @@ namespace FixMath.NET
 			else return b;
 		}
 
-		public static Fix64 Lerp(Fix64 from, Fix64 to, int numberOfSteps, int currentStep)
+		public static Fix64 Lerp(Fix64 a, Fix64 b, Fix64 t)
 		{
-			return (to - from) * (Fix64)currentStep / (Fix64)numberOfSteps;
+			return (Fix64.One - t) * a + t * b;
+		}
+
+		public static Fix64 LerpFrame(Fix64 a, Fix64 b, int numberOfSteps, int currentStep)
+		{
+			return (b - a) * (Fix64)currentStep / (Fix64)numberOfSteps;
 		}
 
 		public static bool Approximate(Fix64 a, Fix64 b)

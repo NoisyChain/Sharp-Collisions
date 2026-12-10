@@ -38,13 +38,13 @@ namespace SharpCollisions.Sharp2D.GJK
 		public FixVector2 CircleSupport(CircleCollider2D collider, FixVector2 direction)
 		{
 			FixVector2 NormalizedDirection = FixVector2.Normalize(direction);
-			return collider.Center + collider.Radius * NormalizedDirection;
+			return collider.Center + (NormalizedDirection * collider.Radius);
 		}
 		public FixVector2 CapsuleSupport(CapsuleCollider2D collider, FixVector2 direction)
         {
             FixVector2 NormalizedDirection = FixVector2.Normalize(direction);
             Fix64 Dy = FixVector2.Dot(NormalizedDirection, collider.UpperPoint - collider.LowerPoint);
-            return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) + collider.Radius * NormalizedDirection;
+            return (Dy < Fix64.Zero ? collider.LowerPoint : collider.UpperPoint) + (NormalizedDirection * collider.Radius);
         }
 		public FixVector2 ConvexShapeSupport(ConvexShapeCollider2D collider, FixVector2 direction)
         {

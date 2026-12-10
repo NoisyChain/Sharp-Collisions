@@ -136,7 +136,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Box2" unique_id=1636148238]
-transform = Transform3D(0.8531601, -0.14638118, 0.4999999, 0.49976963, 0.49977657, -0.7071067, -0.14637914, 0.85317194, 0.4999999, -2.3, 2, 0)
+transform = Transform3D(0.852965, -0.14625861, 0.4999999, 0.49965534, 0.49935806, -0.7071067, -0.14634567, 0.85245746, 0.4999999, -2.3, 2, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Box2/Graphics" unique_id=1571333008]
 mesh = SubResource("12")

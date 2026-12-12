@@ -46,13 +46,8 @@ namespace SharpCollisions.Sharp2D
 			if (!DrawDebugShape) return;
 
             Color drawColor = selected ? DebugShapeColorSelected : DebugShapeColor;
-
-			Vector3 DirX = (Vector3)reference.Right;
-			Vector3 DirY = (Vector3)reference.Up;
-			Vector3 pos = new Vector3((float)PositionOffset.x, (float)PositionOffset.y, 0);
-			Vector3 newPos = SharpHelpers.Transform3D(pos, (Vector3)reference.FixedPosition, new Vector3(0.0f, 0.0f, (float)(reference.FixedRotation * Fix64.DegToRad)));
-
-			CustomDebugDraw.DrawCircle(newPos, DirX, DirY, (float)Radius + 0.005f, drawColor);
+			FixVector2 newPos = FixVector2.Transform(PositionOffset, reference.FixedPosition, reference.FixedRotation * Fix64.DegToRad);
+            DebugDraw3D.DrawCapsuleAb((Vector3)newPos + ((Vector3)reference.Up * (float)Radius), (Vector3)newPos - ((Vector3)reference.Up * (float)Radius), (float)Radius, drawColor);
 		}
 
         public override void UpdateBoundingBox()

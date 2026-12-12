@@ -1,8 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://b8anaih0004go"]
+[gd_scene format=3 uid="uid://b8anaih0004go"]
 
 [ext_resource type="Script" uid="uid://lwxgfqeel2wk" path="res://Scripts/FPS.gd" id="1_j3lp3"]
+[ext_resource type="Script" uid="uid://cp0132r8ntwq1" path="res://Scripts/back_button.gd" id="2_4wxvt"]
 
-[node name="FPS_HUD" type="Control"]
+[node name="FPS_HUD" type="Control" unique_id=206261173]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +13,7 @@ grow_vertical = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1698419115]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -23,7 +24,7 @@ offset_bottom = 26.0
 grow_horizontal = 2
 color = Color(0, 0, 0, 1)
 
-[node name="FPS" type="Label" parent="."]
+[node name="FPS" type="Label" parent="." unique_id=1688014402]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -36,3 +37,18 @@ text = "666 FPS"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("1_j3lp3")
+
+[node name="Button" type="Button" parent="." unique_id=1981525964]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = -46.0
+offset_right = 109.0
+offset_bottom = -15.0
+grow_vertical = 0
+text = "<< RETURN"
+script = ExtResource("2_4wxvt")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

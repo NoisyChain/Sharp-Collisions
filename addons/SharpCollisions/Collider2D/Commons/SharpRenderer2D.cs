@@ -4,7 +4,7 @@ using SharpCollisions.Sharp2D;
 [Tool] [GlobalClass]
 public partial class SharpRenderer2D : SharpRenderer
 {
-	[Export] private FixedTransform2D transform;
+	[Export] private SharpTransform2D transform;
 	[Export] private Node3D viewerNode;
 	public override void Render()
 	{

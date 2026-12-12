@@ -106,7 +106,7 @@ namespace FixMath.NET
 			return new FixVector3(centerX, centerY, centerZ);
 		}
 
-		public static FixVector3 Transform(FixVector3 v, SharpCollisions.Sharp3D.FixedTransform3D body)
+		public static FixVector3 Transform(FixVector3 v, SharpCollisions.Sharp3D.SharpTransform3D body)
 		{
 			return Transform(v, body.FixedPosition, body.FixedRotation);
 		}

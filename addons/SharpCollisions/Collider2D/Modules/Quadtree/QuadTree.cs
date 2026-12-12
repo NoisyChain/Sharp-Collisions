@@ -6,11 +6,12 @@ namespace SharpCollisions.Sharp2D.Quadtree
 {
     public class QuadTree
     {
-        public List<(SharpBody2D, int)> Content;
+        public List<(SharpBody2D, int)> Content = new List<(SharpBody2D, int)>();
         public FixRect Area;
         public int Limit;
-        public bool IsFull;
-        public bool NonStaticCollisions;
+        public bool IsFull = false;
+        public bool StaticColliders = true;
+        public bool ContainsSingleBody = true;
 
         public QuadTree NW;
         public QuadTree NE;
@@ -28,18 +29,26 @@ namespace SharpCollisions.Sharp2D.Quadtree
         {
             Content = new List<(SharpBody2D, int)>();
             List<SharpBody2D> ContainedBodies = new List<SharpBody2D>();
-            NonStaticCollisions = false;
+            StaticColliders = true;
+            ContainsSingleBody = true;
             IsFull = false;
             NW = null;
             NE = null;
             SW = null;
             SE = null;
 
+            int lastBodyId = -1;
+
             foreach (SharpBody2D body in shapes)
             {
                 if (body == null) continue;
                 if (!body.Active) continue;
                 if (!body.HasColliders()) continue;
+
+                int id = (int)body.GetBodyID();
+                if (ContainsSingleBody && lastBodyId >= 0 && id != lastBodyId)
+                    ContainsSingleBody = false;
+                lastBodyId = id;
                 
                 for(int i = 0; i < body.GetColliders().Length; i++)
                 {
@@ -49,7 +58,7 @@ namespace SharpCollisions.Sharp2D.Quadtree
                     {
                         Content.Add((body, i));
                         if (!ContainedBodies.Contains(body)) ContainedBodies.Add(body);
-                        if (!NonStaticCollisions) NonStaticCollisions = body.BodyMode != 2;
+                        if (StaticColliders) StaticColliders = body.BodyMode == BodyMode.Static;
                     }
                 }
             }
@@ -82,7 +91,8 @@ namespace SharpCollisions.Sharp2D.Quadtree
             }
 
             if (Content == null || Content.Count == 0) return;
-            if (!NonStaticCollisions) return;
+            if (StaticColliders) return;
+            if (ContainsSingleBody) return;
             if (!Area.IsOverlapping(queryArea)) return;
 
             foreach ((SharpBody2D, int) conts in Content)
@@ -105,7 +115,8 @@ namespace SharpCollisions.Sharp2D.Quadtree
                 return;
             }
 
-            if (!NonStaticCollisions) return;
+            if (StaticColliders) return;
+            if (ContainsSingleBody) return;
 
             for (int i = 0; i < Content.Count; i++)
             {
@@ -116,7 +127,7 @@ namespace SharpCollisions.Sharp2D.Quadtree
 
                     if (bodyA.GetBodyID() == bodyB.GetBodyID()) continue;
 
-                    if (bodyA.BodyMode == 2 && bodyB.BodyMode == 2) continue;
+                    if (bodyA.BodyMode == BodyMode.Static && bodyB.BodyMode == BodyMode.Static) continue;
                     if (bodyA.IsIgnoringBody(bodyB)) continue;
                     if (!bodyA.CompareLayers(bodyB)) continue;
 

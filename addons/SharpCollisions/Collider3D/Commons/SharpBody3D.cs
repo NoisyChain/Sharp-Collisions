@@ -5,7 +5,7 @@ using System.Collections.Generic;
 namespace SharpCollisions.Sharp3D
 {
 	[Tool] [GlobalClass]
-	public partial class SharpBody3D : FixedTransform3D
+	public partial class SharpBody3D : SharpTransform3D
 	{
 		private uint ID;
 		public FixVector3 LinearVelocity;
@@ -14,8 +14,7 @@ namespace SharpCollisions.Sharp3D
 		[Export] public int Priority = 0;
 		[Export] private SharpCollider3D[] Colliders;
 		[Export] private SharpBody3D[] Attachments;
-		[Export(PropertyHint.Enum, "Dynamic,Kinematic,Static")]
-		public int BodyMode = 0;
+		[Export] public BodyMode BodyMode = BodyMode.Dynamic;
 		[Export(PropertyHint.Layers3DPhysics)]
 		public int CollisionLayers = 1;
 		[Export(PropertyHint.Layers3DPhysics)]
@@ -74,7 +73,7 @@ namespace SharpCollisions.Sharp3D
 		public override void RenderNode(bool debug)
         {
 			base.RenderNode(debug);
-            if (debug) DrawColliders();
+            if (Active && debug) DrawColliders();
         }
 
 		public void PreviewColliders()
@@ -185,7 +184,7 @@ namespace SharpCollisions.Sharp3D
 		
 		public void SetLinearVelocity(FixVector3 newVelocity)
 		{
-			if (BodyMode == 2) return;
+			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 			
 			LinearVelocity = newVelocity;
@@ -193,7 +192,7 @@ namespace SharpCollisions.Sharp3D
 
 		public void SetAngularVelocity(FixVector3 newVelocity)
 		{
-			if (BodyMode == 2) return;
+			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 
 			AngularVelocity = newVelocity;
@@ -222,7 +221,7 @@ namespace SharpCollisions.Sharp3D
 			UpdatePositions = false;
 			UpdateRotations = false;
 			UpdateBoundingBoxes = false;
-			if (BodyMode == 2) return;
+			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 
 			Rotate();
@@ -251,7 +250,7 @@ namespace SharpCollisions.Sharp3D
 
 		public void PushAway(FixVector3 direction)
 		{
-			if (BodyMode == 2) return;
+			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 
 			FixedPosition += direction;

@@ -25,9 +25,10 @@ namespace SharpCollisions
 		[Export] private float debugLineThickness = 0.025f;
 		[Export] private bool UseEngineSettings = false;
 		[Export] private bool RunOnDedicatedThread = false;
-		[Export] private bool ShowDebugShapes = false;
+		[Export] private bool DebugDrawShapes = false;
 		[Export] private bool DebugDrawSpacePartitioning = false;
 		public bool canRender;
+		private bool _threadRunning = false;
 
 		private Thread physicsThread;
 		private System.Threading.Mutex physicsMutex = new System.Threading.Mutex();
@@ -61,6 +62,7 @@ namespace SharpCollisions
 			{
 				physicsThread = new Thread(() => Loop());
 				physicsThread.IsBackground = true;
+				_threadRunning = true;
 				physicsThread.Start();
 			}
 			else canRender = true;
@@ -72,19 +74,26 @@ namespace SharpCollisions
 
 			physicsMutex.WaitOne();
 
-			if (ShowDebugShapes && DebugDrawSpacePartitioning)
+			if (DebugDrawShapes && DebugDrawSpacePartitioning)
 			{
 				world2D.DrawQuadTree();
 				world3D.DrawOcTree();
 			}
 
 			foreach(SharpBody2D body in world2D.bodies)
-				body.RenderNode(ShowDebugShapes);
+				body.RenderNode(DebugDrawShapes);
 			foreach(SharpBody3D body in world3D.bodies)
-				body.RenderNode(ShowDebugShapes);
+				body.RenderNode(DebugDrawShapes);
 			
 			physicsMutex.ReleaseMutex();
         }
+
+        public override void _ExitTree()
+        {
+            base._ExitTree();
+			_threadRunning = false;
+        }
+
 
         public override void _PhysicsProcess(double delta)
 		{
@@ -97,7 +106,7 @@ namespace SharpCollisions
 		{
 			long threadStartTime;
             long threadEndTime;
-			while(true)
+			while(_threadRunning)
 			{
 				threadStartTime = SharpTime.Now;
 				physicsMutex.WaitOne();
@@ -189,6 +198,16 @@ namespace SharpCollisions
 		public SharpBody3D GetBody3DByIndex(int index)
 		{
 			return world3D.bodies[index];
+		}
+
+		public void ToggleDebugDrawShapes(bool toggle)
+		{
+			DebugDrawShapes = toggle;
+		}
+
+		public void ToggleDebugDrawSpacePartitioning(bool toggle)
+		{
+			DebugDrawSpacePartitioning = toggle;
 		}
 	}
 }

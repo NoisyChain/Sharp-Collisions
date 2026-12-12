@@ -77,43 +77,24 @@ namespace SharpCollisions.Sharp2D
 
             Color drawColor = selected ? DebugShapeColorSelected : DebugShapeColor;
 
-            float scaledHeight = (float)Height;
             float scaledRadius = (float)Radius;
+            float scaledHeight = Mathf.Max((float)Height, scaledRadius);
 
             Vector2 PosOffset = (Vector2)PositionOffset;
             float RotOffset = (float)(RotationOffset * Fix64.DegToRad);
 
-            Vector2 upPoint = PosOffset + (Vector2.Up * (scaledHeight - scaledRadius));
-            Vector2 lowPoint = PosOffset - (Vector2.Up * (scaledHeight - scaledRadius));
+            Vector2 upPoint = PosOffset + (Vector2.Up * scaledHeight );
+            Vector2 lowPoint = PosOffset - (Vector2.Up * scaledHeight);
 
             Vector2 upperPoint0 = SharpHelpers.Rotate2D(upPoint, RotOffset);
             Vector2 lowerPoint0 = SharpHelpers.Rotate2D(lowPoint, RotOffset);
             Vector2 upperPoint = SharpHelpers.Transform2D(upperPoint0, (Vector2)reference.FixedPosition, (float)(reference.FixedRotation * Fix64.DegToRad));
             Vector2 lowerPoint = SharpHelpers.Transform2D(lowerPoint0, (Vector2)reference.FixedPosition, (float)(reference.FixedRotation * Fix64.DegToRad));
 
-            Vector2 direction = (upperPoint - lowerPoint).Normalized();
-
-            float inflatedRadius = scaledRadius + 0.005f;
-
-            Vector2 nor = SharpHelpers.GetNormal2D(upperPoint, lowerPoint);
-            Vector3 LineNormal = new Vector3(nor.X, nor.Y, 0);
-            Vector3 Dir = new Vector3(direction.X, direction.Y, 0);
-            Vector3 LineSpacing = LineNormal * inflatedRadius;
-            Vector3 Up = new Vector3(upperPoint.X, upperPoint.Y, 0);
-            Vector3 Low = new Vector3(lowerPoint.X, lowerPoint.Y, 0);
-
-            if (_radius >= _height)
-            {
-                CustomDebugDraw.DrawSimpleSphere((Up + Low) * 0.5f, LineNormal, Dir, Vector3.Zero, inflatedRadius, drawColor);
-            }
-            else
-            {
-                CustomDebugDraw.DrawHalfSphereY(Up, LineNormal, Dir, Vector3.Zero, false, inflatedRadius, drawColor);
-                CustomDebugDraw.DrawHalfSphereY(Low, LineNormal, Dir, Vector3.Zero, true, inflatedRadius, drawColor);
-                DebugDraw3D.DrawLine(Up, Low, drawColor);
-                DebugDraw3D.DrawLine(Up + LineSpacing, Low + LineSpacing, drawColor);
-                DebugDraw3D.DrawLine(Up - LineSpacing, Low - LineSpacing, drawColor);
-            }
+            Vector3 upperPoint3D = new Vector3(upperPoint.X, upperPoint.Y, 0);
+            Vector3 lowerPoint3D = new Vector3(lowerPoint.X, lowerPoint.Y, 0);
+            
+            DebugDraw3D.DrawCapsuleAb(upperPoint3D, lowerPoint3D, (float)Radius, drawColor);
         }
 
         public override void UpdateBoundingBox()

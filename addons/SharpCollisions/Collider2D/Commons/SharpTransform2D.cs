@@ -5,7 +5,7 @@ using FixMath.NET;
 namespace SharpCollisions.Sharp2D
 {
     [Tool] [GlobalClass]
-    public partial class FixedTransform2D : SharpNode
+    public partial class SharpTransform2D : SharpNode
     {
         [Export] protected SharpRenderer Renderer;
         

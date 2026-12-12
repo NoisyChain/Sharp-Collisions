@@ -74,7 +74,23 @@ namespace SharpCollisions.Sharp3D
 
             Color drawColor = selected ? DebugShapeColorSelected : DebugShapeColor;
 
-            float clampedHeight = Mathf.Max((float)Height, (float)Radius + 0.001f);
+            float scaledRadius = (float)Radius;
+            float scaledHeight = Mathf.Max((float)Height, scaledRadius);
+
+            Vector3 scaledPosOffset = (Vector3)PositionOffset;
+            Vector3 scaledRotOffset = (Vector3)(RotationOffset * Fix64.DegToRad);
+
+            Vector3 upPoint = scaledPosOffset + (Vector3.Up * scaledHeight);
+            Vector3 lowPoint = scaledPosOffset - (Vector3.Up * scaledHeight);
+
+            Vector3 upperPoint0 = SharpHelpers.Rotate3D(upPoint, scaledRotOffset);
+            Vector3 lowerPoint0 = SharpHelpers.Rotate3D(lowPoint, scaledRotOffset);
+            Vector3 upperPoint = SharpHelpers.Transform3D(upperPoint0, (Vector3)reference.FixedPosition, (Vector3)(reference.FixedRotation * Fix64.DegToRad));
+            Vector3 lowerPoint = SharpHelpers.Transform3D(lowerPoint0, (Vector3)reference.FixedPosition, (Vector3)(reference.FixedRotation * Fix64.DegToRad));
+
+            DebugDraw3D.DrawCapsuleAb(upperPoint, lowerPoint, (float)Radius, drawColor);
+
+            /*float clampedHeight = Mathf.Max((float)Height, (float)Radius + 0.001f);
 
             float scaledHeight = clampedHeight;
             float scaledRadius = (float)Radius;
@@ -111,7 +127,7 @@ namespace SharpCollisions.Sharp3D
                 DebugDraw3D.DrawLine(upperPoint - LineSpacing1, lowerPoint - LineSpacing1, drawColor);
                 DebugDraw3D.DrawLine(upperPoint + LineSpacing2, lowerPoint + LineSpacing2, drawColor);
                 DebugDraw3D.DrawLine(upperPoint - LineSpacing2, lowerPoint - LineSpacing2, drawColor);
-            }
+            }*/
         }
 
         public override void UpdateBoundingBox() 

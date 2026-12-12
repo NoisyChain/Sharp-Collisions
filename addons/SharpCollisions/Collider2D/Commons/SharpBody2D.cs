@@ -73,7 +73,7 @@ namespace SharpCollisions.Sharp2D
 		public override void RenderNode(bool debug)
         {
 			base.RenderNode(debug);
-            if (debug) DrawColliders();
+            if (Active && debug) DrawColliders();
         }
 
 		public void PreviewColliders()

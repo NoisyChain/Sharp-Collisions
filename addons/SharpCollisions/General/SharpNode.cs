@@ -8,10 +8,7 @@ namespace SharpCollisions
     {
         [Export] public bool Active = true;
         [Export] public bool AutoStart = true;
-        public static int nodeScale = 1000;
-        public static int nodeRotation = 10;
-        public static Fix64 NodeScale => (Fix64)nodeScale;
-        public static Fix64 NodeRotation => (Fix64)nodeRotation;
+
         public override void _Ready()
         {
             if (Engine.IsEditorHint()) return;

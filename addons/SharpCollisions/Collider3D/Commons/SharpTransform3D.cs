@@ -7,11 +7,11 @@ using FixMath.NET;
 namespace SharpCollisions.Sharp3D
 {
     [Tool] [GlobalClass]
-    public partial class FixedTransform3D : SharpNode
+    public partial class SharpTransform3D : SharpNode
     {
         [Export] protected SharpRenderer Renderer;
-        //public FixedTransform3D Parent;
-        //[Export] public FixedTransform3D[] Children;
+        //public SharpTransform3D Parent;
+        //[Export] public SharpTransform3D[] Children;
         //[Export] public Vector3I localFixedPosition;
         //[Export] public Vector3I localFixedRotation;
 

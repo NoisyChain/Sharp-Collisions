@@ -91,7 +91,7 @@ namespace FixMath.NET
 			return Normalize(axis);
 		}
 
-		public static FixVector2 Transform(FixVector2 v, SharpCollisions.Sharp2D.FixedTransform2D body)
+		public static FixVector2 Transform(FixVector2 v, SharpCollisions.Sharp2D.SharpTransform2D body)
 		{
 			return Transform(v, body.FixedPosition, body.FixedRotation);
 		}

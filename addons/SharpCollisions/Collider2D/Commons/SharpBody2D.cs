@@ -5,7 +5,7 @@ using System.Collections.Generic;
 namespace SharpCollisions.Sharp2D
 {
 	[Tool] [GlobalClass]
-	public partial class SharpBody2D : FixedTransform2D
+	public partial class SharpBody2D : SharpTransform2D
 	{
 		private uint ID;
 		public FixVector2 LinearVelocity;

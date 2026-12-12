@@ -6,11 +6,12 @@ namespace SharpCollisions.Sharp3D.Octree
 {
     public class OcTree
     {
-        public List<(SharpBody3D, int)> Content;
+        public List<(SharpBody3D, int)> Content = new List<(SharpBody3D, int)>();
         public FixVolume Area;
         public int Limit;
-        public bool IsFull;
-        public bool NonStaticCollisions;
+        public bool IsFull = false;
+        public bool StaticColliders = true;
+        public bool ContainsSingleBody = true;
 
         public OcTree NW_P;
         public OcTree NE_P;
@@ -32,7 +33,8 @@ namespace SharpCollisions.Sharp3D.Octree
         {
             Content = new List<(SharpBody3D, int)>();
             List<SharpBody3D> ContainedBodies = new List<SharpBody3D>();
-            NonStaticCollisions = false;
+            StaticColliders = true;
+            ContainsSingleBody = true;
             IsFull = false;
             NW_P = null;
             NE_P = null;
@@ -43,11 +45,18 @@ namespace SharpCollisions.Sharp3D.Octree
             SW_N = null;
             SE_N = null;
 
+            int lastBodyId = -1;
+
             foreach (SharpBody3D body in shapes)
             {
                 if (body == null) continue;
                 if (!body.Active) continue;
                 if (!body.HasColliders()) continue;
+
+                int id = (int)body.GetBodyID();
+                if (ContainsSingleBody && lastBodyId >= 0 && id != lastBodyId)
+                    ContainsSingleBody = false;
+                lastBodyId = id;
                 
                 for(int i = 0; i < body.GetColliders().Length; i++)
                 {
@@ -57,7 +66,7 @@ namespace SharpCollisions.Sharp3D.Octree
                     {
                         Content.Add((body, i));
                         if (!ContainedBodies.Contains(body)) ContainedBodies.Add(body);
-                        if (!NonStaticCollisions) NonStaticCollisions = body.BodyMode != 2;
+                        if (StaticColliders) StaticColliders = body.BodyMode == 2;
                     }
                 }
             }
@@ -102,7 +111,8 @@ namespace SharpCollisions.Sharp3D.Octree
             }
 
             if (Content == null || Content.Count == 0) return;
-            if (!NonStaticCollisions) return;
+            if (StaticColliders) return;
+            if (ContainsSingleBody) return;
             if (!Area.IsOverlapping(queryArea)) return;
 
             foreach ((SharpBody3D, int) conts in Content)
@@ -129,7 +139,8 @@ namespace SharpCollisions.Sharp3D.Octree
                 return;
             }
 
-            if (!NonStaticCollisions) return;
+            if (StaticColliders) return;
+            if (ContainsSingleBody) return;
 
             for (int i = 0; i < Content.Count; i++)
             {

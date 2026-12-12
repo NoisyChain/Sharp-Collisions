@@ -3,8 +3,7 @@ using FixMath.NET;
 
 namespace SharpCollisions
 {
-    public enum BodyType { Static, Kinematic, Dynamic }
-    public enum GJKCollisionLevel { Performance, Precision }
+    public enum BodyMode { Dynamic, Kinematic, Static }
     public struct IntPack2
     {
         public int a;

@@ -119,7 +119,7 @@ namespace SharpCollisions.Sharp2D
 			if (!bodyA.Active || !bodyB.Active) return;
 			if (!bodyA.HasColliders() || !bodyB.HasColliders()) return;
 
-			if (bodyA.BodyMode == 2 && bodyB.BodyMode == 2) return;
+			if (bodyA.BodyMode == BodyMode.Static && bodyB.BodyMode == BodyMode.Static) return;
 			if (bodyA.IsIgnoringBody(bodyB)) return;
 			if (!bodyA.CompareLayers(bodyB)) return;
 
@@ -155,16 +155,16 @@ namespace SharpCollisions.Sharp2D
 				{
 					if (!bodyA.GetCollider(colIndA).IsTrigger && !bodyB.GetCollider(colIndB).IsTrigger)
 					{
-						if (bodyA.BodyMode == 1 || bodyB.BodyMode == 1)
+						if (bodyA.BodyMode == BodyMode.Kinematic || bodyB.BodyMode == BodyMode.Kinematic)
 						{
-							if (bodyA.BodyMode == 1)
+							if (bodyA.BodyMode == BodyMode.Kinematic)
 								bodyA.PushAway(-Depth);
-							else if (bodyB.BodyMode == 1)
+							else if (bodyB.BodyMode == BodyMode.Kinematic)
 								bodyB.PushAway(Depth);
 						}
-						else if (bodyA.BodyMode == 2)
+						else if (bodyA.BodyMode == BodyMode.Static)
 							bodyB.PushAway(Depth);
-						else if (bodyB.BodyMode == 2)
+						else if (bodyB.BodyMode == BodyMode.Static)
 							bodyA.PushAway(-Depth);
 						else if (bodyA.BodyMode == 0 && bodyB.BodyMode == 0)
 						{

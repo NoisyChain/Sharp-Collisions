@@ -14,8 +14,7 @@ namespace SharpCollisions.Sharp2D
 		[Export] public int Priority = 0;
 		[Export] private SharpCollider2D[] Colliders;
 		[Export] private SharpBody2D[] Attachments;
-		[Export(PropertyHint.Enum, "Dynamic,Kinematic,Static")]
-		public int BodyMode = 0;
+		[Export] public BodyMode BodyMode = BodyMode.Dynamic;
 		[Export(PropertyHint.Layers2DPhysics)]
 		public int CollisionLayers = 1;
 		[Export(PropertyHint.Layers2DPhysics)]
@@ -185,7 +184,7 @@ namespace SharpCollisions.Sharp2D
 		
 		public void SetLinearVelocity(FixVector2 newVelocity)
 		{
-			if (BodyMode == 2) return;
+			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 			
 			LinearVelocity = newVelocity;
@@ -193,7 +192,7 @@ namespace SharpCollisions.Sharp2D
 
 		public void SetAngularVelocity(Fix64 newVelocity)
 		{
-			if (BodyMode == 2) return;
+			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 			
 			AngularVelocity = newVelocity;
@@ -201,7 +200,7 @@ namespace SharpCollisions.Sharp2D
 
 		public void SetAngularVelocityDegrees(Fix64 newVelocity)
 		{
-			if (BodyMode == 2) return;
+			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 			
 			SetAngularVelocity(newVelocity * Fix64.DegToRad);
@@ -227,7 +226,7 @@ namespace SharpCollisions.Sharp2D
 
 		public void UpdateBody()
 		{
-			if (BodyMode == 2) return;
+			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 
 			Rotate();
@@ -237,7 +236,7 @@ namespace SharpCollisions.Sharp2D
 
 		public void SetPosition(FixVector2 destination)
 		{
-			if (BodyMode == 2) return;
+			if (BodyMode == BodyMode.Static) return;
 			
 			FixedPosition = destination;
 			UpdatePositions = true;
@@ -246,7 +245,7 @@ namespace SharpCollisions.Sharp2D
 
 		public void SetRotation(Fix64 angle)
 		{
-			if (BodyMode == 2) return;
+			if (BodyMode == BodyMode.Static) return;
 
 			FixedRotation = angle;
 			UpdateRotations = true;
@@ -260,7 +259,7 @@ namespace SharpCollisions.Sharp2D
 
 		public void PushAway(FixVector2 direction)
 		{
-			if (BodyMode == 2) return;
+			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 
 			FixedPosition += direction;

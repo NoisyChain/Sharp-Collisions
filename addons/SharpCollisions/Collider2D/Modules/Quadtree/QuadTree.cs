@@ -58,7 +58,7 @@ namespace SharpCollisions.Sharp2D.Quadtree
                     {
                         Content.Add((body, i));
                         if (!ContainedBodies.Contains(body)) ContainedBodies.Add(body);
-                        if (StaticColliders) StaticColliders = body.BodyMode == 2;
+                        if (StaticColliders) StaticColliders = body.BodyMode == BodyMode.Static;
                     }
                 }
             }
@@ -127,7 +127,7 @@ namespace SharpCollisions.Sharp2D.Quadtree
 
                     if (bodyA.GetBodyID() == bodyB.GetBodyID()) continue;
 
-                    if (bodyA.BodyMode == 2 && bodyB.BodyMode == 2) continue;
+                    if (bodyA.BodyMode == BodyMode.Static && bodyB.BodyMode == BodyMode.Static) continue;
                     if (bodyA.IsIgnoringBody(bodyB)) continue;
                     if (!bodyA.CompareLayers(bodyB)) continue;
 

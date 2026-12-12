@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://de044kf0kbivf"]
 
 [ext_resource type="Script" uid="uid://c2pd4i5gql5t8" path="res://addons/SharpCollisions/Collider2D/Commons/SharpBody2D.cs" id="1"]
+[ext_resource type="Script" uid="uid://c7iku4e2pqf5q" path="res://Scripts/DebugToggles.cs" id="1_o7pgt"]
 [ext_resource type="PackedScene" uid="uid://b8anaih0004go" path="res://Scenes/FPSDisplay.tscn" id="1_ver4r"]
 [ext_resource type="Script" uid="uid://dswu8dcd4cdwi" path="res://addons/SharpCollisions/General/SharpManager.cs" id="2_fb5pd"]
 [ext_resource type="PackedScene" uid="uid://yy8gg16i0mv1" path="res://Scenes/Examples/PreviewBody_Controller.tscn" id="5"]
@@ -42,7 +43,82 @@ tonemap_mode = 2
 
 [node name="Main2" type="Node3D" unique_id=425075868]
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1813691640]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -212.0
+offset_bottom = 302.0
+grow_horizontal = 0
+color = Color(0, 0, 0, 0.2)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=1086167689]
+layout_mode = 0
+offset_right = 212.0
+offset_bottom = 302.0
+text = "2D scene with 3D graphics
+
+This scene is an example
+of the 2D collisions with a
+character controller and
+some random colliders.
+
+A, D = Move
+Space = Jump"
+
+[node name="DebugToggles" type="Control" parent="ColorRect" unique_id=1869865248 node_paths=PackedStringArray("manager", "check_DrawShape", "check_DrawPartitioning")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+offset_right = 212.0
+grow_vertical = 0
+script = ExtResource("1_o7pgt")
+manager = NodePath("../../PhysicsManager")
+check_DrawShape = NodePath("CheckBox_Shapes")
+check_DrawPartitioning = NodePath("CheckBox_Space")
+
+[node name="Description" type="Label" parent="ColorRect/DebugToggles" unique_id=63810560]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+offset_right = 212.0
+grow_vertical = 0
+text = "Debug draw shapes
+Debug draw partitioning"
+
+[node name="CheckBox_Shapes" type="CheckBox" parent="ColorRect/DebugToggles" unique_id=86020105]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -49.0
+offset_bottom = -25.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+
+[node name="CheckBox_Space" type="CheckBox" parent="ColorRect/DebugToggles" unique_id=1416174963]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+
 [node name="FPS_HUD" parent="." unique_id=1447488043 instance=ExtResource("1_ver4r")]
+visible = false
 
 [node name="PhysicsManager" type="Node" parent="." unique_id=1016824260 node_paths=PackedStringArray("nodes")]
 script = ExtResource("2_fb5pd")
@@ -352,3 +428,6 @@ environment = SubResource("Environment_g36mt")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=684540233]
 transform = Transform3D(0.76591, 0.470268, -0.43844, 0, 0.681922, 0.731425, 0.642948, -0.560206, 0.522291, -1.96341, 1.98419, 3.05469)
+
+[connection signal="pressed" from="ColorRect/DebugToggles/CheckBox_Shapes" to="ColorRect/DebugToggles" method="_on_check_box_shapes_pressed"]
+[connection signal="pressed" from="ColorRect/DebugToggles/CheckBox_Space" to="ColorRect/DebugToggles" method="_on_check_box_space_pressed"]

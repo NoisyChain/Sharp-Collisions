@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://vcrh3rekk0o6"]
 
+[ext_resource type="Script" uid="uid://c7iku4e2pqf5q" path="res://Scripts/DebugToggles.cs" id="1_hehox"]
 [ext_resource type="PackedScene" uid="uid://b8anaih0004go" path="res://Scenes/FPSDisplay.tscn" id="1_noiqf"]
 [ext_resource type="Script" uid="uid://dswu8dcd4cdwi" path="res://addons/SharpCollisions/General/SharpManager.cs" id="2_hehox"]
 [ext_resource type="PackedScene" uid="uid://cs5yb72b7tb6d" path="res://Scenes/Examples/bemchmark_sphere_alt.tscn" id="3_yj7j1"]
@@ -25,6 +26,79 @@ reflected_light_source = 2
 tonemap_mode = 2
 
 [node name="Main" type="Node3D" unique_id=1574916435]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1616579646]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -212.0
+offset_bottom = 302.0
+grow_horizontal = 0
+color = Color(0, 0, 0, 0.2)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=853658076]
+layout_mode = 0
+offset_right = 212.0
+offset_bottom = 302.0
+text = "3D bouncing balls (alt.)
+
+Benchmark scene to
+measure the performance
+of 3D convex polygon
+colliders.
+Contains 49 dynamic
+bodies and 5 static bodies."
+
+[node name="DebugToggles" type="Control" parent="ColorRect" unique_id=1857721019 node_paths=PackedStringArray("manager", "check_DrawShape", "check_DrawPartitioning")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+offset_right = 212.0
+grow_vertical = 0
+script = ExtResource("1_hehox")
+manager = NodePath("../../PhysicsManager")
+check_DrawShape = NodePath("CheckBox_Shapes")
+check_DrawPartitioning = NodePath("CheckBox_Space")
+
+[node name="Description" type="Label" parent="ColorRect/DebugToggles" unique_id=1662084165]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+offset_right = 212.0
+grow_vertical = 0
+text = "Debug draw shapes
+Debug draw partitioning"
+
+[node name="CheckBox_Shapes" type="CheckBox" parent="ColorRect/DebugToggles" unique_id=315687604]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -49.0
+offset_bottom = -25.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+
+[node name="CheckBox_Space" type="CheckBox" parent="ColorRect/DebugToggles" unique_id=1434214633]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
 
 [node name="FPS_HUD" parent="." unique_id=968226620 instance=ExtResource("1_noiqf")]
 
@@ -456,3 +530,6 @@ environment = SubResource("Environment_bff8o")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=915305801]
 transform = Transform3D(0.76591, 0.470268, -0.43844, 0, 0.681922, 0.731425, 0.642948, -0.560206, 0.522291, -1.96341, 1.98419, 3.05469)
 shadow_enabled = true
+
+[connection signal="pressed" from="ColorRect/DebugToggles/CheckBox_Shapes" to="ColorRect/DebugToggles" method="_on_check_box_shapes_pressed"]
+[connection signal="pressed" from="ColorRect/DebugToggles/CheckBox_Space" to="ColorRect/DebugToggles" method="_on_check_box_space_pressed"]

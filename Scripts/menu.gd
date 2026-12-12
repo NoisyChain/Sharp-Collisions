@@ -30,7 +30,8 @@ func _on_button_bm_3_pressed() -> void:
 
 func _on_button_bm_4_pressed() -> void:
 	# Go to Benchmark scene 4 (not existent yet)
-	load_scene("res://Scenes/Benchmark4.tscn")
+	#load_scene("res://Scenes/Benchmark4.tscn")
+	pass
 
 func load_scene(path : String) -> void:
 	get_tree().change_scene_to_file(path)

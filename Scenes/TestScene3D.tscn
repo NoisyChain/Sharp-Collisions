@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://chwkjkmc3ymif"]
 
+[ext_resource type="Script" uid="uid://c7iku4e2pqf5q" path="res://Scripts/DebugToggles.cs" id="1_ny6et"]
 [ext_resource type="PackedScene" uid="uid://b8anaih0004go" path="res://Scenes/FPSDisplay.tscn" id="1_xw0ag"]
 [ext_resource type="PackedScene" uid="uid://l1rqh2yogc15" path="res://Scenes/Examples/PreviewBody_Controller3D.tscn" id="2"]
 [ext_resource type="Script" uid="uid://dswu8dcd4cdwi" path="res://addons/SharpCollisions/General/SharpManager.cs" id="2_od8d3"]
@@ -58,13 +59,87 @@ tonemap_mode = 2
 
 [node name="Main2" type="Node3D" unique_id=976484264]
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1711851521]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -212.0
+offset_bottom = 302.0
+grow_horizontal = 0
+color = Color(0, 0, 0, 0.2)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=429387649]
+layout_mode = 0
+offset_right = 212.0
+offset_bottom = 302.0
+text = "3D scene
+
+This scene is an example
+of the 3D collisions with a
+character controller and
+some random colliders.
+
+W, A, S, D = Move
+Space = Jump"
+
+[node name="DebugToggles" type="Control" parent="ColorRect" unique_id=639865973 node_paths=PackedStringArray("manager", "check_DrawShape", "check_DrawPartitioning")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+offset_right = 212.0
+grow_vertical = 0
+script = ExtResource("1_ny6et")
+manager = NodePath("../../PhysicsManager")
+check_DrawShape = NodePath("CheckBox_Shapes")
+check_DrawPartitioning = NodePath("CheckBox_Space")
+
+[node name="Description" type="Label" parent="ColorRect/DebugToggles" unique_id=1620666624]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+offset_right = 212.0
+grow_vertical = 0
+text = "Debug draw shapes
+Debug draw partitioning"
+
+[node name="CheckBox_Shapes" type="CheckBox" parent="ColorRect/DebugToggles" unique_id=161749760]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -49.0
+offset_bottom = -25.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+
+[node name="CheckBox_Space" type="CheckBox" parent="ColorRect/DebugToggles" unique_id=1142509421]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+
 [node name="FPS_HUD" parent="." unique_id=258498013 instance=ExtResource("1_xw0ag")]
 
 [node name="PhysicsManager" type="Node" parent="." unique_id=10007918 node_paths=PackedStringArray("nodes")]
 script = ExtResource("2_od8d3")
 nodes = [NodePath("../Character"), NodePath("../Box"), NodePath("../Box2"), NodePath("../Sphere"), NodePath("../Capsule"), NodePath("../Polygon"), NodePath("../Cylinder"), NodePath("../Slope"), NodePath("../Floor"), NodePath("../Floor2"), NodePath("../Floor3"), NodePath("../Floor4"), NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3"), NodePath("../Wall4")]
 debugLineThickness = 0.012
-ShowDebugShapes = true
+RunOnDedicatedThread = true
 
 [node name="Character" parent="." unique_id=1519820629 instance=ExtResource("2")]
 KeepVelocityOnSlopes = false
@@ -136,7 +211,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Box2" unique_id=1636148238]
-transform = Transform3D(0.8535256, -0.14644206, 0.4999999, 0.49998373, 0.49998438, -0.7071067, -0.14644186, 0.8535267, 0.4999999, -2.3, 2, 0)
+transform = Transform3D(0.852965, -0.14618327, 0.4999999, 0.49965534, 0.49910086, -0.7071067, -0.14634567, 0.8520184, 0.4999999, -2.3, 2, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Box2/Graphics" unique_id=1571333008]
 mesh = SubResource("12")
@@ -599,3 +674,6 @@ transform = Transform3D(0.76591, 0.470268, -0.43844, 0, 0.681922, 0.731425, 0.64
 shadow_enabled = true
 directional_shadow_mode = 0
 directional_shadow_max_distance = 25.0
+
+[connection signal="pressed" from="ColorRect/DebugToggles/CheckBox_Shapes" to="ColorRect/DebugToggles" method="_on_check_box_shapes_pressed"]
+[connection signal="pressed" from="ColorRect/DebugToggles/CheckBox_Space" to="ColorRect/DebugToggles" method="_on_check_box_space_pressed"]

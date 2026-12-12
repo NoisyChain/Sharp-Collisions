@@ -140,9 +140,13 @@ namespace SharpCollisions.Sharp2D
             SetLinearVelocity(finalVelocity);
 
             string groundAngle = IsOnGround() ? GroundAngle.ToString() : "No Ground";
-            if (debug != null && HasColliders()) debugText = "Normal: " + UpVector.ToString() + 
+            if (debug != null && HasColliders()) debugText = "Position: " + FixedPosition +
+                "\nRotation: " + FixedRotation +
+                "\nVelocity: " + LinearVelocity +
+                "\nNormal: " + UpVector.ToString() + 
                 "\nFlags: " + GetCollider(0).collisionFlags.ToString() + 
                 "\nCollisions: " + ConfirmedCollisionCount() + 
+                //"\nContact Point: " + (GetCollisions().Count > 0 ? GetCollision(0).ContactPoint : 0) + 
                 "\nFloor angle: " + groundAngle;
 
             //GD.Print(Collisions.Count);

@@ -77,24 +77,30 @@ namespace SharpCollisions.Sharp2D
 
             Color drawColor = selected ? DebugShapeColorSelected : DebugShapeColor;
 
-            float scaledRadius = (float)Radius;
-            float scaledHeight = Mathf.Max((float)Height, scaledRadius);
+            //float scaledRadius = (float)Radius;
+            //Fix64 scaledHeight = Fix64.Max(Height, Radius);
 
-            Vector2 PosOffset = (Vector2)PositionOffset;
-            float RotOffset = (float)(RotationOffset * Fix64.DegToRad);
+            //Vector2 PosOffset = (Vector2)PositionOffset;
+            //float RotOffset = (float)(RotationOffset * Fix64.DegToRad);
 
-            Vector2 upPoint = PosOffset + (Vector2.Up * scaledHeight );
-            Vector2 lowPoint = PosOffset - (Vector2.Up * scaledHeight);
+            //Vector2 upPoint = PosOffset + (Vector2.Up * scaledHeight );
+            //Vector2 lowPoint = PosOffset - (Vector2.Up * scaledHeight);
 
-            Vector2 upperPoint0 = SharpHelpers.Rotate2D(upPoint, RotOffset);
-            Vector2 lowerPoint0 = SharpHelpers.Rotate2D(lowPoint, RotOffset);
-            Vector2 upperPoint = SharpHelpers.Transform2D(upperPoint0, (Vector2)reference.FixedPosition, (float)(reference.FixedRotation * Fix64.DegToRad));
-            Vector2 lowerPoint = SharpHelpers.Transform2D(lowerPoint0, (Vector2)reference.FixedPosition, (float)(reference.FixedRotation * Fix64.DegToRad));
+            //Vector2 upperPoint0 = SharpHelpers.Rotate2D(upPoint, RotOffset);
+            //Vector2 lowerPoint0 = SharpHelpers.Rotate2D(lowPoint, RotOffset);
+            //Vector2 upperPoint = SharpHelpers.Transform2D(upperPoint0, (Vector2)reference.FixedPosition, (float)(reference.FixedRotation * Fix64.DegToRad));
+            //Vector2 lowerPoint = SharpHelpers.Transform2D(lowerPoint0, (Vector2)reference.FixedPosition, (float)(reference.FixedRotation * Fix64.DegToRad));
 
-            Vector3 upperPoint3D = new Vector3(upperPoint.X, upperPoint.Y, 0);
-            Vector3 lowerPoint3D = new Vector3(lowerPoint.X, lowerPoint.Y, 0);
+            //Vector3 upperPoint3D = new Vector3(upperPoint.X, upperPoint.Y, 0);
+            //Vector3 lowerPoint3D = new Vector3(lowerPoint.X, lowerPoint.Y, 0);
+
+            Fix64 clampedHeight = Fix64.Max(Height, Radius);
+            FixVector2 upPoint = FixVector2.RotateDegrees(FixVector2.Up * clampedHeight, RotationOffset);
+            FixVector2 lowPoint = FixVector2.RotateDegrees(FixVector2.Down * clampedHeight, RotationOffset);
+            FixVector2 upperPoint = FixVector2.TransformDegrees(upPoint + PositionOffset, reference.FixedPosition, reference.FixedRotation);
+            FixVector2 lowerPoint = FixVector2.TransformDegrees(lowPoint + PositionOffset, reference.FixedPosition, reference.FixedRotation);
             
-            DebugDraw3D.DrawCapsuleAb(upperPoint3D, lowerPoint3D, (float)Radius, drawColor);
+            DebugDraw3D.DrawCapsuleAb((Vector3)upperPoint, (Vector3)lowerPoint, (float)Radius, drawColor);
         }
 
         public override void UpdateBoundingBox()

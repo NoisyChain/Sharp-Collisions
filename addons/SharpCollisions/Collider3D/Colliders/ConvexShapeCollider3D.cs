@@ -120,7 +120,7 @@ namespace SharpCollisions.Sharp3D
             }
         }
 
-        private void UpdatePolygonPoints(FixVector3 position, FixVector3 rotation)
+        protected virtual void UpdatePolygonPoints(FixVector3 position, FixVector3 rotation)
         {
             CreatePolygonPoints();
             for (int i = 0; i < RawPoints.Length; i++)

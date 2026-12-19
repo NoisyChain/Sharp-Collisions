@@ -139,7 +139,6 @@ focus_mode = 0
 script = ExtResource("2_od8d3")
 nodes = [NodePath("../Character"), NodePath("../Box"), NodePath("../Box2"), NodePath("../Sphere"), NodePath("../Capsule"), NodePath("../Polygon"), NodePath("../Cylinder"), NodePath("../Slope"), NodePath("../Floor"), NodePath("../Floor2"), NodePath("../Floor3"), NodePath("../Floor4"), NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3"), NodePath("../Wall4")]
 debugLineThickness = 0.012
-RunOnDedicatedThread = true
 
 [node name="Character" parent="." unique_id=1519820629 instance=ExtResource("2")]
 KeepVelocityOnSlopes = false
@@ -150,7 +149,6 @@ StopAirVelocityOnCeiling = false
 script = ExtResource("10")
 Colliders = [NodePath("Collider")]
 Attachments = []
-BodyMode = 2
 Renderer = NodePath("Viewer")
 _fixedPosition = Vector3(0, 1, -2.9)
 raw_fixedPosition_y = 4294967296
@@ -164,7 +162,9 @@ raw_extents_y = 4294967296
 raw_extents_z = 4294967296
 _points = []
 Faces = []
+_rotationOffset = Vector3(0, 45, 0)
 DrawDebugShape = true
+raw_rotationOffset_y = 193273528320
 
 [node name="Viewer" type="Node" parent="Box" unique_id=835084989 node_paths=PackedStringArray("transform", "viewerNode")]
 script = ExtResource("11_vtcxo")
@@ -211,7 +211,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Box2" unique_id=1636148238]
-transform = Transform3D(0.852965, -0.14618327, 0.4999999, 0.49965534, 0.49910086, -0.7071067, -0.14634567, 0.8520184, 0.4999999, -2.3, 2, 0)
+transform = Transform3D(0.852965, -0.14418998, 0.4999999, 0.49965534, 0.49229535, -0.7071067, -0.14634567, 0.8404007, 0.4999999, -2.3, 2, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Box2/Graphics" unique_id=1571333008]
 mesh = SubResource("12")
@@ -264,11 +264,9 @@ Attachments = []
 BodyMode = 2
 Renderer = NodePath("Viewer")
 _fixedPosition = Vector3(2.5, 0.5, 2.5)
-_fixedRotation = Vector3(0, 45, 0)
 raw_fixedPosition_x = 10737418240
 raw_fixedPosition_y = 2147483648
 raw_fixedPosition_z = 10737418240
-raw_fixedRotation_y = 193273528320
 
 [node name="Collider" type="Node" parent="Capsule" unique_id=1750865308]
 script = ExtResource("6_3hubp")
@@ -288,7 +286,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Capsule" unique_id=720804035]
-transform = Transform3D(0.7070694, 0, 0.7070054, 0, 0.99997693, 0, -0.7070694, 0, 0.7070054, 2.5, 0.5, 2.5)
+transform = Transform3D(0.99994713, 0, 0, 0, 0.99997693, 0, 0, 0, 0.9998566, 2.5, 0.5, 2.5)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Capsule/Graphics" unique_id=735253551]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -337,8 +335,10 @@ _radius = 1.0
 _height = 0.5
 raw_radius = 4294967296
 raw_height = 2147483648
+_rotationOffset = Vector3(0, 45, 0)
 DrawDebugShape = true
 DrawBoundingBox = true
+raw_rotationOffset_y = 193273528320
 metadata/_custom_type_script = "uid://dl5rlkjokjjpc"
 
 [node name="Viewer" type="Node" parent="Cylinder" unique_id=191114123 node_paths=PackedStringArray("transform", "viewerNode")]

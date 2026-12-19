@@ -152,7 +152,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://60swcfhcbcdh"
 
 [node name="Graphics" type="Node3D" parent="Floor" unique_id=995626471]
-transform = Transform3D(0.9999797, 0, 0, 0, 0.9999797, 0, 0, 0, 1, 0, -2, 0)
+transform = Transform3D(0.9999758, 0, 0, 0, 0.9999758, 0, 0, 0, 1, 0, -2, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Floor/Graphics" unique_id=1321256801]
 mesh = SubResource("1")
@@ -362,7 +362,7 @@ Attachments = []
 Renderer = NodePath("Viewer")
 _fixedPosition = Vector2(2.1, 3)
 _fixedRotation = 45.0
-raw_fixedPosition_x = 9019431321
+raw_fixedPosition_x = 9019430912
 raw_fixedPosition_y = 12884901888
 raw_fixedRotation = 193273528320
 
@@ -381,7 +381,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://60swcfhcbcdh"
 
 [node name="Graphics" type="Node3D" parent="AABBTest" unique_id=2015468259]
-transform = Transform3D(0.70710695, -0.70710695, 0, 0.70710695, 0.70710695, 0, 0, 0, 1, 2.1, 3, 0)
+transform = Transform3D(0.70710623, -0.70710623, 0, 0.70710623, 0.70710623, 0, 0, 0, 1, 2.1, 3, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="AABBTest/Graphics" unique_id=993573226]
 mesh = SubResource("12")

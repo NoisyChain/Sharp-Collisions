@@ -67,10 +67,9 @@ namespace SharpCollisions.Sharp3D
 
             Color drawColor = selected ? DebugShapeColorSelected : DebugShapeColor;
 
-            Vector3 pos = (Vector3)PositionOffset;
-            Vector3 newPos = SharpHelpers.Transform3D(pos, (Vector3)reference.FixedPosition, (Vector3)(reference.FixedRotation * Fix64.DegToRad));
+            FixVector3 newPos = FixVector3.TransformDegrees(PositionOffset, reference.FixedPosition, reference.FixedRotation);
 
-            DebugDraw3D.DrawBox(newPos, Quaternion.Identity, (Vector3)Extents * 2, drawColor, true);
+            DebugDraw3D.DrawBox((Vector3)newPos, Quaternion.Identity, (Vector3)Extents * 2, drawColor, true);
         }
 
         public override void UpdateBoundingBox()

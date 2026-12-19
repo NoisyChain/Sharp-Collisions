@@ -149,6 +149,7 @@ StopAirVelocityOnCeiling = false
 script = ExtResource("10")
 Colliders = [NodePath("Collider")]
 Attachments = []
+BodyMode = 2
 Renderer = NodePath("Viewer")
 _fixedPosition = Vector3(0, 1, -2.9)
 raw_fixedPosition_y = 4294967296
@@ -162,9 +163,7 @@ raw_extents_y = 4294967296
 raw_extents_z = 4294967296
 _points = []
 Faces = []
-_rotationOffset = Vector3(0, 45, 0)
 DrawDebugShape = true
-raw_rotationOffset_y = 193273528320
 
 [node name="Viewer" type="Node" parent="Box" unique_id=835084989 node_paths=PackedStringArray("transform", "viewerNode")]
 script = ExtResource("11_vtcxo")
@@ -211,7 +210,7 @@ viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="Graphics" type="Node3D" parent="Box2" unique_id=1636148238]
-transform = Transform3D(0.852965, -0.14288145, 0.4999999, 0.49965534, 0.48782775, -0.7071067, -0.14634567, 0.83277404, 0.4999999, -2.3, 2, 0)
+transform = Transform3D(0.8535347, -0.14644355, 0.4999999, 0.4999891, 0.49998948, -0.7071067, -0.14644343, 0.8535354, 0.4999999, -2.3, 2, 0)
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Box2/Graphics" unique_id=1571333008]
 mesh = SubResource("12")

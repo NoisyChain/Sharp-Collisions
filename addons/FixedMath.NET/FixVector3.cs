@@ -232,17 +232,32 @@ namespace FixMath.NET
 			return Fix64.Approximate(a.x, b.x) && Fix64.Approximate(a.y, b.y) && Fix64.Approximate(a.z, b.z);
 		}
 
+		public static FixVector3 Lerp(FixVector3 a, FixVector3 b, Fix64 t)
+		{
+			return (One - (Normalize(One) * t)) * a + t * b;
+		}
+
+		public static FixVector3 Larp(FixVector3 a, FixVector3 b, Fix64 t)
+		{
+			return Lerp(a, b, t);
+		}
+
+		public static FixVector3 LerpFrame(FixVector3 a, FixVector3 b, int numberOfSteps, int currentStep)
+		{
+			return (b - a) * (Fix64)currentStep / (Fix64)numberOfSteps;
+		}
+
 		public static FixVector3 ClampMagnitude(FixVector3 vector, Fix64 magnitude)
 		{
-			if (Length(vector) > magnitude)
+			if (LengthSq(vector) > magnitude * magnitude)
 				return Normalize(vector) * magnitude;
 			return vector;
 		}
 		
 		public static FixVector3 MoveTowards(FixVector3 a, FixVector3 b, Fix64 v)
 		{
-			if (a == b) return b;
 			FixVector3 direction = Normalize(b - a) * v;
+			if (DistanceSq(a + direction, b) <= v * v) return b;
 			return a + direction;
 		}
 

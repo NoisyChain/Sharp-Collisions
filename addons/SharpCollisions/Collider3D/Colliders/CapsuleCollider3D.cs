@@ -88,19 +88,13 @@ namespace SharpCollisions.Sharp3D
             BoundingBox = CollisionMath3D.UpdateCapsuleBoundingBox(UpperPoint, LowerPoint, Radius);
         }
 
-        private void UpdateCapsulePoints(FixVector3 position, FixVector3 rotation)
-        {
-            FixVector3 CapsuleDirection = new FixVector3(Fix64.Zero, Height - Radius, Fix64.Zero);
-            UpperPoint = FixVector3.Rotate(CapsuleDirection, RotationOffset * Fix64.DegToRad);
-            LowerPoint = -UpperPoint;
-            UpperPoint = FixVector3.Transform(UpperPoint + PositionOffset, position, rotation);
-            LowerPoint = FixVector3.Transform(LowerPoint + PositionOffset, position, rotation);
-        }
-
         public override void UpdatePoints(FixVector3 position, FixVector3 rotation)
         {
-            UpdateCapsulePoints(position, rotation);
-            base.UpdatePoints(position, rotation);
+            FixVector3 CapsuleUpDirection = new FixVector3(Fix64.Zero, Height - Radius, Fix64.Zero);
+            FixVector3 CapsuleDownDirection = -CapsuleUpDirection;
+            UpperPoint = FixVector3.TransformDegrees(CapsuleUpDirection + PositionOffset, position, RotationOffset + rotation);
+            LowerPoint = FixVector3.TransformDegrees(CapsuleDownDirection + PositionOffset, position, RotationOffset + rotation);
+            Center = (UpperPoint + LowerPoint) / Fix64.Two;
         }
     }
 }

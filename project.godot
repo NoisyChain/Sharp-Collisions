@@ -84,7 +84,7 @@ rotate_left={
 
 [mono]
 
-project/assembly_name="Fixed Physics"
+project/assembly_name="Sharp Collisions 4"
 
 [physics]
 
@@ -102,7 +102,4 @@ environment/defaults/default_environment="res://default_env.tres"
 settings/ticks_per_seconds=60
 settings/substeps=4
 settings/run_on_dedicated_thread=false
-collision/gjk_max_iterations=32
-collision/epa_max_iterations=32
-space_partitioning/area_size=10
-space_partitioning/max_bodies_per_partition=4
+settings/max_bodies_per_partition=4

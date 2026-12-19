@@ -75,16 +75,13 @@ namespace SharpCollisions.Sharp3D
 
         protected override void CreatePolygonPoints()
         {
-            FixVector3 up = FixVector3.RotateDegrees(FixVector3.Up, RotationOffset);
-            FixVector3 right = FixVector3.RotateDegrees(FixVector3.Right, RotationOffset);
-            FixVector3 forward = FixVector3.RotateDegrees(FixVector3.Forward, RotationOffset);
-            FixVector3 pointX = right * Extents.x;
-            FixVector3 pointY = up * Extents.y;
-            FixVector3 pointZ = forward * Extents.z;
+            FixVector3 pointX = FixVector3.Right * Extents.x;
+            FixVector3 pointY = FixVector3.Up * Extents.y;
+            FixVector3 pointZ = FixVector3.Forward * Extents.z;
             FixVector3 negPointX = -pointX;
             FixVector3 negPointY = -pointY;
             FixVector3 negPointZ = -pointZ;
-            Points = [
+            RawPoints = [
                 negPointX + negPointY + pointZ,
                 negPointX + negPointY + negPointZ,
                 pointX + negPointY + negPointZ,
@@ -94,6 +91,8 @@ namespace SharpCollisions.Sharp3D
                 pointX + pointY + negPointZ,
                 pointX + pointY + pointZ
             ];
+
+            Points = new FixVector3[RawPoints.Length];
         }
 
         protected override void CreateFaces()
@@ -113,15 +112,6 @@ namespace SharpCollisions.Sharp3D
                 new Vector3I(6, 5, 4),
                 new Vector3I(7, 6, 4),
             };
-        }
-
-        protected override void UpdatePolygonPoints(FixVector3 position, FixVector3 rotation)
-        {
-            CreatePolygonPoints();
-            for (int i = 0; i < Points.Length; i++)
-            {
-				Points[i] = FixVector3.Transform(Points[i] + PositionOffset, position, rotation);
-            }
         }
     }
 }

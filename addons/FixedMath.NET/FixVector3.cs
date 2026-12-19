@@ -124,7 +124,7 @@ namespace FixMath.NET
 
 		public static FixVector3 TransformDegrees(FixVector3 v, FixVector3 refPosition, FixVector3 refRotation)
 		{
-			return Transform(v, refPosition, refRotation * Fix64.RadToDeg);
+			return Transform(v, refPosition, refRotation * Fix64.DegToRad);
 		}
 
 		public static FixVector3 Project(FixVector3 u, FixVector3 v)

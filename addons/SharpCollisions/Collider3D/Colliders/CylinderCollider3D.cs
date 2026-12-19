@@ -90,19 +90,13 @@ namespace SharpCollisions.Sharp3D
             BoundingBox = CollisionMath3D.UpdateCylinderBoundingBox(UpperPoint, LowerPoint, Radius, UsePreciseBoundingBox);
         }
 
-        private void UpdateCylinderPoints(FixVector3 position, FixVector3 rotation)
-        {
-            FixVector3 CylinderDirection = new FixVector3(Fix64.Zero, Height, Fix64.Zero);
-            UpperPoint = FixVector3.Rotate(CylinderDirection, RotationOffset * Fix64.DegToRad);
-            LowerPoint = -UpperPoint;
-            UpperPoint = FixVector3.Transform(UpperPoint + PositionOffset, position, rotation);
-            LowerPoint = FixVector3.Transform(LowerPoint + PositionOffset, position, rotation);
-        }
-
         public override void UpdatePoints(FixVector3 position, FixVector3 rotation)
         {
-            UpdateCylinderPoints(position, rotation);
-            base.UpdatePoints(position, rotation);
+            FixVector3 CylinderUpDirection = new FixVector3(Fix64.Zero, Height, Fix64.Zero);
+            FixVector3 CylinderDownDirection = -CylinderUpDirection;
+            UpperPoint = FixVector3.TransformDegrees(CylinderUpDirection + PositionOffset, position, RotationOffset + rotation);
+            LowerPoint = FixVector3.TransformDegrees(CylinderDownDirection + PositionOffset, position, RotationOffset + rotation);
+            Center = (UpperPoint + LowerPoint) / Fix64.Two;
         }
     }
 }

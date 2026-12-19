@@ -78,6 +78,7 @@ namespace SharpCollisions.Sharp3D
 
 		public void PreviewColliders()
 		{
+#if GODOT_EDITOR
 			if (!Engine.IsEditorHint()) return;
 			if (!HasColliders()) return;
 
@@ -92,6 +93,7 @@ namespace SharpCollisions.Sharp3D
 			}
 			
 			//if (selected.Contains(this)) DebugDraw3D.DrawGizmo(transform, new Color(1, 0.6f, 0.1f), true);
+#endif
 		}
 
 		public void DrawColliders()
@@ -281,7 +283,7 @@ namespace SharpCollisions.Sharp3D
 			foreach (SharpCollider3D col in Colliders)
 			{
 				//if (UpdatePositions || UpdateRotations)
-				col.UpdatePoints(FixedPosition, FixedRotation * Fix64.DegToRad);
+				col.UpdatePoints(FixedPosition, FixedRotation);
 				if (UpdateBoundingBoxes)
 					col.UpdateBoundingBox();
 			}

@@ -67,15 +67,17 @@ namespace SharpCollisions.Sharp3D
         }
 
         private long[] _rawPoints = [];
-
-        //private long[] rawPoints_X;
-        //private long[] rawPoints_Y;
-        //private long[] rawPoints_Z;
         
         public FixVector3[] RawPoints;
 		public FixVector3[] Points;        
 
         private bool defaultShape = false;
+        private bool updateShape = false;
+
+        public void CallUpdateShape()
+        {
+            updateShape = true;
+        } 
 
         public override void Initialize()
         {
@@ -91,13 +93,12 @@ namespace SharpCollisions.Sharp3D
             //create a simple tetrahedron as the default shape
             if (RawPoints == null || RawPoints.Length < 4)
             {
-                RawPoints = new FixVector3[]
-                {
+                RawPoints = [
                     new FixVector3(Fix64.Zero, Fix64.NegativeOne, Fix64.One),
                     new FixVector3(Fix64.NegativeOne, Fix64.NegativeOne, Fix64.NegativeOne),
                     new FixVector3(Fix64.One, Fix64.NegativeOne, Fix64.NegativeOne),
                     new FixVector3(Fix64.Zero, Fix64.One, Fix64.Zero),
-                };
+                ];
                 GD.PushWarning("Polygon shapes cannot be simpler than a tetrahedron.");
                 defaultShape = true;
             }
@@ -120,13 +121,12 @@ namespace SharpCollisions.Sharp3D
             }
         }
 
-        protected virtual void UpdatePolygonPoints(FixVector3 position, FixVector3 rotation)
+        protected void UpdatePolygonPoints(FixVector3 position, FixVector3 rotation)
         {
-            CreatePolygonPoints();
-            for (int i = 0; i < RawPoints.Length; i++)
+            if (updateShape) { CreatePolygonPoints(); updateShape = false; }
+            for (int i = 0; i < Points.Length; i++)
             {
-                FixVector3 rotPoints = FixVector3.Rotate(RawPoints[i], RotationOffset * Fix64.DegToRad);
-				Points[i] = FixVector3.Transform(rotPoints + PositionOffset, position, rotation);
+				Points[i] = FixVector3.TransformDegrees(RawPoints[i] + PositionOffset, position, RotationOffset + rotation);
             }
         }
 

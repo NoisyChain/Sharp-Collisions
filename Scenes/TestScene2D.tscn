@@ -118,7 +118,6 @@ grow_vertical = 0
 focus_mode = 0
 
 [node name="FPS_HUD" parent="." unique_id=1447488043 instance=ExtResource("1_ver4r")]
-visible = false
 
 [node name="PhysicsManager" type="Node" parent="." unique_id=1016824260 node_paths=PackedStringArray("nodes")]
 script = ExtResource("2_fb5pd")

@@ -7,6 +7,7 @@
 
 [node name="TestCircle" type="Node" unique_id=1674980937 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
 script = ExtResource("1_n68nv")
+AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
 Renderer = NodePath("Viewer")

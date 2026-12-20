@@ -7,6 +7,8 @@ namespace SharpCollisions.Sharp3D
 	[Tool] [GlobalClass]
 	public partial class SharpBody3D : SharpTransform3D
 	{
+		[Export] public bool Active = true;
+        [Export] public bool AutoStart = true;
 		private uint ID;
 		public FixVector3 LinearVelocity;
 		public FixVector3 AngularVelocity;
@@ -31,19 +33,25 @@ namespace SharpCollisions.Sharp3D
 		public SharpCollider3D[] GetColliders() => Colliders;
 		public SharpCollider3D GetCollider(int index) => Colliders[index];
 
-		private bool IsStationary => FixVector3.LengthSq(LinearVelocity) == Fix64.Zero && FixVector3.LengthSq(AngularVelocity) == Fix64.Zero;
-
 		private bool UpdatePositions;
 		private bool UpdateRotations;
 		private bool UpdateBoundingBoxes;
 
-		public override void _Instance()
+		public override void _Ready()
+        {
+			if (Engine.IsEditorHint()) return;
+
+            base._Ready();
+			if (Active && AutoStart)
+				_Instance();
+        }
+
+		public virtual void _Instance()
 		{
-			base._Instance();
 			if (SharpManager.Instance != null)
 				SharpManager.Instance.AddBody(this);
 			else
-                GD.PrintErr("SharpManager not found. Make sure to add a SharpManager to the scene");
+                GD.PrintErr("SharpWorld3D not found. Make sure to add a SharpWorld3D to the scene");
 
 			if (HasColliders())
 				foreach (SharpCollider3D col in Colliders)
@@ -220,9 +228,6 @@ namespace SharpCollisions.Sharp3D
 
 		public void UpdateBody()
 		{
-			UpdatePositions = false;
-			UpdateRotations = false;
-			UpdateBoundingBoxes = false;
 			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 
@@ -254,6 +259,8 @@ namespace SharpCollisions.Sharp3D
 		{
 			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
+
+			bool IsStationary = FixVector3.LengthSq(LinearVelocity) <= Fix64.Epsilon && FixVector3.LengthSq(AngularVelocity) <= Fix64.Epsilon;
 
 			FixedPosition += direction;
 			UpdatePositions = true;

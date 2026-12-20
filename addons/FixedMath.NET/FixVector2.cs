@@ -163,7 +163,7 @@ namespace FixMath.NET
 
 		public static FixVector2 Lerp(FixVector2 a, FixVector2 b, Fix64 t)
 		{
-			return (One - (Normalize(One) * t)) * a + t * b;
+			return (One - (One * t)) * a + t * b;
 		}
 
 		public static FixVector2 Larp(FixVector2 a, FixVector2 b, Fix64 t)

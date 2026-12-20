@@ -17,7 +17,9 @@ namespace SharpCollisions
 		public static SharpManager Instance;
 		private SharpWorld2D world2D;
 		private SharpWorld3D world3D;
-		[Export] private Array<SharpNode> nodes;
+		[Export] private Array<SharpNode> nodes = new Array<SharpNode>();
+		[Export] private Array<SharpBody2D> bodies2D = new Array<SharpBody2D>();
+		[Export] private Array<SharpBody3D> bodies3D = new Array<SharpBody3D>();
 		[Export] private int TicksPerSecond = 60;
 		[Export] private int Substeps = 4;
 		[Export] private int AreaSize = 10;
@@ -52,6 +54,16 @@ namespace SharpCollisions
 			foreach (SharpNode node in nodes)
 			{
 				node._Instance();
+			}
+
+			foreach (SharpBody2D body in bodies2D)
+			{
+				body._Instance();
+			}
+
+			foreach (SharpBody3D body in bodies3D)
+			{
+				body._Instance();
 			}
 
 			DebugDraw3D.ScopedConfig().SetThickness(debugLineThickness);
@@ -124,16 +136,19 @@ namespace SharpCollisions
 			SharpTime.AdvanceFrame();
 			
 			for (int i = 0; i < nodes.Count; i++)
-				nodes[i]._FixedPreProcess(SharpTime.DeltaTime);
+				if (nodes[i].Active)
+					nodes[i]._FixedPreProcess(SharpTime.DeltaTime);
 			
 			for (int i = 0; i < nodes.Count; i++)
-				nodes[i]._FixedProcess(SharpTime.DeltaTime);
+				if (nodes[i].Active)
+					nodes[i]._FixedProcess(SharpTime.DeltaTime);
 			
 			world2D.Simulate();
 			world3D.Simulate();
 
 			for (int i = 0; i < nodes.Count; i++)
-				nodes[i]._FixedPostProcess(SharpTime.DeltaTime);
+				if (nodes[i].Active)
+					nodes[i]._FixedPostProcess(SharpTime.DeltaTime);
 		}
 
 		public void AddNode(SharpNode newNode)

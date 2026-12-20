@@ -12,7 +12,7 @@ public partial class SharpRenderer2D : SharpRenderer
 		if (transform == null) return;
 		if (viewerNode == null) return;
 
-		if (ActiveAsVisible) viewerNode.Visible = transform.Active;
+		//if (ActiveAsVisible) viewerNode.Visible = transform.Active;
 		if (ViewPosition) viewerNode.GlobalPosition = (Vector3)transform.FixedPosition;
 		if (ViewRotation) viewerNode.GlobalRotationDegrees = new Vector3(0.0f, 0.0f, (float)transform.FixedRotation);
 	}

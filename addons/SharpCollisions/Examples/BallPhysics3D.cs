@@ -13,15 +13,17 @@ public partial class BallPhysics3D : SharpBody3D
         if (!Engine.IsEditorHint()) ProcessMode = ProcessModeEnum.Disabled;
         Direction = FixVector3.Normalize(FixVector3.Zero - FixedPosition);
         Direction.y = Fix64.Zero;
+        SetLinearVelocity(Direction * Fix64.Two);
     }
 
-    public override void OnOverlap(CollisionResult3D collision)
+    public override void OnBeginOverlap(CollisionResult3D collision)
     {
-        //Direction = -collision.Normal;
+        Direction = collision.Normal;
+        SetLinearVelocity(Direction * Fix64.Two);
     }
 
 
-    public override void _FixedProcess(Fix64 delta)
+    /*public override void _FixedProcess(Fix64 delta)
     {
         if ((GetCollider(0).collisionFlags & SharpCollisions.CollisionFlags.Right) > 0) Direction.x = Fix64.NegativeOne;
         if ((GetCollider(0).collisionFlags & SharpCollisions.CollisionFlags.Left) > 0) Direction.x = Fix64.One;
@@ -31,5 +33,5 @@ public partial class BallPhysics3D : SharpBody3D
         else Direction.y -= (Fix64)9.81 * delta;
 
         SetLinearVelocity(Direction * Fix64.Two);
-    }
+    }*/
 }

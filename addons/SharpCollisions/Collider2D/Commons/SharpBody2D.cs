@@ -7,6 +7,8 @@ namespace SharpCollisions.Sharp2D
 	[Tool] [GlobalClass]
 	public partial class SharpBody2D : SharpTransform2D
 	{
+		[Export] public bool Active = true;
+        [Export] public bool AutoStart = true;
 		private uint ID;
 		public FixVector2 LinearVelocity;
 		public Fix64 AngularVelocity;
@@ -31,19 +33,25 @@ namespace SharpCollisions.Sharp2D
 		public SharpCollider2D[] GetColliders() => Colliders;
 		public SharpCollider2D GetCollider(int index) => Colliders[index];
 
-		private bool IsStationary => FixVector2.LengthSq(LinearVelocity) == Fix64.Zero && AngularVelocity == Fix64.Zero;
-
 		private bool UpdatePositions;
 		private bool UpdateRotations;
 		private bool UpdateBoundingBoxes;
 
-		public override void _Instance()
+        public override void _Ready()
+        {
+			if (Engine.IsEditorHint()) return;
+
+            base._Ready();
+			if (Active && AutoStart)
+				_Instance();
+        }
+
+		public virtual void _Instance()
 		{
-			base._Instance();
 			if (SharpManager.Instance != null)
 				SharpManager.Instance.AddBody(this);
 			else
-                GD.PrintErr("SharpManager not found. Make sure to add a SharpManager to the scene");
+                GD.PrintErr("SharpWorld2D not found. Make sure to add a SharpWorld2D to the scene");
 
 			if (HasColliders())
 				foreach (SharpCollider2D col in Colliders)
@@ -263,6 +271,8 @@ namespace SharpCollisions.Sharp2D
 		{
 			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
+
+			bool IsStationary = FixVector2.LengthSq(LinearVelocity) <= Fix64.Epsilon && AngularVelocity <= Fix64.Epsilon;
 
 			FixedPosition += direction;
 			UpdatePositions = true;

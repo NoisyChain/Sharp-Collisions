@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cxctb6sljsari"]
 
+[ext_resource type="Script" uid="uid://c23klo4mqxwqd" path="res://addons/SharpCollisions/Examples/PlayerExample3D.cs" id="1_a5ms5"]
 [ext_resource type="Script" uid="uid://brxmtpxfbr6ug" path="res://addons/SharpCollisions/Examples/CharacterController3D.cs" id="1_ggb2r"]
 [ext_resource type="Script" uid="uid://dl5rlkjokjjpc" path="res://addons/SharpCollisions/Collider3D/Colliders/CylinderCollider3D.cs" id="2_ggb2r"]
 [ext_resource type="Script" uid="uid://cjdj043ji4yll" path="res://addons/SharpCollisions/Collider3D/Commons/SharpRenderer3D.cs" id="3_hybbb"]
@@ -22,14 +23,22 @@ height = 0.6
 radial_segments = 12
 rings = 8
 
-[node name="Body" type="Node" unique_id=31245260 node_paths=PackedStringArray("debug", "Colliders", "Attachments", "Renderer")]
+[node name="Body" type="Node" unique_id=1086909854 node_paths=PackedStringArray("controller")]
+script = ExtResource("1_a5ms5")
+controller = NodePath("Controller")
+AutoStart = false
+metadata/_custom_type_script = "uid://c23klo4mqxwqd"
+
+[node name="Controller" type="Node" parent="." unique_id=174567826 node_paths=PackedStringArray("debug", "Colliders", "Attachments", "Renderer")]
 script = ExtResource("1_ggb2r")
-debug = NodePath("Debug/DebugText")
+debug = NodePath("../Debug/DebugText")
+AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
-Renderer = NodePath("Viewer")
+Renderer = NodePath("../Viewer")
+metadata/_custom_type_script = "uid://brxmtpxfbr6ug"
 
-[node name="Collider" type="Node" parent="." unique_id=183026360]
+[node name="Collider" type="Node" parent="Controller" unique_id=183026360]
 script = ExtResource("2_ggb2r")
 _radius = 0.3
 _height = 0.6
@@ -43,7 +52,7 @@ metadata/_custom_type_script = "uid://dl5rlkjokjjpc"
 
 [node name="Viewer" type="Node" parent="." unique_id=1736118793 node_paths=PackedStringArray("transform", "viewerNode")]
 script = ExtResource("3_hybbb")
-transform = NodePath("..")
+transform = NodePath("../Controller")
 viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 

@@ -12,6 +12,7 @@ rings = 12
 
 [node name="BenchmarkSphere" type="Node" unique_id=1062928868 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
 script = ExtResource("1_imou2")
+AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
 Renderer = NodePath("Viewer")

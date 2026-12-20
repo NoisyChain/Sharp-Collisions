@@ -47,7 +47,7 @@ measure the performance
 of 3D convex polygon
 colliders.
 Contains 49 dynamic
-bodies and 5 static bodies."
+bodies and 6 static bodies."
 
 [node name="DebugToggles" type="Control" parent="ColorRect" unique_id=1857721019 node_paths=PackedStringArray("manager", "check_DrawShape", "check_DrawPartitioning")]
 layout_mode = 1
@@ -102,9 +102,9 @@ focus_mode = 0
 
 [node name="FPS_HUD" parent="." unique_id=968226620 instance=ExtResource("1_noiqf")]
 
-[node name="PhysicsManager" type="Node" parent="." unique_id=107857720 node_paths=PackedStringArray("nodes")]
+[node name="PhysicsManager" type="Node" parent="." unique_id=107857720 node_paths=PackedStringArray("bodies3D")]
 script = ExtResource("2_hehox")
-nodes = [NodePath("../BemchmarkSphere_Alt1"), NodePath("../BemchmarkSphere_Alt2"), NodePath("../BemchmarkSphere_Alt3"), NodePath("../BemchmarkSphere_Alt4"), NodePath("../BemchmarkSphere_Alt5"), NodePath("../BemchmarkSphere_Alt6"), NodePath("../BemchmarkSphere_Alt7"), NodePath("../BemchmarkSphere_Alt8"), NodePath("../BemchmarkSphere_Alt9"), NodePath("../BemchmarkSphere_Alt10"), NodePath("../BemchmarkSphere_Alt11"), NodePath("../BemchmarkSphere_Alt12"), NodePath("../BemchmarkSphere_Alt13"), NodePath("../BemchmarkSphere_Alt14"), NodePath("../BemchmarkSphere_Alt15"), NodePath("../BemchmarkSphere_Alt16"), NodePath("../BemchmarkSphere_Alt17"), NodePath("../BemchmarkSphere_Alt18"), NodePath("../BemchmarkSphere_Alt19"), NodePath("../BemchmarkSphere_Alt20"), NodePath("../BemchmarkSphere_Alt21"), NodePath("../BemchmarkSphere_Alt22"), NodePath("../BemchmarkSphere_Alt23"), NodePath("../BemchmarkSphere_Alt24"), NodePath("../BemchmarkSphere_Alt25"), NodePath("../BemchmarkSphere_Alt26"), NodePath("../BemchmarkSphere_Alt27"), NodePath("../BemchmarkSphere_Alt28"), NodePath("../BemchmarkSphere_Alt29"), NodePath("../BemchmarkSphere_Alt30"), NodePath("../BemchmarkSphere_Alt31"), NodePath("../BemchmarkSphere_Alt32"), NodePath("../BemchmarkSphere_Alt32"), NodePath("../BemchmarkSphere_Alt34"), NodePath("../BemchmarkSphere_Alt35"), NodePath("../BemchmarkSphere_Alt36"), NodePath("../BemchmarkSphere_Alt37"), NodePath("../BemchmarkSphere_Alt38"), NodePath("../BemchmarkSphere_Alt39"), NodePath("../BemchmarkSphere_Alt40"), NodePath("../BemchmarkSphere_Alt41"), NodePath("../BemchmarkSphere_Alt42"), NodePath("../BemchmarkSphere_Alt43"), NodePath("../BemchmarkSphere_Alt44"), NodePath("../BemchmarkSphere_Alt45"), NodePath("../BemchmarkSphere_Alt46"), NodePath("../BemchmarkSphere_Alt47"), NodePath("../BemchmarkSphere_Alt48"), NodePath("../BemchmarkSphere_Alt49"), NodePath("../Floor"), NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3"), NodePath("../Wall4")]
+bodies3D = [NodePath("../BemchmarkSphere_Alt1"), NodePath("../BemchmarkSphere_Alt2"), NodePath("../BemchmarkSphere_Alt3"), NodePath("../BemchmarkSphere_Alt4"), NodePath("../BemchmarkSphere_Alt5"), NodePath("../BemchmarkSphere_Alt6"), NodePath("../BemchmarkSphere_Alt7"), NodePath("../BemchmarkSphere_Alt8"), NodePath("../BemchmarkSphere_Alt9"), NodePath("../BemchmarkSphere_Alt10"), NodePath("../BemchmarkSphere_Alt11"), NodePath("../BemchmarkSphere_Alt12"), NodePath("../BemchmarkSphere_Alt13"), NodePath("../BemchmarkSphere_Alt14"), NodePath("../BemchmarkSphere_Alt15"), NodePath("../BemchmarkSphere_Alt16"), NodePath("../BemchmarkSphere_Alt17"), NodePath("../BemchmarkSphere_Alt18"), NodePath("../BemchmarkSphere_Alt19"), NodePath("../BemchmarkSphere_Alt20"), NodePath("../BemchmarkSphere_Alt21"), NodePath("../BemchmarkSphere_Alt22"), NodePath("../BemchmarkSphere_Alt23"), NodePath("../BemchmarkSphere_Alt24"), NodePath("../BemchmarkSphere_Alt25"), NodePath("../BemchmarkSphere_Alt26"), NodePath("../BemchmarkSphere_Alt27"), NodePath("../BemchmarkSphere_Alt28"), NodePath("../BemchmarkSphere_Alt29"), NodePath("../BemchmarkSphere_Alt30"), NodePath("../BemchmarkSphere_Alt31"), NodePath("../BemchmarkSphere_Alt32"), NodePath("../BemchmarkSphere_Alt33"), NodePath("../BemchmarkSphere_Alt34"), NodePath("../BemchmarkSphere_Alt35"), NodePath("../BemchmarkSphere_Alt36"), NodePath("../BemchmarkSphere_Alt37"), NodePath("../BemchmarkSphere_Alt38"), NodePath("../BemchmarkSphere_Alt39"), NodePath("../BemchmarkSphere_Alt40"), NodePath("../BemchmarkSphere_Alt41"), NodePath("../BemchmarkSphere_Alt42"), NodePath("../BemchmarkSphere_Alt43"), NodePath("../BemchmarkSphere_Alt44"), NodePath("../BemchmarkSphere_Alt45"), NodePath("../BemchmarkSphere_Alt46"), NodePath("../BemchmarkSphere_Alt47"), NodePath("../BemchmarkSphere_Alt48"), NodePath("../BemchmarkSphere_Alt49"), NodePath("../Floor"), NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3"), NodePath("../Wall4"), NodePath("../Ceiling")]
 debugLineThickness = 0.012
 RunOnDedicatedThread = true
 
@@ -391,6 +391,7 @@ raw_fixedPosition_z = 12884901888
 [node name="Floor" type="Node" parent="." unique_id=110185501 node_paths=PackedStringArray("Colliders", "Attachments")]
 process_mode = 4
 script = ExtResource("5_i271v")
+AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
 BodyMode = 2
@@ -405,6 +406,7 @@ raw_extents_y = 429496729
 raw_extents_z = 17179869184
 _points = []
 Faces = []
+DrawDebugShape = true
 
 [node name="Viewer" type="Node3D" parent="Floor" unique_id=113394271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
@@ -416,6 +418,7 @@ skeleton = NodePath("../..")
 [node name="Wall" type="Node" parent="." unique_id=7775772 node_paths=PackedStringArray("Colliders", "Attachments")]
 process_mode = 4
 script = ExtResource("5_i271v")
+AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
 BodyMode = 2
@@ -431,6 +434,7 @@ raw_extents_y = 4294967296
 raw_extents_z = 429496729
 _points = []
 Faces = []
+DrawDebugShape = true
 
 [node name="Viewer" type="Node3D" parent="Wall" unique_id=124295584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 4)
@@ -442,6 +446,7 @@ skeleton = NodePath("../..")
 [node name="Wall2" type="Node" parent="." unique_id=1039860172 node_paths=PackedStringArray("Colliders", "Attachments")]
 process_mode = 4
 script = ExtResource("5_i271v")
+AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
 BodyMode = 2
@@ -457,6 +462,7 @@ raw_extents_y = 4294967296
 raw_extents_z = 429496729
 _points = []
 Faces = []
+DrawDebugShape = true
 
 [node name="Viewer" type="Node3D" parent="Wall2" unique_id=1060694682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -4)
@@ -468,6 +474,7 @@ skeleton = NodePath("../..")
 [node name="Wall3" type="Node" parent="." unique_id=135298027 node_paths=PackedStringArray("Colliders", "Attachments")]
 process_mode = 4
 script = ExtResource("5_i271v")
+AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
 BodyMode = 2
@@ -483,6 +490,7 @@ raw_extents_y = 4294967296
 raw_extents_z = 17179869184
 _points = []
 Faces = []
+DrawDebugShape = true
 
 [node name="Viewer" type="Node3D" parent="Wall3" unique_id=601759615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 0)
@@ -495,6 +503,7 @@ skeleton = NodePath("../..")
 [node name="Wall4" type="Node" parent="." unique_id=380818530 node_paths=PackedStringArray("Colliders", "Attachments")]
 process_mode = 4
 script = ExtResource("5_i271v")
+AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
 BodyMode = 2
@@ -510,6 +519,7 @@ raw_extents_y = 4294967296
 raw_extents_z = 17179869184
 _points = []
 Faces = []
+DrawDebugShape = true
 
 [node name="Viewer" type="Node3D" parent="Wall4" unique_id=574234061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 0)
@@ -518,6 +528,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 0)
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
 mesh = SubResource("BoxMesh_kow3i")
 skeleton = NodePath("../..")
+
+[node name="Ceiling" type="Node" parent="." unique_id=1364296029 node_paths=PackedStringArray("Colliders", "Attachments")]
+process_mode = 4
+script = ExtResource("5_i271v")
+AutoStart = false
+Colliders = [NodePath("Collider")]
+Attachments = []
+BodyMode = 2
+_fixedPosition = Vector3(0, 2, 0)
+raw_fixedPosition_y = 8589934592
+
+[node name="Collider" type="Node" parent="Ceiling" unique_id=984028632]
+script = ExtResource("6_l5q2h")
+_extents = Vector3(4, 0.1, 4)
+raw_extents_x = 17179869184
+raw_extents_y = 429496729
+raw_extents_z = 17179869184
+_points = []
+Faces = []
+_positionOffset = Vector3(0, 0.1, 0)
+DrawDebugShape = true
+raw_positionOffset_y = 429496736
 
 [node name="Camera" type="Camera3D" parent="." unique_id=1388357006]
 transform = Transform3D(0.758953, 0.328364, -0.562288, -3.82317e-08, 0.863536, 0.504287, 0.651145, -0.38273, 0.655384, -4.05011, 2.51961, 4.16555)

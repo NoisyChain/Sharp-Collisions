@@ -5,7 +5,7 @@ using FixMath.NET;
 namespace SharpCollisions.Sharp2D
 {
     [Tool] [GlobalClass]
-    public partial class SharpTransform2D : SharpNode
+    public partial class SharpTransform2D : Node
     {
         [Export] protected SharpRenderer Renderer;
         
@@ -83,10 +83,10 @@ namespace SharpCollisions.Sharp2D
         public FixVector2 Left => -Right;
         public FixVector2 Down => -Up;
 
-        public override void _Instance()
-        {
-            base._Instance();
-        }
+        //public override void _Instance()
+        //{
+            //base._Instance();
+        //}
 
         public override void _Process(double delta)
         {
@@ -94,12 +94,12 @@ namespace SharpCollisions.Sharp2D
             if (Engine.IsEditorHint()) PreviewNode(true);
         }
 
-        public override void RenderNode(bool debug)
+        public virtual void RenderNode(bool debug)
         {
             if (Renderer != null) Renderer.Render();
         }
 
-        public override void PreviewNode(bool debug)
+        public virtual void PreviewNode(bool debug)
         {
             if (Renderer != null) Renderer.Render();
         }

@@ -12,6 +12,7 @@ rings = 12
 
 [node name="BemchmarkSphere_Alt" type="Node" unique_id=234568502 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
 script = ExtResource("1_ho64j")
+AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
 Renderer = NodePath("Viewer")

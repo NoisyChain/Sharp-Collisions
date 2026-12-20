@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://l1rqh2yogc15"]
 
+[ext_resource type="Script" uid="uid://c23klo4mqxwqd" path="res://addons/SharpCollisions/Examples/PlayerExample3D.cs" id="1_3icfc"]
 [ext_resource type="Script" uid="uid://cg5dxxak4nmpf" path="res://addons/SharpCollisions/Collider3D/Colliders/CapsuleCollider3D.cs" id="2_bk3aq"]
 [ext_resource type="Script" uid="uid://brxmtpxfbr6ug" path="res://addons/SharpCollisions/Examples/CharacterController3D.cs" id="3"]
 [ext_resource type="Texture2D" uid="uid://bx6bfwnydn8wd" path="res://icon_circle.png" id="3_3ojkc"]
@@ -20,14 +21,22 @@ height = 0.6
 radial_segments = 12
 rings = 8
 
-[node name="Body" type="Node" unique_id=31245260 node_paths=PackedStringArray("debug", "Colliders", "Attachments", "Renderer")]
+[node name="Body" type="Node" unique_id=257580993 node_paths=PackedStringArray("controller")]
+script = ExtResource("1_3icfc")
+controller = NodePath("Controller")
+AutoStart = false
+metadata/_custom_type_script = "uid://c23klo4mqxwqd"
+
+[node name="Controller" type="Node" parent="." unique_id=1455348252 node_paths=PackedStringArray("debug", "Colliders", "Attachments", "Renderer")]
 script = ExtResource("3")
-debug = NodePath("Debug/DebugText")
+debug = NodePath("../Debug/DebugText")
+AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
-Renderer = NodePath("Viewer")
+Renderer = NodePath("../Viewer")
+metadata/_custom_type_script = "uid://brxmtpxfbr6ug"
 
-[node name="Collider" type="Node" parent="." unique_id=205171231]
+[node name="Collider" type="Node" parent="Controller" unique_id=205171231]
 script = ExtResource("2_bk3aq")
 _radius = 0.3
 _height = 0.6
@@ -40,7 +49,7 @@ raw_positionOffset_y = 2576980377
 
 [node name="Viewer" type="Node" parent="." unique_id=1736118793 node_paths=PackedStringArray("transform", "viewerNode")]
 script = ExtResource("3_dsmia")
-transform = NodePath("..")
+transform = NodePath("../Controller")
 viewerNode = NodePath("../Graphics")
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 

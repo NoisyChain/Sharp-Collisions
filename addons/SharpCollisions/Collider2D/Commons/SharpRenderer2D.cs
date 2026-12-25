@@ -6,11 +6,13 @@ namespace SharpCollisions.Sharp2D
 	public partial class SharpRenderer2D : Node3D
 	{
 		[Export] private SharpTransform2D transform;
-		[Export] protected bool ActiveAsVisible = true;
-		[Export] protected bool ViewPosition = true;
-		[Export] protected bool ViewRotation = true;
-		[Export] protected bool InterpolatePosition;
-		[Export] protected bool InterpolateRotation;
+		[Export] private bool ActiveAsVisible = true;
+		[Export] private bool ViewPosition = true;
+		[Export] private bool ViewRotation = true;
+		[Export] private bool InterpolatePosition;
+		[Export] private bool InterpolateRotation;
+		[Export(PropertyHint.Range, "1,20")] private float positionInterpolationIntensity = 10f;
+		[Export(PropertyHint.Range, "1,20")] private float rotationInterpolationIntensity = 10f;
 
 		public override void _Ready()
         {
@@ -39,7 +41,7 @@ namespace SharpCollisions.Sharp2D
 			
 			if (!InterpolatePosition) return positionResult;
 
-			return GlobalPosition.Lerp(positionResult, 100f * (float)delta);			
+			return GlobalPosition.Lerp(positionResult, positionInterpolationIntensity * 10f * (float)delta);			
 		}
 
 		private Vector3 GetTargetRotation3D(double delta)
@@ -52,7 +54,7 @@ namespace SharpCollisions.Sharp2D
 
 			Quaternion baseRoation = GlobalBasis.GetRotationQuaternion();
 			Quaternion targetRotation = Quaternion.FromEuler(rotationResult * (Mathf.Pi / 180f));
-			Quaternion result = baseRoation.Slerp(targetRotation, 100f * (float)delta).Normalized();
+			Quaternion result = baseRoation.Slerp(targetRotation, rotationInterpolationIntensity * 10f * (float)delta).Normalized();
 			return result.GetEuler() * (180f / Mathf.Pi);
 		}
 	}

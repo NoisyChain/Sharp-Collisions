@@ -178,7 +178,7 @@ skeleton = NodePath("../..")
 
 [node name="Box2" type="Node" parent="." unique_id=1947746478 node_paths=PackedStringArray("Colliders", "Attachments")]
 script = ExtResource("7_qwg5g")
-RotationSpeed = Vector3(2000, 2000, 2000)
+RotationSpeed = Vector3(40, 40, 40)
 Colliders = [NodePath("Collider")]
 Attachments = []
 _fixedPosition = Vector3(-2.5, 2.2, -0.3)
@@ -203,7 +203,7 @@ DrawBoundingBox = true
 
 [node name="Graphics" type="Node3D" parent="Box2" unique_id=250341109 node_paths=PackedStringArray("transform")]
 process_mode = 3
-transform = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("7_qwg5g"),"RotationSpeed":Vector3(2000, 2000, 2000),"Priority":0,"Colliders":[Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("4"),"_extents":Vector3(1, 1, 1),"raw_extents_x":4294967296,"raw_extents_y":4294967296,"raw_extents_z":4294967296,"_points":Array[Vector3]([]),"Faces":[],"_raw_points":PackedInt64Array(),"Active":true,"_positionOffset":Vector3(0, 0, 0),"_rotationOffset":Vector3(0, 0, 0),"IsTrigger":false,"TriggerDetectsSolidBodies":true,"DrawDebugShape":true,"DrawBoundingBox":true,"DebugShapeColor":Color(0, 0, 1, 1),"DebugShapeColorSelected":Color(1, 0.6, 0.1, 1),"raw_positionOffset_x":0,"raw_positionOffset_y":0,"raw_positionOffset_z":0,"raw_rotationOffset_x":0,"raw_rotationOffset_y":0,"raw_rotationOffset_z":0)
+transform = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("7_qwg5g"),"RotationSpeed":Vector3(40, 40, 40),"Priority":0,"Colliders":[Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("4"),"_extents":Vector3(1, 1, 1),"raw_extents_x":4294967296,"raw_extents_y":4294967296,"raw_extents_z":4294967296,"_points":Array[Vector3]([]),"Faces":[],"_raw_points":PackedInt64Array(),"Active":true,"_positionOffset":Vector3(0, 0, 0),"_rotationOffset":Vector3(0, 0, 0),"IsTrigger":false,"TriggerDetectsSolidBodies":true,"DrawDebugShape":true,"DrawBoundingBox":true,"DebugShapeColor":Color(0, 0, 1, 1),"DebugShapeColorSelected":Color(1, 0.6, 0.1, 1),"raw_positionOffset_x":0,"raw_positionOffset_y":0,"raw_positionOffset_z":0,"raw_rotationOffset_x":0,"raw_rotationOffset_y":0,"raw_rotationOffset_z":0)
 ],"Attachments":[],"BodyMode":0,"CollisionLayers":1,"CollisionMask":1,"_fixedPosition":Vector3(-2.5, 2.2, -0.3),"_fixedRotation":Vector3(45, 45, 45),"raw_fixedPosition_x":-10737418240,"raw_fixedPosition_y":9448928256,"raw_fixedPosition_z":-1288490240,"raw_fixedRotation_x":193273528320,"raw_fixedRotation_y":193273528320,"raw_fixedRotation_z":193273528320,"Active":true,"AutoStart":true)
 
 script = ExtResource("11_vtcxo")
@@ -218,7 +218,7 @@ skeleton = NodePath("../..")
 
 [node name="Sphere" type="Node" parent="." unique_id=808666458 node_paths=PackedStringArray("Colliders", "Attachments")]
 script = ExtResource("7_qwg5g")
-RotationSpeed = Vector3(1100, 1100, 1100)
+RotationSpeed = Vector3(30, 30, 30)
 Colliders = [NodePath("Collider"), NodePath("Collider2")]
 Attachments = []
 _fixedPosition = Vector3(2.2, 1.25, 0)
@@ -244,13 +244,12 @@ raw_positionOffset_y = 1717986918
 
 [node name="Graphics" type="Node3D" parent="Sphere" unique_id=352364334 node_paths=PackedStringArray("transform")]
 process_mode = 3
-transform = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("7_qwg5g"),"RotationSpeed":Vector3(1100, 1100, 1100),"Priority":0,"Colliders":[Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3"),"_radius":1.0,"raw_radius":4294967296,"Active":true,"_positionOffset":Vector3(0, 0, 0),"_rotationOffset":Vector3(0, 0, 0),"IsTrigger":false,"TriggerDetectsSolidBodies":true,"DrawDebugShape":true,"DrawBoundingBox":true,"DebugShapeColor":Color(0, 0, 1, 1),"DebugShapeColorSelected":Color(1, 0.6, 0.1, 1),"raw_positionOffset_x":0,"raw_positionOffset_y":0,"raw_positionOffset_z":0,"raw_rotationOffset_x":0,"raw_rotationOffset_y":0,"raw_rotationOffset_z":0)
+transform = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("7_qwg5g"),"RotationSpeed":Vector3(30, 30, 30),"Priority":0,"Colliders":[Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3"),"_radius":1.0,"raw_radius":4294967296,"Active":true,"_positionOffset":Vector3(0, 0, 0),"_rotationOffset":Vector3(0, 0, 0),"IsTrigger":false,"TriggerDetectsSolidBodies":true,"DrawDebugShape":true,"DrawBoundingBox":true,"DebugShapeColor":Color(0, 0, 1, 1),"DebugShapeColorSelected":Color(1, 0.6, 0.1, 1),"raw_positionOffset_x":0,"raw_positionOffset_y":0,"raw_positionOffset_z":0,"raw_rotationOffset_x":0,"raw_rotationOffset_y":0,"raw_rotationOffset_z":0)
 , Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3"),"_radius":1.0,"raw_radius":4294967296,"Active":true,"_positionOffset":Vector3(-0.9, 0.4, 0),"_rotationOffset":Vector3(0, 0, 0),"IsTrigger":false,"TriggerDetectsSolidBodies":true,"DrawDebugShape":true,"DrawBoundingBox":true,"DebugShapeColor":Color(0, 0, 1, 1),"DebugShapeColorSelected":Color(1, 0.6, 0.1, 1),"raw_positionOffset_x":-3865470566,"raw_positionOffset_y":1717986918,"raw_positionOffset_z":0,"raw_rotationOffset_x":0,"raw_rotationOffset_y":0,"raw_rotationOffset_z":0)
 ],"Attachments":[],"BodyMode":0,"CollisionLayers":1,"CollisionMask":1,"_fixedPosition":Vector3(2.2, 1.25, 0),"_fixedRotation":Vector3(0, 0, 0),"raw_fixedPosition_x":9448928256,"raw_fixedPosition_y":5368709120,"raw_fixedPosition_z":0,"raw_fixedRotation_x":0,"raw_fixedRotation_y":0,"raw_fixedRotation_z":0,"Active":true,"AutoStart":true)
 
 script = ExtResource("11_vtcxo")
 transform = NodePath("..")
-InterpolatePosition = true
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Sphere/Graphics" unique_id=76623510]

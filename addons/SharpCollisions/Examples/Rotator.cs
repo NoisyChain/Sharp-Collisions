@@ -12,6 +12,6 @@ public partial class Rotator : SharpBody3D
 
     public override void _FixedProcess(Fix64 delta)
     {
-        SetAngularVelocity(_rotationSpeed * delta);
+        SetAngularVelocity(_rotationSpeed);
     }
 }

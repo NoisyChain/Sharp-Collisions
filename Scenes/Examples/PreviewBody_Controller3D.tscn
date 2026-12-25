@@ -47,7 +47,7 @@ transform = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_p
 
 script = ExtResource("3_dsmia")
 transform = NodePath("..")
-InterpolatePosition = 2
+InterpolatePosition = true
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Graphics" unique_id=344211885]

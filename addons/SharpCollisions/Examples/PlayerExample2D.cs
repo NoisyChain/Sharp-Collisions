@@ -4,11 +4,9 @@ using FixMath.NET;
 
 namespace SharpCollisions.Sharp2D
 {
-	[GlobalClass]
-	public partial class PlayerExample2D : SharpNode
+	[GlobalClass] [Tool]
+	public partial class PlayerExample2D : CharacterController2D
 	{
-		[Export] private CharacterController2D controller;
-
 		private FixVector2 VerticalVelocity;
         private FixVector2 LateralVelocity;
         private FixVector2 UpVector = FixVector2.Up;
@@ -20,17 +18,11 @@ namespace SharpCollisions.Sharp2D
         private Fix64 ceilingUnstickForce = (Fix64)1.25f;
         private Fix64 worldBounds = (Fix64)10;
 
-		public override void _Instance()
-        {
-            base._Instance();
-			controller._Instance();
-        }
-
 		public override void _FixedProcess(Fix64 delta)
         {
-            if (controller.IsOnGround())
+            if (IsOnGround())
             {
-                UpVector = controller.GroundNormal;
+                UpVector = GroundNormal;
                 VerticalVelocity = -UpVector;
                 if (Input.IsActionPressed("left") && !Input.IsActionPressed("right"))
                     LateralVelocity = FixVector2.Left;
@@ -40,14 +32,14 @@ namespace SharpCollisions.Sharp2D
                     LateralVelocity = FixVector2.Zero;
 
                 LateralVelocity = FixVector2.Reject(LateralVelocity, UpVector);
-                if (controller.KeepVelocityOnSlopes)
+                if (KeepVelocityOnSlopes)
                     LateralVelocity = FixVector2.Normalize(LateralVelocity);
                 LateralVelocity *= speed;
 
                 if (Input.IsActionPressed("jump"))
                 {
                     UpVector = FixVector2.Up;
-                    if (!controller.KeepSlopeVelocityOnJump)
+                    if (!KeepSlopeVelocityOnJump)
                     {
                         LateralVelocity = FixVector2.Reject(LateralVelocity, UpVector);
                         LateralVelocity = FixVector2.Normalize(LateralVelocity);
@@ -61,7 +53,7 @@ namespace SharpCollisions.Sharp2D
             {
                 UpVector = FixVector2.Up;
 
-                if (controller.StopAirVelocityOnCeiling && controller.IsOnCeiling())
+                if (StopAirVelocityOnCeiling && IsOnCeiling())
                     //Add a bit of extra force or else the body gets stuck on the ceiling for some reason
                     VerticalVelocity = -UpVector * ceilingUnstickForce;
                 
@@ -78,19 +70,19 @@ namespace SharpCollisions.Sharp2D
             
             FixVector2 finalVelocity = LateralVelocity + VerticalVelocity;
 		    
-            if (FixVector2.Distance(controller.FixedPosition, FixVector2.Zero) > worldBounds)
+            if (FixVector2.Distance(FixedPosition, FixVector2.Zero) > worldBounds)
             { 
                 LateralVelocity = FixVector2.Zero;
                 VerticalVelocity = FixVector2.Zero;
-                controller.SetPosition(FixVector2.Zero);
+                SetPosition(FixVector2.Zero);
             }
 
             if (Input.IsActionPressed("rotate_left") && !Input.IsActionPressed("rotate_right"))
-                controller.FixedRotation -= new Fix64(45) * delta;
+                FixedRotation -= new Fix64(45) * delta;
             if (!Input.IsActionPressed("rotate_left") && Input.IsActionPressed("rotate_right"))
-                controller.FixedRotation += new Fix64(45) * delta;
+                FixedRotation += new Fix64(45) * delta;
 
-            controller.Move(finalVelocity);
+            Move(finalVelocity);
 
             //GD.Print(Collisions.Count);
 

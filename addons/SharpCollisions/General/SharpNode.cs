@@ -24,7 +24,10 @@ namespace SharpCollisions
         public virtual void _Instance()
         {
             if (SharpManager.Instance != null)
+            {
+                ProcessMode = ProcessModeEnum.Disabled;
                 SharpManager.Instance.AddNode(this);
+            }
             else
                 GD.PrintErr("SharpManager not found. Make sure to add a SharpManager to the scene");
         }

@@ -7,8 +7,6 @@ namespace SharpCollisions.Sharp3D
 	[Tool] [GlobalClass]
 	public partial class SharpBody3D : SharpTransform3D
 	{
-		[Export] public bool Active = true;
-        [Export] public bool AutoStart = true;
 		private uint ID;
 		public FixVector3 LinearVelocity;
 		public FixVector3 AngularVelocity;
@@ -37,17 +35,9 @@ namespace SharpCollisions.Sharp3D
 		private bool UpdateRotations;
 		private bool UpdateBoundingBoxes;
 
-		public override void _Ready()
-        {
-			if (Engine.IsEditorHint()) return;
-
-            base._Ready();
-			if (Active && AutoStart)
-				_Instance();
-        }
-
-		public virtual void _Instance()
+		public override void _Instance()
 		{
+			base._Instance();
 			if (SharpManager.Instance != null)
 				SharpManager.Instance.AddBody(this);
 			else
@@ -81,6 +71,8 @@ namespace SharpCollisions.Sharp3D
 		public override void RenderNode(bool debug)
         {
 			base.RenderNode(debug);
+			result.linearVelocity = (Vector3)LinearVelocity;
+			result.angularVelocity = (Vector3)AngularVelocity;
             if (Active && debug) DrawColliders();
         }
 

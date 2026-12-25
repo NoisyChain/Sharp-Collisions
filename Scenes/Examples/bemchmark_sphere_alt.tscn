@@ -10,12 +10,11 @@ height = 0.6
 radial_segments = 16
 rings = 12
 
-[node name="BemchmarkSphere_Alt" type="Node" unique_id=234568502 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+[node name="BemchmarkSphere_Alt" type="Node" unique_id=234568502 node_paths=PackedStringArray("Colliders", "Attachments")]
 script = ExtResource("1_ho64j")
-AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
-Renderer = NodePath("Viewer")
+AutoStart = false
 
 [node name="Collider" type="Node" parent="." unique_id=1159351173]
 script = ExtResource("2_qivpg")
@@ -25,14 +24,15 @@ _raw_points = PackedInt64Array(0, 1288490240, 0, 1288490240, 0, 1288490240, 1288
 DrawDebugShape = true
 metadata/_custom_type_script = "uid://c5oybgm7k4u0b"
 
-[node name="Viewer" type="Node" parent="." unique_id=327951679 node_paths=PackedStringArray("transform", "viewerNode")]
+[node name="Graphics" type="Node3D" parent="." unique_id=2103788140 node_paths=PackedStringArray("transform")]
+process_mode = 3
+transform = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("1_ho64j"),"Priority":0,"Colliders":[Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("2_qivpg"),"_points":Array[Vector3]([Vector3(0, 0.3, 0), Vector3(0.3, 0, 0.3), Vector3(0.3, 0, -0.3), Vector3(-0.3, 0, -0.3), Vector3(-0.3, 0, 0.3), Vector3(0, -0.3, 0)]),"Faces":Array[Vector3i]([Vector3i(0, 1, 2), Vector3i(0, 3, 4), Vector3i(2, 3, 5), Vector3i(4, 1, 5)]),"_raw_points":PackedInt64Array(0, 1288490240, 0, 1288490240, 0, 1288490240, 1288490240, 0, -1288490240, -1288490240, 0, -1288490240, -1288490240, 0, 1288490240, 0, -1288490240, 0),"Active":true,"_positionOffset":Vector3(0, 0, 0),"_rotationOffset":Vector3(0, 0, 0),"IsTrigger":false,"TriggerDetectsSolidBodies":true,"DrawDebugShape":true,"DrawBoundingBox":false,"DebugShapeColor":Color(0, 0, 1, 1),"DebugShapeColorSelected":Color(1, 0.6, 0.1, 1),"raw_positionOffset_x":0,"raw_positionOffset_y":0,"raw_positionOffset_z":0,"raw_rotationOffset_x":0,"raw_rotationOffset_y":0,"raw_rotationOffset_z":0,"metadata/_custom_type_script":"uid://c5oybgm7k4u0b")
+],"Attachments":[],"BodyMode":0,"CollisionLayers":1,"CollisionMask":1,"_fixedPosition":Vector3(0, 0, 0),"_fixedRotation":Vector3(0, 0, 0),"raw_fixedPosition_x":0,"raw_fixedPosition_y":0,"raw_fixedPosition_z":0,"raw_fixedRotation_x":0,"raw_fixedRotation_y":0,"raw_fixedRotation_z":0,"Active":true,"AutoStart":false)
+
 script = ExtResource("3_pvlfb")
 transform = NodePath("..")
-viewerNode = NodePath("../Graphics")
+InterpolatePosition = 1
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
-
-[node name="Graphics" type="Node3D" parent="." unique_id=250716382]
-process_mode = 3
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Graphics" unique_id=409055808]
 mesh = SubResource("SphereMesh_agu8f")

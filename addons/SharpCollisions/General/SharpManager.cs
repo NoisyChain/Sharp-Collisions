@@ -83,6 +83,11 @@ namespace SharpCollisions
         public override void _Process(double delta)
         {
             base._Process(delta);
+        }
+
+        public override void _PhysicsProcess(double delta)
+		{
+			if (!RunOnDedicatedThread) PhysicsLoop();
 
 			physicsMutex.WaitOne();
 
@@ -98,21 +103,13 @@ namespace SharpCollisions
 				body.RenderNode(DebugDrawShapes);
 			
 			physicsMutex.ReleaseMutex();
-        }
+		}
 
-        public override void _ExitTree()
+		public override void _ExitTree()
         {
             base._ExitTree();
 			_threadRunning = false;
         }
-
-
-        public override void _PhysicsProcess(double delta)
-		{
-			if (RunOnDedicatedThread) return;
-			
-			PhysicsLoop();
-		}
 
         private void Loop()
 		{

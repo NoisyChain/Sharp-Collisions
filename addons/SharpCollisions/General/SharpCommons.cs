@@ -4,6 +4,7 @@ using FixMath.NET;
 namespace SharpCollisions
 {
     public enum BodyMode { Dynamic, Kinematic, Static }
+    //public enum InterpolationMode { None, Delayed, Speculative }
     public struct IntPack2
     {
         public int a;
@@ -168,4 +169,22 @@ namespace SharpCollisions
         Walls = Right | Left | Forward | Back,
         Any = Below | Above | Right | Left | Forward | Back,
     }
+
+    public struct SharpResult2D
+    {
+        public bool active;
+        public Godot.Vector2 position;
+        public float rotation;
+        public Godot.Vector2 linearVelocity;
+        public float angularVelocity;
+    };
+
+    public struct SharpResult3D
+    {
+        public bool active;
+        public Godot.Vector3 position;
+        public Godot.Vector3 rotation;
+        public Godot.Vector3 linearVelocity;
+        public Godot.Vector3 angularVelocity;
+    };
 }

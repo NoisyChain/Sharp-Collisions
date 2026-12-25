@@ -7,8 +7,6 @@ namespace SharpCollisions.Sharp2D
 	[Tool] [GlobalClass]
 	public partial class SharpBody2D : SharpTransform2D
 	{
-		[Export] public bool Active = true;
-        [Export] public bool AutoStart = true;
 		private uint ID;
 		public FixVector2 LinearVelocity;
 		public Fix64 AngularVelocity;
@@ -37,17 +35,9 @@ namespace SharpCollisions.Sharp2D
 		private bool UpdateRotations;
 		private bool UpdateBoundingBoxes;
 
-        public override void _Ready()
-        {
-			if (Engine.IsEditorHint()) return;
-
-            base._Ready();
-			if (Active && AutoStart)
-				_Instance();
-        }
-
-		public virtual void _Instance()
+		public override void _Instance()
 		{
+			base._Instance();
 			if (SharpManager.Instance != null)
 				SharpManager.Instance.AddBody(this);
 			else
@@ -81,6 +71,8 @@ namespace SharpCollisions.Sharp2D
 		public override void RenderNode(bool debug)
         {
 			base.RenderNode(debug);
+			result.linearVelocity = (Vector2)LinearVelocity;
+			result.angularVelocity = (float)AngularVelocity;
             if (Active && debug) DrawColliders();
         }
 

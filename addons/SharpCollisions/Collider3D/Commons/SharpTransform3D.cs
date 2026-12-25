@@ -7,9 +7,9 @@ using FixMath.NET;
 namespace SharpCollisions.Sharp3D
 {
     [Tool] [GlobalClass]
-    public partial class SharpTransform3D : Node
+    public partial class SharpTransform3D : SharpNode
     {
-        [Export] protected SharpRenderer Renderer;
+        //[Export] protected SharpRenderer Renderer;
         //public SharpTransform3D Parent;
         //[Export] public SharpTransform3D[] Children;
         //[Export] public Vector3I localFixedPosition;
@@ -124,6 +124,8 @@ namespace SharpCollisions.Sharp3D
         public FixVector3 Down => -Up;
         public FixVector3 Back => -Forward;
 
+        public SharpResult3D result;
+
         //public override void _Instance()
         //{
             //base._Instance();
@@ -147,12 +149,14 @@ namespace SharpCollisions.Sharp3D
 
         public virtual void RenderNode(bool debug)
         {
-            if (Renderer != null) Renderer.Render();
+            //if (Renderer != null) Renderer.Render();
+            result.position = (Vector3)FixedPosition;
+            result.rotation = (Vector3)FixedRotation;
         }
 
         public virtual void PreviewNode(bool debug)
         {
-            if (Renderer != null)  Renderer.Render();
+            //if (Renderer != null)  Renderer.Render();
         }
 
         /*public void SetParent(FixedTransform3D newParent)

@@ -10,12 +10,10 @@ height = 0.6
 radial_segments = 16
 rings = 12
 
-[node name="BenchmarkSphere" type="Node" unique_id=1062928868 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+[node name="BenchmarkSphere" type="Node" unique_id=1062928868 node_paths=PackedStringArray("Colliders", "Attachments")]
 script = ExtResource("1_imou2")
-AutoStart = false
 Colliders = [NodePath("Collider")]
 Attachments = []
-Renderer = NodePath("Viewer")
 
 [node name="Collider" type="Node" parent="." unique_id=873932486]
 script = ExtResource("2_5orgh")
@@ -23,14 +21,15 @@ _radius = 0.3
 raw_radius = 1288490188
 DrawDebugShape = true
 
-[node name="Viewer" type="Node" parent="." unique_id=724414426 node_paths=PackedStringArray("transform", "viewerNode")]
+[node name="Graphics" type="Node3D" parent="." unique_id=458057116 node_paths=PackedStringArray("transform")]
+process_mode = 3
+transform = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("1_imou2"),"Priority":0,"Colliders":[Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("2_5orgh"),"_radius":0.3,"raw_radius":1288490188,"Active":true,"_positionOffset":Vector3(0, 0, 0),"_rotationOffset":Vector3(0, 0, 0),"IsTrigger":false,"TriggerDetectsSolidBodies":true,"DrawDebugShape":true,"DrawBoundingBox":false,"DebugShapeColor":Color(0, 0, 1, 1),"DebugShapeColorSelected":Color(1, 0.6, 0.1, 1),"raw_positionOffset_x":0,"raw_positionOffset_y":0,"raw_positionOffset_z":0,"raw_rotationOffset_x":0,"raw_rotationOffset_y":0,"raw_rotationOffset_z":0)
+],"Attachments":[],"BodyMode":0,"CollisionLayers":1,"CollisionMask":1,"_fixedPosition":Vector3(0, 0, 0),"_fixedRotation":Vector3(0, 0, 0),"raw_fixedPosition_x":0,"raw_fixedPosition_y":0,"raw_fixedPosition_z":0,"raw_fixedRotation_x":0,"raw_fixedRotation_y":0,"raw_fixedRotation_z":0,"Active":true,"AutoStart":true)
+
 script = ExtResource("3_rcy8x")
 transform = NodePath("..")
-viewerNode = NodePath("../Graphics")
+InterpolatePosition = 1
 metadata/_custom_type_script = "uid://cjdj043ji4yll"
-
-[node name="Graphics" type="Node3D" parent="." unique_id=2066868438]
-process_mode = 3
 
 [node name="MeshInstance" type="MeshInstance3D" parent="Graphics" unique_id=681033220]
 mesh = SubResource("SphereMesh_n3xw3")

@@ -1,5 +1,4 @@
 using Godot;
-using Godot.Collections;
 using FixMath.NET;
 
 namespace SharpCollisions.Sharp2D
@@ -7,7 +6,7 @@ namespace SharpCollisions.Sharp2D
     [Tool] [GlobalClass]
     public partial class SharpTransform2D : SharpNode
     {
-        [Export] protected SharpRenderer Renderer;
+        //[Export] protected SharpRenderer Renderer;
         
         /// <summary>
         /// Don't use this variable in the simulation, its only purpose is to inject its value to the actual position
@@ -83,10 +82,12 @@ namespace SharpCollisions.Sharp2D
         public FixVector2 Left => -Right;
         public FixVector2 Down => -Up;
 
-        public override void _Instance()
-        {
-            base._Instance();
-        }
+        public SharpResult2D result;
+
+        //public override void _Instance()
+        //{
+            //base._Instance();
+        //}
 
         public override void _Process(double delta)
         {
@@ -94,14 +95,16 @@ namespace SharpCollisions.Sharp2D
             if (Engine.IsEditorHint()) PreviewNode(true);
         }
 
-        public override void RenderNode(bool debug)
+        public virtual void RenderNode(bool debug)
         {
-            if (Renderer != null) Renderer.Render();
+            //if (Renderer != null) Renderer.Render();
+            result.position = (Vector2)FixedPosition;
+            result.rotation = (float)FixedRotation;
         }
 
-        public override void PreviewNode(bool debug)
+        public virtual void PreviewNode(bool debug)
         {
-            if (Renderer != null) Renderer.Render();
+            //if (Renderer != null) Renderer.Render();
         }
 
         public static FixVector2 LocalToWorld(FixVector2 v)

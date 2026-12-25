@@ -70,17 +70,9 @@ namespace SharpCollisions.Sharp2D
 
             Color drawColor = selected ? DebugShapeColorSelected : DebugShapeColor;
 
-            Vector3 scaledPosOffset = (Vector3)PositionOffset;
-            Vector3 scaledRotOffset = new Vector3(0.0f, 0.0f, (float)(RotationOffset * Fix64.DegToRad));
-
-            Vector3 rot = new Vector3(0.0f, 0.0f, (float)(reference.FixedRotation * Fix64.DegToRad));
-
-            Vector3 rotPos = SharpHelpers.Rotate3D(scaledPosOffset, scaledRotOffset);
-            Vector3 newPos = SharpHelpers.Transform3D(rotPos, (Vector3)reference.FixedPosition, rot);
-
-            Vector3 newExtents = new Vector3((float)Extents.x, (float)Extents.y, 0.01f);
-
-            DebugDraw3D.DrawBox(newPos, Quaternion.FromEuler(rot + scaledRotOffset), newExtents * 2, drawColor, true);
+            float rot = (float)((reference.FixedRotation + RotationOffset) * Fix64.DegToRad);
+            Vector3 pos = (Vector3)(reference.FixedPosition + PositionOffset);
+            DebugDraw3D.DrawBox(pos, Quaternion.FromEuler(new Vector3(0.0f, 0.0f, rot)), ((Vector3)Extents * 2) + new Vector3(0.0f, 0.0f, 0.01f), drawColor, true);
         }
     }
 }

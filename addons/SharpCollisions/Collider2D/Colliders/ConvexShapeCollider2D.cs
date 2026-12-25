@@ -66,6 +66,13 @@ namespace SharpCollisions.Sharp2D
 
         public FixVector2[] RawPoints;
 		public FixVector2[] Points;
+
+        private bool updateShape = false;
+
+        public void CallUpdateShape()
+        {
+            updateShape = true;
+        } 
         
         public override void Initialize()
         {
@@ -93,11 +100,10 @@ namespace SharpCollisions.Sharp2D
 
         private void UpdatePolygonPoints(FixVector2 position, Fix64 rotation)
         {
-            CreatePolygonPoints();
-            for (int i = 0; i < RawPoints.Length; i++)
+            if (updateShape) { CreatePolygonPoints(); updateShape = false; }
+            for (int i = 0; i < Points.Length; i++)
             {
-                Points[i] = FixVector2.Rotate(RawPoints[i], RotationOffset);
-				Points[i] = FixVector2.Transform(Points[i] + PositionOffset, position, rotation);
+				Points[i] = FixVector2.Transform(RawPoints[i] + PositionOffset, position, RotationOffset + rotation);
             }
         }
 

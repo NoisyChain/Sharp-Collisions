@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cxctb6sljsari"]
 
-[ext_resource type="Script" uid="uid://brxmtpxfbr6ug" path="res://addons/SharpCollisions/Examples/CharacterController3D.cs" id="1_ggb2r"]
+[ext_resource type="Script" uid="uid://c23klo4mqxwqd" path="res://addons/SharpCollisions/Examples/PlayerExample3D.cs" id="1_a5ms5"]
 [ext_resource type="Script" uid="uid://dl5rlkjokjjpc" path="res://addons/SharpCollisions/Collider3D/Colliders/CylinderCollider3D.cs" id="2_ggb2r"]
-[ext_resource type="Script" uid="uid://cjdj043ji4yll" path="res://addons/SharpCollisions/Collider3D/Commons/SharpRenderer3D.cs" id="3_hybbb"]
+[ext_resource type="Script" uid="uid://cjdj043ji4yll" path="res://addons/SharpCollisions/Collider3D/Commons/SharpRenderer3D.cs" id="3_ggb2r"]
 [ext_resource type="Texture2D" uid="uid://bx6bfwnydn8wd" path="res://icon_circle.png" id="4_4jv0h"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_ooua1"]
@@ -22,12 +22,13 @@ height = 0.6
 radial_segments = 12
 rings = 8
 
-[node name="Body" type="Node" unique_id=31245260 node_paths=PackedStringArray("debug", "Colliders", "Attachments", "Renderer")]
-script = ExtResource("1_ggb2r")
+[node name="Player" type="Node" unique_id=1086909854 node_paths=PackedStringArray("debug", "Colliders", "Attachments")]
+script = ExtResource("1_a5ms5")
 debug = NodePath("Debug/DebugText")
 Colliders = [NodePath("Collider")]
 Attachments = []
-Renderer = NodePath("Viewer")
+AutoStart = false
+metadata/_custom_type_script = "uid://c23klo4mqxwqd"
 
 [node name="Collider" type="Node" parent="." unique_id=183026360]
 script = ExtResource("2_ggb2r")
@@ -41,13 +42,15 @@ DrawBoundingBox = true
 raw_positionOffset_y = 2576980480
 metadata/_custom_type_script = "uid://dl5rlkjokjjpc"
 
-[node name="Viewer" type="Node" parent="." unique_id=1736118793 node_paths=PackedStringArray("transform", "viewerNode")]
-script = ExtResource("3_hybbb")
-transform = NodePath("..")
-viewerNode = NodePath("../Graphics")
-metadata/_custom_type_script = "uid://cjdj043ji4yll"
+[node name="Graphics" type="Node3D" parent="." unique_id=2124346170 node_paths=PackedStringArray("transform")]
+transform = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("1_a5ms5"),"SlopeLimit":45,"CeilingAngleLimit":45,"KeepVelocityOnSlopes":true,"KeepSlopeVelocityOnJump":true,"StopAirVelocityOnCeiling":true,"RotateOnMovingPlatformer":true,"FloorLayers":1,"debug":Object(Label,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":2,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"custom_minimum_size":Vector2(0, 0),"custom_maximum_size":Vector2(-1, -1),"propagate_maximum_size":false,"clip_contents":false,"layout_mode":0,"anchors_preset":0,"anchor_left":0.0,"anchor_top":0.0,"anchor_right":0.0,"anchor_bottom":0.0,"offset_left":0.0,"offset_top":0.0,"offset_right":40.0,"offset_bottom":23.0,"grow_horizontal":1,"grow_vertical":1,"rotation":0.0,"scale":Vector2(1, 1),"pivot_offset":Vector2(0, 0),"pivot_offset_ratio":Vector2(0, 0),"size_flags_horizontal":1,"size_flags_vertical":4,"size_flags_stretch_ratio":1.0,"offset_transform_enabled":false,"offset_transform_position":Vector2(0, 0),"offset_transform_position_ratio":Vector2(0, 0),"offset_transform_scale":Vector2(1, 1),"offset_transform_rotation":0.0,"offset_transform_pivot":Vector2(0, 0),"offset_transform_pivot_ratio":Vector2(0.5, 0.5),"offset_transform_visual_only":true,"localize_numeral_system":true,"layout_direction":0,"translation_context":&"","tooltip_text":"","tooltip_auto_translate_mode":0,"focus_neighbor_left":NodePath(""),"focus_neighbor_top":NodePath(""),"focus_neighbor_right":NodePath(""),"focus_neighbor_bottom":NodePath(""),"focus_next":NodePath(""),"focus_previous":NodePath(""),"focus_mode":0,"focus_behavior_recursive":0,"mouse_filter":2,"mouse_behavior_recursive":0,"mouse_force_pass_scroll_events":true,"mouse_default_cursor_shape":0,"shortcut_context":null,"accessibility_name":"","accessibility_description":"","accessibility_live":0,"accessibility_controls_nodes":Array[NodePath]([]),"accessibility_described_by_nodes":Array[NodePath]([]),"accessibility_labeled_by_nodes":Array[NodePath]([]),"accessibility_flow_to_nodes":Array[NodePath]([]),"theme":null,"theme_type_variation":&"","text":"","label_settings":null,"horizontal_alignment":0,"vertical_alignment":0,"autowrap_mode":0,"autowrap_trim_flags":192,"justification_flags":163,"paragraph_separator":"\\n","clip_text":false,"text_overrun_behavior":0,"ellipsis_char":"…","uppercase":false,"tab_stops":PackedFloat32Array(),"lines_skipped":0,"max_lines_visible":-1,"visible_characters":-1,"visible_characters_behavior":0,"visible_ratio":1.0,"text_direction":0,"language":"","structured_text_bidi_override":0,"structured_text_bidi_override_options":[],"script":null)
+,"Priority":0,"Colliders":[Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("2_ggb2r"),"_radius":0.3,"_height":0.6,"UsePreciseBoundingBox":false,"raw_radius":1288490240,"raw_height":2576980480,"Active":true,"_positionOffset":Vector3(0, 0.6, 0),"_rotationOffset":Vector3(0, 0, 0),"IsTrigger":false,"TriggerDetectsSolidBodies":true,"DrawDebugShape":true,"DrawBoundingBox":true,"DebugShapeColor":Color(0, 0, 1, 1),"DebugShapeColorSelected":Color(1, 0.6, 0.1, 1),"raw_positionOffset_x":0,"raw_positionOffset_y":2576980480,"raw_positionOffset_z":0,"raw_rotationOffset_x":0,"raw_rotationOffset_y":0,"raw_rotationOffset_z":0,"metadata/_custom_type_script":"uid://dl5rlkjokjjpc")
+],"Attachments":[],"BodyMode":0,"CollisionLayers":1,"CollisionMask":1,"_fixedPosition":Vector3(0, 0, 0),"_fixedRotation":Vector3(0, 0, 0),"raw_fixedPosition_x":0,"raw_fixedPosition_y":0,"raw_fixedPosition_z":0,"raw_fixedRotation_x":0,"raw_fixedRotation_y":0,"raw_fixedRotation_z":0,"Active":true,"AutoStart":false,"metadata/_custom_type_script":"uid://c23klo4mqxwqd")
 
-[node name="Graphics" type="Node3D" parent="." unique_id=2147298004]
+script = ExtResource("3_ggb2r")
+transform = NodePath("..")
+InterpolatePosition = 1
+metadata/_custom_type_script = "uid://cjdj043ji4yll"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Graphics" unique_id=344211885]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)

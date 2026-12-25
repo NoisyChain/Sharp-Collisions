@@ -57,23 +57,8 @@ namespace SharpCollisions.Sharp2D
 
             Color drawColor = selected ? DebugShapeColorSelected : DebugShapeColor;
 
-            Vector2 fCenter = (Vector2)reference.FixedPosition + (Vector2)PositionOffset;
-            Vector2 fExtents = (Vector2)Extents;
-
-            float minX = fCenter.X - fExtents.X;
-            float minY = fCenter.Y - fExtents.Y;
-            float maxX = fCenter.X + fExtents.X;
-            float maxY = fCenter.Y + fExtents.Y;
-
-            Vector3 point1 = new Vector3(minX, minY, 0);
-            Vector3 point2 = new Vector3(maxX, minY, 0);
-            Vector3 point3 = new Vector3(maxX, maxY, 0);
-            Vector3 point4 = new Vector3(minX, maxY, 0);
-
-            DebugDraw3D.DrawLine(point1, point2, drawColor);
-            DebugDraw3D.DrawLine(point2, point3, drawColor);
-            DebugDraw3D.DrawLine(point3, point4, drawColor);
-            DebugDraw3D.DrawLine(point4, point1, drawColor);
+            FixVector2 pos = FixVector2.TransformDegrees(PositionOffset, reference.FixedPosition, reference.FixedRotation);
+            DebugDraw3D.DrawBox((Vector3)pos, Quaternion.Identity, ((Vector3)Extents * 2) + new Vector3(0.0f, 0.0f, 0.01f), drawColor, true);
         }
 
         public override void UpdatePoints(FixVector2 position, Fix64 rotation)

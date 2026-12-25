@@ -160,7 +160,7 @@ namespace SharpCollisions.Sharp3D
 
 		public virtual void UpdatePoints(FixVector3 position, FixVector3 rotation)
 		{
-			Center = FixVector3.Transform(PositionOffset, position, rotation);
+			Center = FixVector3.TransformDegrees(PositionOffset, position, RotationOffset + rotation);
 		}
 	}
 

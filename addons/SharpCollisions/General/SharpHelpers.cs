@@ -72,6 +72,17 @@ namespace SharpCollisions
             return new Vector3(tx, ty, tz);
         }
 
+        public static Vector3 TransformDeg3D(Vector3 v, Vector3 refPosition, Vector3 refRotation)
+        {
+            Vector3 r = RotateDeg3D(v, refRotation);
+
+            float tx = r.X + refPosition.X;
+            float ty = r.Y + refPosition.Y;
+            float tz = r.Z + refPosition.Z;
+
+            return new Vector3(tx, ty, tz);
+        }
+
         public static Vector3 Rotate3D(Vector3 v, Vector3 angle)
         {
             Vector3 RotRoll = Roll(v, angle.Z);

@@ -31,8 +31,6 @@ namespace SharpCollisions.Sharp3D
 		public SharpCollider3D[] GetColliders() => Colliders;
 		public SharpCollider3D GetCollider(int index) => Colliders[index];
 
-		private bool IsStationary => FixVector3.LengthSq(LinearVelocity) == Fix64.Zero && FixVector3.LengthSq(AngularVelocity) == Fix64.Zero;
-
 		private bool UpdatePositions;
 		private bool UpdateRotations;
 		private bool UpdateBoundingBoxes;
@@ -43,7 +41,7 @@ namespace SharpCollisions.Sharp3D
 			if (SharpManager.Instance != null)
 				SharpManager.Instance.AddBody(this);
 			else
-                GD.PrintErr("SharpManager not found. Make sure to add a SharpManager to the scene");
+                GD.PrintErr("SharpWorld3D not found. Make sure to add a SharpWorld3D to the scene");
 
 			if (HasColliders())
 				foreach (SharpCollider3D col in Colliders)
@@ -73,11 +71,14 @@ namespace SharpCollisions.Sharp3D
 		public override void RenderNode(bool debug)
         {
 			base.RenderNode(debug);
+			result.linearVelocity = (Vector3)LinearVelocity;
+			result.angularVelocity = (Vector3)AngularVelocity;
             if (Active && debug) DrawColliders();
         }
 
 		public void PreviewColliders()
 		{
+#if TOOLS
 			if (!Engine.IsEditorHint()) return;
 			if (!HasColliders()) return;
 
@@ -92,6 +93,7 @@ namespace SharpCollisions.Sharp3D
 			}
 			
 			//if (selected.Contains(this)) DebugDraw3D.DrawGizmo(transform, new Color(1, 0.6f, 0.1f), true);
+#endif
 		}
 
 		public void DrawColliders()
@@ -218,9 +220,6 @@ namespace SharpCollisions.Sharp3D
 
 		public void UpdateBody()
 		{
-			UpdatePositions = false;
-			UpdateRotations = false;
-			UpdateBoundingBoxes = false;
 			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 
@@ -253,6 +252,8 @@ namespace SharpCollisions.Sharp3D
 			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
 
+			bool IsStationary = FixVector3.LengthSq(LinearVelocity) <= Fix64.Epsilon && FixVector3.LengthSq(AngularVelocity) <= Fix64.Epsilon;
+
 			FixedPosition += direction;
 			UpdatePositions = true;
 			UpdateBoundingBoxes = IsStationary;
@@ -281,7 +282,7 @@ namespace SharpCollisions.Sharp3D
 			foreach (SharpCollider3D col in Colliders)
 			{
 				//if (UpdatePositions || UpdateRotations)
-				col.UpdatePoints(FixedPosition, FixedRotation * Fix64.DegToRad);
+				col.UpdatePoints(FixedPosition, FixedRotation);
 				if (UpdateBoundingBoxes)
 					col.UpdateBoundingBox();
 			}

@@ -31,8 +31,6 @@ namespace SharpCollisions.Sharp2D
 		public SharpCollider2D[] GetColliders() => Colliders;
 		public SharpCollider2D GetCollider(int index) => Colliders[index];
 
-		private bool IsStationary => FixVector2.LengthSq(LinearVelocity) == Fix64.Zero && AngularVelocity == Fix64.Zero;
-
 		private bool UpdatePositions;
 		private bool UpdateRotations;
 		private bool UpdateBoundingBoxes;
@@ -43,7 +41,7 @@ namespace SharpCollisions.Sharp2D
 			if (SharpManager.Instance != null)
 				SharpManager.Instance.AddBody(this);
 			else
-                GD.PrintErr("SharpManager not found. Make sure to add a SharpManager to the scene");
+                GD.PrintErr("SharpWorld2D not found. Make sure to add a SharpWorld2D to the scene");
 
 			if (HasColliders())
 				foreach (SharpCollider2D col in Colliders)
@@ -73,11 +71,14 @@ namespace SharpCollisions.Sharp2D
 		public override void RenderNode(bool debug)
         {
 			base.RenderNode(debug);
+			result.linearVelocity = (Vector2)LinearVelocity;
+			result.angularVelocity = (float)AngularVelocity;
             if (Active && debug) DrawColliders();
         }
 
 		public void PreviewColliders()
 		{
+#if TOOLS
 			if (!Engine.IsEditorHint()) return;
 			if (!HasColliders()) return;
 
@@ -92,6 +93,7 @@ namespace SharpCollisions.Sharp2D
 			}
 			
 			//if (selected.Contains(this)) DebugDraw3D.DrawGizmo(transform, new Color(1, 0.6f, 0.1f), true);
+#endif
 		}
 
 		public void DrawColliders()
@@ -261,6 +263,8 @@ namespace SharpCollisions.Sharp2D
 		{
 			if (BodyMode == BodyMode.Static) return;
 			if (IsAttached()) return;
+
+			bool IsStationary = FixVector2.LengthSq(LinearVelocity) <= Fix64.Epsilon && AngularVelocity <= Fix64.Epsilon;
 
 			FixedPosition += direction;
 			UpdatePositions = true;

@@ -4,17 +4,17 @@ using Godot;
 
 namespace SharpCollisions.Sharp3D
 {
-    [Tool]
+    [Tool] [GlobalClass]
     public partial class CharacterController3D : SharpBody3D
     {
         [Export(PropertyHint.Range, "0,89")]
         public int SlopeLimit = 45;
         [Export(PropertyHint.Range, "0,89")]
         public int CeilingAngleLimit = 45;
-        [Export] private bool KeepVelocityOnSlopes = true;
-        [Export] private bool KeepSlopeVelocityOnJump = true;
-        [Export] private bool StopAirVelocityOnCeiling = true;
-        [Export] private bool RotateOnMovingPlatformer = true;
+        [Export] public bool KeepVelocityOnSlopes = true;
+        [Export] public bool KeepSlopeVelocityOnJump = true;
+        [Export] public bool StopAirVelocityOnCeiling = true;
+        [Export] public bool RotateOnMovingPlatformer = true;
         [Export(PropertyHint.Layers3DPhysics)]
 		public int FloorLayers = 1;
 
@@ -29,17 +29,6 @@ namespace SharpCollisions.Sharp3D
         public FixVector3 CeilingNormal => CeilingData.Normal;
         public Fix64 CeilingAngle => FixVector3.AngleDegrees(CeilingNormal, Up);
 
-        private FixVector3 VerticalVelocity;
-        private FixVector3 LateralVelocity;
-        private FixVector3 UpVector = FixVector3.Up;
-
-        private Fix64 speed = Fix64.Two;
-        private Fix64 jumpSpeed = (Fix64)5;
-        private Fix64 gravity = (Fix64)9.81f;
-        private Fix64 fallSpeedLimit = (Fix64)10;
-        private Fix64 ceilingUnstickForce = (Fix64)1.25f;
-        private Fix64 worldBounds = (Fix64)10;
-
         [Export] private Label debug;
         private string debugText;
 
@@ -48,7 +37,7 @@ namespace SharpCollisions.Sharp3D
         public bool IsOnGround() 
         {
             if (!HasColliders()) return false;
-            return (GetCollider(0).collisionFlags & CollisionFlags.Below) > 0;
+            return (GetCollider(0).collisionFlags & CollisionFlags.Below) > 0 && IsWalkableSlope() && GroundData.ID > -1;
         }
         public bool IsOnCeiling()
         {
@@ -66,96 +55,15 @@ namespace SharpCollisions.Sharp3D
             base._Instance();
         }
 
-        public override void _FixedProcess(Fix64 delta)
+        public void Move(FixVector3 velocity)
         {
             contactPoints.Clear();
-            /*FixVector3 AddDegrees = new FixVector3(Fix64.Zero, Fix64.Zero, (Fix64)90);
-
-            
-            if (Input.IsActionPressed("ui_home"))
-            {
-                RotateDegrees(AddDegrees * delta);
-            }
-            if (Input.IsActionPressed("ui_end"))
-            {
-                RotateDegrees(-AddDegrees * delta);
-            }
-            if (Input.IsActionPressed("ui_page_up"))
-                Input3D.y = Fix64.One;
-            else if (Input.IsActionPressed("ui_page_down"))
-                Input3D.y = Fix64.NegativeOne;
-            */
-
-            if (IsOnGround() && GroundData.ID > -1)
-            {
-                UpVector = GroundNormal;
-                VerticalVelocity = -UpVector;
-                if (Input.IsActionPressed("left"))
-                    LateralVelocity.x = Fix64.NegativeOne;
-                else if (Input.IsActionPressed("right"))
-                    LateralVelocity.x = Fix64.One;
-                else
-                    LateralVelocity.x = Fix64.Zero;
-                
-                if (Input.IsActionPressed("up"))
-                    LateralVelocity.z = Fix64.NegativeOne;
-                else if (Input.IsActionPressed("down"))
-                    LateralVelocity.z = Fix64.One;
-                else
-                    LateralVelocity.z = Fix64.Zero;
-                LateralVelocity = FixVector3.Normalize(LateralVelocity);
-
-                //LateralVelocity = FixVector3.Reject(LateralVelocity, UpVector);
-                //if (KeepVelocityOnSlopes)
-                    //LateralVelocity = FixVector3.Normalize(LateralVelocity);
-                
-                LateralVelocity *= speed;
-
-                if (Input.IsActionPressed("jump"))
-                {
-                    UpVector = FixVector3.Up;
-                    if (!KeepSlopeVelocityOnJump)
-                    {
-                        LateralVelocity = FixVector3.Reject(LateralVelocity, UpVector);
-                        LateralVelocity = FixVector3.Normalize(LateralVelocity);
-                        LateralVelocity *= speed;
-                    }
-
-                    VerticalVelocity = UpVector * jumpSpeed;
-                }
-
-                //DebugDraw3D.DrawSphere(GlobalPosition, 0.1f, new Color(0f, 1f, 1f));
-            }
-            else
-            {
-                UpVector = FixVector3.Up;
-
-                //if (StopAirVelocityOnCeiling && GetCeiling() != null && !IsAngularCeiling())
-                    //Add a bit of extra force or else the body gets stuck on the ceiling for some reason
-                    //VerticalVelocity = -UpVector * ceilingUnstickForce;
-                
-                VerticalVelocity -= UpVector * gravity * delta;
-                
-                if (VerticalVelocity.y < -fallSpeedLimit)
-                    VerticalVelocity = -UpVector * fallSpeedLimit;
-            }
-            
-            FixVector3 finalVelocity = LateralVelocity + VerticalVelocity;
-		    
-            if (FixVector3.Distance(FixedPosition, FixVector3.Zero) > worldBounds)
-            { 
-                LateralVelocity = FixVector3.Zero;
-                VerticalVelocity = FixVector3.Zero;
-                SetPosition(FixVector3.Up);
-            }
-
-            //SetRotation(correctedRotation);
-            SetLinearVelocity(finalVelocity);
+            SetLinearVelocity(velocity);
             string groundAngle = IsOnGround() ? GroundAngle.ToString() : "No Ground";
             if (debug != null && HasColliders()) debugText = "Position: " + FixedPosition +
                 "\nRotation: " + FixedRotation +
                 "\nVelocity: " + LinearVelocity +
-                "\nNormal: " + UpVector.ToString() + 
+                "\nNormal: " + GroundData.Normal + 
                 "\nFlags: " + GetCollider(0).collisionFlags.ToString() + 
                 "\nCollisions: " + ConfirmedCollisionCount() + 
                 //"\nContact Point: " + (GetCollisions().Count > 0 ? GetCollision(0).ContactPoint : 0) + 
@@ -188,7 +96,7 @@ namespace SharpCollisions.Sharp3D
             Fix64 surfaceDot = FixVector3.Dot(surface.Normal, Up);
             Fix64 surfaceAngle = FixVector3.AngleDegrees(surface.Normal, Up);
             //Check floor
-            if (IsOnGround() && surfaceDot > err)
+            if (surfaceDot > err)
             {
                 if (IsOnWalls() && surfaceAngle > (Fix64)(SlopeLimit + 1)) return;
 

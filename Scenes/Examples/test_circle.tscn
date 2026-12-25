@@ -5,30 +5,29 @@
 [ext_resource type="Script" uid="uid://60swcfhcbcdh" path="res://addons/SharpCollisions/Collider2D/Commons/SharpRenderer2D.cs" id="3_ic23n"]
 [ext_resource type="Texture2D" uid="uid://bx6bfwnydn8wd" path="res://icon_circle.png" id="4_dliys"]
 
-[node name="TestCircle" type="Node" unique_id=1674980937 node_paths=PackedStringArray("Colliders", "Attachments", "Renderer")]
+[node name="TestCircle" type="Node" unique_id=1674980937 node_paths=PackedStringArray("Colliders", "Attachments")]
 script = ExtResource("1_n68nv")
 Colliders = [NodePath("Collider")]
 Attachments = []
-Renderer = NodePath("Viewer")
+AutoStart = false
 metadata/_custom_type_script = "uid://ccmi21irkpgv4"
 
 [node name="Collider" type="Node" parent="." unique_id=590352589]
-process_mode = 4
 script = ExtResource("2_gyqa7")
 _radius = 0.32
 raw_radius = 1374389504
 DrawDebugShape = true
 metadata/_custom_type_script = "uid://b4o377chp53rf"
 
-[node name="Viewer" type="Node" parent="." unique_id=1674269508 node_paths=PackedStringArray("transform", "viewerNode")]
-process_mode = 4
+[node name="Graphics" type="Node3D" parent="." unique_id=1880024805 node_paths=PackedStringArray("transform")]
+process_mode = 3
+transform = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("1_n68nv"),"Priority":0,"Colliders":[Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("2_gyqa7"),"_radius":0.32,"raw_radius":1374389504,"Active":true,"_positionOffset":Vector2(0, 0),"_rotationOffset":0.0,"IsTrigger":false,"TriggerDetectsSolidBodies":true,"DrawDebugShape":true,"DrawBoundingBox":false,"DebugShapeColor":Color(0, 0, 1, 1),"DebugShapeColorSelected":Color(1, 0.6, 0.1, 1),"raw_positionOffset_X":0,"raw_positionOffset_Y":0,"raw_rotationOffset":0,"metadata/_custom_type_script":"uid://b4o377chp53rf")
+],"Attachments":[],"BodyMode":0,"CollisionLayers":1,"CollisionMask":1,"_fixedPosition":Vector2(0, 0),"_fixedRotation":0.0,"raw_fixedPosition_x":0,"raw_fixedPosition_y":0,"raw_fixedRotation":0,"Active":true,"AutoStart":false,"metadata/_custom_type_script":"uid://ccmi21irkpgv4")
+
 script = ExtResource("3_ic23n")
 transform = NodePath("..")
-viewerNode = NodePath("../Graphics")
+InterpolatePosition = 1
 metadata/_custom_type_script = "uid://60swcfhcbcdh"
-
-[node name="Graphics" type="Node3D" parent="." unique_id=2000030869]
-process_mode = 3
 
 [node name="Sprite3D" type="Sprite3D" parent="Graphics" unique_id=864114936]
 texture = ExtResource("4_dliys")

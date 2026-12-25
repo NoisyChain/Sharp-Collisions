@@ -102,10 +102,10 @@ namespace SharpCollisions.Sharp2D
 			}
 
 			//Sort the colliders so the nearest colliders are checked first
-			PossibleCollisions.Sort((a, b) => b.distance.CompareTo(a.distance));
+			//PossibleCollisions.Sort((a, b) => b.distance.CompareTo(a.distance));
 			//Sort again to reorder by bodies keeping the distance
-			PossibleCollisions.Sort((a, b) => a.BodyA.CompareTo(b.BodyA));
-			//Sort again by priority
+			//PossibleCollisions.Sort((a, b) => a.BodyA.CompareTo(b.BodyA));
+			//Sort by priority
 			PossibleCollisions.Sort((a, b) => a.Priority.CompareTo(b.Priority));
 		}
 

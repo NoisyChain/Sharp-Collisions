@@ -1,7 +1,6 @@
 using Godot;
 using FixMath.NET;
 using SharpCollisions.Sharp3D;
-using SharpCollisions;
 
 [Tool] [GlobalClass]
 public partial class Rotator : SharpBody3D

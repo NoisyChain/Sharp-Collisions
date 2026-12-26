@@ -140,7 +140,7 @@ namespace SharpCollisions.Sharp2D.Quadtree
                     PossibleCollision newCol = new PossibleCollision(
                         (int)Content[i].Item1.GetBodyID(), (int)Content[j].Item1.GetBodyID(),
                         Content[i].Item2, Content[j].Item2,
-                        Godot.Mathf.Max(Content[i].Item1.Priority, Content[j].Item1.Priority),
+                        -Mathf.Max(Content[i].Item1.Priority, Content[j].Item1.Priority),
                         CollisionMath2D.GetCollisionDistance(colA, colB)
                     );
                     if (!collisions.Contains(newCol)) collisions.Add(newCol);  

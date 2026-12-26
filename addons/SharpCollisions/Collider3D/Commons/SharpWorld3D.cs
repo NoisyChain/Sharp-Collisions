@@ -78,7 +78,6 @@ namespace SharpCollisions.Sharp3D
 
 		private bool CompareLayers(SharpBody3D colliderA, SharpBody3D colliderB)
 		{
-			//DON'T ASK ME WHAT'S HAPPENING HERE
 			return ((colliderA.CollisionMask & colliderB.CollisionLayers) & SharpHelpers.mask) != 0;
 		}
 
@@ -143,7 +142,7 @@ namespace SharpCollisions.Sharp3D
 					if (!colA.BoundingBox.IsOverlapping(colB.BoundingBox)) continue;
 
 					PossibleCollisions.Add(new PossibleCollision(
-						indA, indB, i, j, Mathf.Max(bodyA.Priority, bodyB.Priority),
+						indA, indB, i, j, -Mathf.Max(bodyA.Priority, bodyB.Priority),
 						CollisionMath3D.GetCollisionDistance(colA, colB)
 					));
 				}

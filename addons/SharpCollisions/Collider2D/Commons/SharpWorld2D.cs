@@ -135,7 +135,7 @@ namespace SharpCollisions.Sharp2D
 					if (!colA.BoundingBox.IsOverlapping(colB.BoundingBox)) continue;
 
 					PossibleCollisions.Add(new PossibleCollision(
-						indA, indB, i, j, Mathf.Max(bodyA.Priority, bodyB.Priority),
+						indA, indB, i, j, -Mathf.Max(bodyA.Priority, bodyB.Priority),
 						CollisionMath2D.GetCollisionDistance(colA, colB)
 					));
 				}

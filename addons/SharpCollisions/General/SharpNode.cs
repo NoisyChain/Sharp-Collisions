@@ -36,19 +36,19 @@ namespace SharpCollisions
         /// Use _FixedPreProcess if you want to execute your logic before the physics loop.
         /// </summary>
         /// <param name="delta">Fixed point delta time.</param>
-        public virtual void _FixedPreProcess(Fix64 delta) {}
+        public virtual void _SharpPreProcess(Fix64 delta) {}
 
         /// <summary>
         /// Use _FixedProcess if you want to execute your logic inside the physics loop.
         /// </summary>
         /// <param name="delta">Fixed point delta time.</param>
-        public virtual void _FixedProcess(Fix64 delta) {}
+        public virtual void _SharpProcess(Fix64 delta) {}
 
         /// <summary>
         /// Use _FixedPostProcess if you want to execute your logic after the physics loop.
         /// </summary>
         /// <param name="delta">Fixed point delta time.</param>
-        public virtual void _FixedPostProcess(Fix64 delta) {}
+        public virtual void _SharpPostProcess(Fix64 delta) {}
 
         //public virtual void RenderNode(bool debug) {}
 

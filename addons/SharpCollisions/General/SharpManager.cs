@@ -134,18 +134,18 @@ namespace SharpCollisions
 			
 			for (int i = 0; i < nodes.Count; i++)
 				if (nodes[i].Active)
-					nodes[i]._FixedPreProcess(SharpTime.DeltaTime);
+					nodes[i]._SharpPreProcess(SharpTime.DeltaTime);
 			
 			for (int i = 0; i < nodes.Count; i++)
 				if (nodes[i].Active)
-					nodes[i]._FixedProcess(SharpTime.DeltaTime);
+					nodes[i]._SharpProcess(SharpTime.DeltaTime);
 			
 			world2D.Simulate();
 			world3D.Simulate();
 
 			for (int i = 0; i < nodes.Count; i++)
 				if (nodes[i].Active)
-					nodes[i]._FixedPostProcess(SharpTime.DeltaTime);
+					nodes[i]._SharpPostProcess(SharpTime.DeltaTime);
 		}
 
 		public void AddNode(SharpNode newNode)

@@ -18,7 +18,7 @@ namespace SharpCollisions.Sharp2D
         private Fix64 ceilingUnstickForce = (Fix64)1.25f;
         private Fix64 worldBounds = (Fix64)10;
 
-		public override void _FixedProcess(Fix64 delta)
+		public override void _SharpProcess(Fix64 delta)
         {
             if (IsOnGround())
             {

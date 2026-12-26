@@ -20,9 +20,4 @@ public partial class BallPhysics3D : SharpBody3D
         Direction = collision.Normal;
         SetLinearVelocity(Direction * Fix64.Two);
     }
-
-    public override void _FixedProcess(Fix64 delta)
-    {
-        SetLinearVelocity(Direction);
-    }
 }

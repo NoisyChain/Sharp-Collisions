@@ -1,4 +1,4 @@
-# Sharp-Collisions
+# Sharp Collisions
 Deterministic collision system written in C#
 
 **Features:**
@@ -19,11 +19,12 @@ Deterministic collision system written in C#
 - Collision flags
 - Collision events
 - Collision manifolds (return contact normal, depth and contact point)
+- Interpolation for position and rotation
 - A basic character controller for both 2D and 3D
 
 ## Quick Start
 ### SharpNode
-The main node for SharpCollisions. Every important node should inherit from SharpNode if you want it to run in the SharpCollisions' main loop.
+The main node for Sharp Collisions. Every important node should inherit from SharpNode if you want it to run in the SharpCollisions' main loop.
 ```c#
 private SharpNode node;
 // Always call _Instance() manually when you create any kind of SharpNode to properly include it to the existing SharpManager.
@@ -32,9 +33,9 @@ node._Instance();
 node._Destroy();
 // SharpNode loops
 // delta returns SharpTime.DeltaTime;
-public virtual void _FixedPreProcess(Fix64 delta) {} // Runs before everything
-public virtual void _FixedProcess(Fix64 delta) {} // Runs between _FixedPreProcess and SharpWorld.Simulate
-public virtual void _FixedPostProcess(Fix64 delta) {} // Runs after SharpWorld.Simulate
+public virtual void _SharpPreProcess(Fix64 delta) {} // Runs before everything
+public virtual void _SharpProcess(Fix64 delta) {} // Runs between _FixedPreProcess and SharpWorld.Simulate
+public virtual void _SharpPostProcess(Fix64 delta) {} // Runs after SharpWorld.Simulate
 ```
 ### SharpManager
 The central class to control all the SharpNodes. It's meant to be an example of how to implement SharpCollisions properly. It should be modified or replicated depending on your needs.
@@ -85,6 +86,6 @@ This repositiry uses third-party libraries:
 
 [Debug Draw 3D](https://github.com/DmitriySalnikov/godot_debug_draw_3d)
 ##
-Sharp Collisions is in preview state. There's some things to polish at the moment.
+Sharp Collisions is currently feature-complete. Now it's a matter of stress test it and polish it even further.
 
 Using Godot 4.7.2 .NET. Unity/Monogame versions are being planned.
